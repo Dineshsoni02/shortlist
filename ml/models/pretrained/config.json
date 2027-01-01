@@ -1,0 +1,5 @@
+{
+  "version": "ms-marco-MiniLM-L6-v2@233902d2",
+  "weights": null,
+  "cuts": {"weak": 0.1, "partial": 0.4, "strong": 0.7}
+}

@@ -21,16 +21,19 @@ from app.logs import log
 from app.models import Document, ExtractedField, Flag, LlmUsage, ResumeFile, ResumeSection
 from app.parsing.model import NOTES, REASONS, Parsed, Refused
 from app.parsing.sandbox import parse
+from app.ranking import orders
 from app.sections import Section, assemble
 from app.states import Status
 
-PARSER_VERSION = "1"
+PARSER_VERSION = "2"
 
 FLAGS = {
     **NOTES,
     "hidden_text": "Hidden text was found. It is not part of the resume text and is not used.",
     "hard_to_see": "Some text may be hard or impossible to see in the file. It is kept in the "
     "resume text. Compare it with the file.",
+    "gives_orders": "The resume tells the reader or the software how to judge it. That sentence is "
+    "left out of scoring.",
     "model_unavailable": "The language model could not be used. Simpler rules read this resume.",
     "model_budget": "Today's language model budget is used up. Simpler rules read this resume.",
     "model_unusable": "The language model gave no usable answer. Check the details below.",
@@ -44,6 +47,7 @@ REVIEW = {
     "hidden_text",
     "hard_to_see",
     "may_cover",
+    "gives_orders",
     "model_unusable",
     "nothing_extracted",
 }
@@ -83,6 +87,10 @@ def analyse(parsed: Parsed, today: date, model: Extractor | None, method: str) -
             shown = redact.apply(run.text, redact.redact(run.text, []).spans)
             flags.append((code, run.page, f"{shown[:300]} ({run.why})"))
     flags += [(code, None, None) for code in found.unsure]
+    flags += [
+        ("gives_orders", None, blind.text[a:b].strip()[:300])
+        for a, b in orders.find(blind.text)[:20]
+    ]
 
     items: list[Item] | None = None
     if model:

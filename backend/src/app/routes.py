@@ -17,7 +17,7 @@ from sqlalchemy import Engine, func, select
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Session
 
-from app import auth, events, storage
+from app import auth, events, scoring, storage
 from app.auth import Caller, SignedIn
 from app.config import Settings
 from app.db import tenant
@@ -33,9 +33,13 @@ from app.models import (
     Job,
     JobEvent,
     ProcessingTask,
+    RequirementRow,
     ResumeFile,
 )
 from app.pipeline import FLAGS
+from app.ranking.passages import MAX_REQUIREMENT
+from app.ranking.requirements import suggest
+from app.ranking.score import MUST, NICE
 from app.states import Status
 
 router = APIRouter()
@@ -104,6 +108,70 @@ class FlagOut(BaseModel):
     detail: str | None
 
 
+Phrase = Annotated[str, StringConstraints(strip_whitespace=True, min_length=2, max_length=200)]
+
+
+class ConfirmIn(BaseModel):
+    """The person has read the text. `hide` names what should not have been there."""
+
+    hide: Annotated[list[Phrase], Field(max_length=50)] = []
+
+
+class ConfirmOut(BaseModel):
+    hidden: int
+
+
+class RequirementIn(BaseModel):
+    id: uuid.UUID | None = None  # none for a new one
+    text: Annotated[
+        str, StringConstraints(strip_whitespace=True, min_length=1, max_length=MAX_REQUIREMENT)
+    ]
+    must: bool
+    weight: Annotated[float | None, Field(ge=0, le=10)] = None
+
+
+class RequirementsIn(BaseModel):
+    items: Annotated[list[RequirementIn], Field(max_length=30)]
+
+
+class RequirementOut(BaseModel):
+    id: uuid.UUID | None
+    text: str
+    must: bool
+    weight: float
+
+
+class RequirementsOut(BaseModel):
+    items: list[RequirementOut]
+    suggested: list[RequirementOut]  # read from the job description; nothing uses them until saved
+
+
+class EvidenceOut(BaseModel):
+    kind: str
+    start: int  # in blind_text
+    end: int
+    quote: str
+
+
+class FindingOut(BaseModel):
+    requirement_id: str
+    requirement: str
+    must: bool
+    band: str
+    verified: bool
+    reason: str
+    evidence: EvidenceOut | None
+
+
+class RankedOut(BaseModel):
+    candidate_id: uuid.UUID
+    filename: str
+    state: str
+    rank: int | None
+    model_version: str | None
+    findings: list[FindingOut]
+
+
 class CandidateOut(BaseModel):
     id: uuid.UUID
     job_id: uuid.UUID
@@ -113,6 +181,7 @@ class CandidateOut(BaseModel):
     method: str | None = None
     pages: int | None = None
     needs_review: bool = False
+    checked: bool = False  # a person confirmed the text below
     experience_months: int | None = None
     experience_approximate: bool = False
     blind_text: str | None = None
@@ -398,6 +467,7 @@ def _store(
             if new_id:
                 events.emit(session, task, only=new_id)
                 _audit(session, caller, "resume.uploaded", new_id)
+                scoring.enqueue(session, org_id, file=file_id, job=job_id)
             out = _resume_out(candidate, task, already_had)
             # The stored copy leaves the file name out: that table is not encrypted.
             save_response(session, caller, key, out.model_dump(mode="json") | {"filename": ""})
@@ -494,6 +564,7 @@ def get_candidate(candidate_id: uuid.UUID, caller: SignedIn, request: Request) -
                 "method": document.method,
                 "pages": document.pages,
                 "needs_review": document.needs_review,
+                "checked": document.checked_at is not None,
                 "experience_months": document.experience_months,
                 "experience_approximate": document.experience_approximate,
                 "blind_text": document.blind_text,
@@ -517,6 +588,147 @@ def get_candidate(candidate_id: uuid.UUID, caller: SignedIn, request: Request) -
                 ],
             }
         )
+
+
+@router.post("/candidates/{candidate_id}/confirm")
+def confirm(
+    candidate_id: uuid.UUID, body: ConfirmIn, caller: SignedIn, request: Request
+) -> ConfirmOut:
+    """A person says that the text shows nothing personal. Until then it cannot be scored."""
+    with tenant(_engine(request), caller.org_id) as session:
+        candidate = session.get(Candidate, candidate_id)
+        if candidate is None:
+            raise HTTPException(404, "No such candidate.")
+        key = (caller.org_id, candidate.resume_file_id)
+        document = session.get(Document, key, with_for_update=True)
+        if document is None:
+            raise HTTPException(409, "This file has not been read, so there is nothing to confirm.")
+        hidden = scoring.hide(session, *key, body.hide)
+        document.checked_at, document.checked_by = func.now(), caller.user_id
+        session.flush()
+        scoring.enqueue(session, caller.org_id, file=candidate.resume_file_id)
+        _audit(session, caller, "resume.checked", candidate_id)
+        return ConfirmOut(hidden=hidden)
+
+
+# Requirements and ranking
+
+
+def _requirements_out(session: Session, caller: Caller, job: Job) -> RequirementsOut:
+    saved = scoring.requirements_of(session, caller.org_id, job.id)
+    return RequirementsOut(
+        items=[
+            RequirementOut(id=uuid.UUID(r.id), text=r.text, must=r.must, weight=r.weight)
+            for r in saved
+        ],
+        suggested=[
+            RequirementOut(id=None, text=s.text, must=s.must, weight=MUST if s.must else NICE)
+            for s in suggest(job.description)
+        ],
+    )
+
+
+@router.get("/jobs/{job_id}/requirements")
+def get_requirements(job_id: uuid.UUID, caller: SignedIn, request: Request) -> RequirementsOut:
+    with tenant(_engine(request), caller.org_id) as session:
+        return _requirements_out(session, caller, _job_or_404(session, caller, job_id))
+
+
+@router.put("/jobs/{job_id}/requirements")
+def put_requirements(
+    job_id: uuid.UUID, body: RequirementsIn, caller: SignedIn, request: Request
+) -> RequirementsOut:
+    """The whole list. New wording is scored in the background; a changed weight, a changed
+    must-have mark, a new order or a removal only changes the arithmetic."""
+    with tenant(_engine(request), caller.org_id) as session:
+        job = _job_or_404(session, caller, job_id)
+        session.execute(select(func.pg_advisory_xact_lock(func.hashtextextended(str(job_id), 1))))
+        old = {
+            r.id: r
+            for r in session.scalars(
+                select(RequirementRow).where(
+                    RequirementRow.org_id == caller.org_id, RequirementRow.job_id == job_id
+                )
+            )
+        }
+        sent = [r.id for r in body.items if r.id]
+        if len(set(sent)) != len(sent) or not old.keys() >= set(sent):
+            raise HTTPException(409, "The list was changed meanwhile. Load it again.")
+        fresh = False
+        for position, item in enumerate(body.items):
+            weight = item.weight if item.weight is not None else (MUST if item.must else NICE)
+            row = old.get(item.id) if item.id else None
+            if row and row.text == item.text:
+                old.pop(row.id)
+                row.position, row.must, row.weight = position, item.must, weight
+                continue
+            fresh = True  # other words are another requirement: the old scores do not apply
+            session.add(
+                RequirementRow(
+                    org_id=caller.org_id,
+                    job_id=job_id,
+                    position=position,
+                    text=item.text,
+                    must=item.must,
+                    weight=weight,
+                )
+            )
+        for row in old.values():
+            session.delete(row)
+        session.flush()
+        if fresh:
+            scoring.enqueue(session, caller.org_id, job=job_id)
+        _audit(session, caller, "requirements.saved", job_id)
+        return _requirements_out(session, caller, job)
+
+
+@router.get("/jobs/{job_id}/ranking")
+def get_ranking(job_id: uuid.UUID, caller: SignedIn, request: Request) -> list[RankedOut]:
+    """An aid for a person. Nobody is left out: resumes without scores come last, with why."""
+    with tenant(_engine(request), caller.org_id) as session:
+        _job_or_404(session, caller, job_id)
+        rows = scoring.ranking(session, caller.org_id, job_id, _settings(request))
+        texts = {
+            candidate: text
+            for candidate, text in session.execute(
+                select(Candidate.id, Document.blind_text)
+                .join(
+                    Document,
+                    (Document.org_id == Candidate.org_id)
+                    & (Document.resume_file_id == Candidate.resume_file_id),
+                )
+                .where(Candidate.org_id == caller.org_id, Candidate.job_id == job_id)
+            )
+        }
+        return [
+            RankedOut(
+                candidate_id=row.candidate_id,
+                filename=row.filename,
+                state=row.state,
+                rank=place if row.state == "ranked" else None,
+                model_version=row.model_version,
+                findings=[
+                    FindingOut(
+                        requirement_id=f.requirement.id,
+                        requirement=f.requirement.text,
+                        must=f.requirement.must,
+                        band=f.band,
+                        verified=f.verified,
+                        reason=f.reason,
+                        evidence=EvidenceOut(
+                            kind=f.evidence.kind,
+                            start=f.evidence.start,
+                            end=f.evidence.end,
+                            quote=texts[row.candidate_id][f.evidence.start : f.evidence.end],
+                        )
+                        if f.evidence
+                        else None,
+                    )
+                    for f in row.findings
+                ],
+            )
+            for place, row in enumerate(rows, 1)
+        ]
 
 
 # Progress stream

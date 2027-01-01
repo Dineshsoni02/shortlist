@@ -9,7 +9,7 @@ import uuid
 from sqlalchemy import Engine, delete, func
 from sqlalchemy.dialects.postgresql import insert
 
-from app import pipeline, queue
+from app import pipeline, queue, scoring
 from app.config import Settings, get_settings
 from app.db import assert_safe_role, make_engine, transaction
 from app.logs import log, setup_logging
@@ -32,7 +32,7 @@ class Worker:
         """Take one task if there is one. Returns whether it did."""
         item = queue.claim(self.engine, self.id, self.settings.lease_seconds)
         if item is None:
-            return False
+            return scoring.run_one(self.engine, self.settings)
         with self.lock:
             self.held[item.task_id] = item
         started = time.monotonic()
@@ -112,6 +112,8 @@ def main() -> None:
     settings = get_settings()
     if not settings.database_url_worker:
         raise SystemExit("DATABASE_URL_WORKER is required")
+    if not (settings.models_dir / "cross-encoder/model.safetensors").exists():
+        raise SystemExit(f"No ranking model in {settings.models_dir}. Run: make weights")
     engine = make_engine(settings.database_url_worker, settings.worker_concurrency + 2)
     assert_safe_role(engine)
     worker = Worker(engine, settings)

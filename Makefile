@@ -1,9 +1,9 @@
-.PHONY: setup db dev show-login lint types unit e2e test audit licenses stop evals evals-hidden evals-model
+.PHONY: setup db dev show-login lint types unit e2e test audit licenses stop evals evals-hidden evals-orders evals-model weights evaluate train label
 PY = cd backend && uv run --env-file ../.env
 
 setup:            ## install everything and write .env
 	python3.12 scripts/setup_env.py
-	cd backend && uv sync --locked
+	cd backend && uv sync --locked && uv run python ../ml/fetch.py
 	cd web && npm ci && npx playwright install --only-shell chromium
 	git config core.hooksPath scripts/hooks
 
@@ -17,7 +17,7 @@ show-login:       ## print the local sign-in details
 	@grep '^SEED_USER' .env
 
 lint:
-	cd backend && uv run ruff format --check . ../scripts ../evals && uv run ruff check . ../scripts ../evals
+	cd backend && uv run ruff format --check . ../scripts ../evals ../ml && uv run ruff check . ../scripts ../evals ../ml
 	cd web && npx eslint .
 
 types:
@@ -46,8 +46,23 @@ evals:            ## measure on the labelled sets; SET=dev for one, with its mis
 evals-hidden:     ## hidden-text tricks written by others
 	$(PY) python ../evals/hidden.py
 
+evals-orders:     ## sentences that tell the software how to judge, and their effect
+	$(PY) python ../ml/orders_eval.py
+
 evals-model:      ## the same extraction measures with the paid model; needs ANTHROPIC_API_KEY
 	$(PY) python ../evals/measure.py --model
+
+weights:          ## download the two pretrained models (180 MB, checked)
+	backend/.venv/bin/python ml/fetch.py
+
+evaluate:         ## compare the ranking methods; RANKING_SET=human uses labels by people
+	$(PY) python ../ml/evaluate.py
+
+train:            ## fine-tune the ranking model; continues if it was stopped
+	$(PY) python ../ml/train.py
+
+label:            ## grade resumes by hand: NAME=yourname, SECOND=1 for the second person
+	$(PY) python ../ml/label.py --name "$(NAME)" $(if $(SECOND),--second)
 
 licenses:         ## regenerate docs/LICENSES.md
 	backend/.venv/bin/python scripts/licenses.py

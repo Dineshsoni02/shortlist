@@ -8,6 +8,8 @@ from pathlib import Path
 from pydantic import Field, SecretStr, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
+_ROOT = Path(__file__).resolve().parents[3]
+
 
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(extra="ignore")
@@ -57,6 +59,15 @@ class Settings(BaseSettings):
     llm_usd_per_mtok_in: float = 0.10
     llm_usd_per_mtok_out: float = 0.50
     llm_daily_cap_usd: float = 1.0
+
+    # Ranking. The folder holds the downloaded weights (make weights); the file describes the
+    # model in use: its version, its changed layers and where its bands begin.
+    models_dir: Path = _ROOT / "var/models"
+    scoring_model: Path = _ROOT / "ml/models/pretrained/config.json"
+    scoring_seconds: int = 120  # a scoring task that takes longer is given to another worker
+
+    # How long uploads are kept. The owner of the installation decides; see docs/PRIVACY.md.
+    retention_days: int = Field(default=90, ge=1)
 
     seed_user_email: str | None = None
     seed_user_password: SecretStr | None = None

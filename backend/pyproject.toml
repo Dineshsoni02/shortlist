@@ -45,14 +45,17 @@ ignore = ["RUF001", "RUF002", "RUF003"]
 "src/app/vocabulary.py" = ["E501"]
 "src/app/sections.py" = ["E501"]
 "src/app/extract.py" = ["E501"]
+"src/app/ranking/orders.py" = ["E501"]
+"src/app/ranking/requirements.py" = ["E501"]
 "src/app/parsing/docx_look.py" = ["SIM905"]
 "tests/**" = ["S101", "S105", "S106", "S603", "S607", "S311"]
 "../scripts/*" = ["S603", "S607", "S310"]
 "../evals/**" = ["E402"]
+"../ml/**" = ["E402", "S310", "S311"]
 
 [tool.mypy]
 strict = true
-files = ["src", "tests", "../evals"]
+files = ["src", "tests", "../evals", "../ml"]
 exclude = ["reviewer_tricks", "blind_tricks"]
 mypy_path = ["src", "tests", ".."]
 explicit_package_bases = true

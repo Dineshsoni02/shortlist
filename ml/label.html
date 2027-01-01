@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grade resumes</title>
+<style>
+  :root { color-scheme: light dark; --line: light-dark(#c9ccd3, #454a55); --mark: light-dark(#e6ecfb, #26324f); }
+  * { box-sizing: border-box; }
+  body { font: 16px/1.5 system-ui, sans-serif; margin: 0 auto; max-width: 82rem; padding: 1.25rem; }
+  h1 { font-size: 1.3rem; margin: 0; }
+  main { display: grid; gap: 1.5rem; align-items: start; }
+  @media (min-width: 60rem) { main { grid-template-columns: 1fr 1fr; } }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; border: 1px solid var(--line); border-radius: 8px; padding: 1rem; margin: 0; }
+  fieldset { border: 1px solid transparent; border-radius: 8px; padding: .6rem .75rem; margin: 0 0 .25rem; }
+  fieldset.now { background: var(--mark); border-color: #5a7bd8; }
+  legend { float: left; width: 100%; padding: 0; }
+  label { display: inline-flex; min-height: 2.75rem; align-items: center; gap: .35rem; margin-right: 1.25rem; }
+  button { font: inherit; min-height: 2.75rem; padding: 0 1rem; }
+  summary { min-height: 2.75rem; align-content: center; }
+</style>
+<h1 id="title">Loading</h1>
+<p id="count" role="status"></p>
+<main>
+  <form>
+    <div id="lines"></div>
+    <p id="problem" role="alert"></p>
+    <button>Save and go on</button> <button type="button" id="back">Back</button>
+    <p>0 not found, 1 weak, 2 mostly met, 3 met. Keys 0 to 3 grade the marked line, Enter saves.</p>
+    <details><summary>Job description</summary><p id="description"></p></details>
+  </form>
+  <pre id="text" tabindex="0" aria-label="Resume"></pre>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id);
+  let pair, at;
+  const sets = () => [...document.querySelectorAll("fieldset")];
+  function mark(n) {
+    at = Math.min(n, sets().length - 1);
+    sets().forEach((f, i) => f.classList.toggle("now", i === at));
+    sets()[at].scrollIntoView({ block: "nearest" });
+  }
+  function show(next) {
+    pair = next;
+    $("title").textContent = `${next.job.title}: ${next.resume}`;
+    $("count").textContent = next.done === next.all
+      ? `All ${next.all} are graded. Thank you.` : `${next.done} of ${next.all} graded`;
+    $("description").textContent = next.job.description;
+    $("text").textContent = next.text;
+    $("back").disabled = !next.before;
+    $("problem").textContent = "";
+    const asks = [...next.job.requirements, { id: "overall", text: "The whole resume for this job" }];
+    $("lines").replaceChildren(...asks.map((ask, n) => {
+      const set = document.createElement("fieldset");
+      const legend = document.createElement("legend");
+      legend.textContent = ask.text + (ask.must === undefined ? "" : ask.must ? " (must have)" : " (nice to have)");
+      set.append(legend);
+      for (const grade of [0, 1, 2, 3]) {
+        const label = document.createElement("label"), input = document.createElement("input");
+        Object.assign(input, { type: "radio", name: ask.id, value: grade, checked: next.grades[ask.id] === grade });
+        input.onchange = () => mark(n + 1);
+        label.append(input, String(grade));
+        set.append(label);
+      }
+      return set;
+    }));
+    mark(0);
+    scrollTo(0, 0);
+  }
+  async function load(path, sent) {
+    const reply = await fetch(path, sent && { method: "POST", body: JSON.stringify(sent) }).catch(() => null);
+    const body = await reply?.json();
+    if (reply?.ok) show(body);
+    else $("problem").textContent = body?.problem ?? "Not saved: the labelling program is not running.";
+  }
+  function save() {
+    const grades = Object.fromEntries([...new FormData(document.forms[0])].map(([k, v]) => [k, Number(v)]));
+    const open = sets().findIndex((f) => !f.querySelector(":checked"));
+    if (open >= 0) { mark(open); $("problem").textContent = "Grade the marked line first."; return; }
+    load("/save", { job: pair.job.id, resume: pair.resume, grades });
+  }
+  document.forms[0].onsubmit = (e) => { e.preventDefault(); save(); };
+  $("back").onclick = () => load(`/next/${pair.before.join("/")}`);
+  addEventListener("keydown", (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if ("0123".includes(e.key)) sets()[at].querySelector(`[value="${e.key}"]`).click();
+    else if (e.key === "Enter" && !e.target.closest("button, summary")) { e.preventDefault(); save(); }
+  });
+  load("/next");
+</script>
+</html>

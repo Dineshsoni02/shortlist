@@ -182,6 +182,7 @@ class Document(Base):
     blind_text: Mapped[str] = mapped_column(EncryptedText("documents.blind_text"))
     needs_review: Mapped[bool]  # the code itself saw a reason for doubt
     checked_at: Mapped[datetime | None]  # a person confirmed the blind text
+    checked_by: Mapped[uuid.UUID | None]
     experience_months: Mapped[int]
     experience_approximate: Mapped[bool]
     created_at: Mapped[datetime] = _now()
@@ -230,3 +231,38 @@ class LlmUsage(Base):
     org_id: Mapped[uuid.UUID] = mapped_column(primary_key=True)
     day: Mapped[date] = mapped_column(primary_key=True)
     usd: Mapped[Decimal]
+
+
+class RequirementRow(Base):
+    __tablename__ = "requirements"
+    id: Mapped[uuid.UUID] = _id()
+    org_id: Mapped[uuid.UUID]
+    job_id: Mapped[uuid.UUID]
+    position: Mapped[int]
+    text: Mapped[str]
+    must: Mapped[bool]
+    weight: Mapped[float]
+
+
+class ScoringTask(Base):
+    __tablename__ = "scoring_tasks"
+    org_id: Mapped[uuid.UUID] = mapped_column(primary_key=True)
+    candidate_id: Mapped[uuid.UUID] = mapped_column(primary_key=True)
+    claim: Mapped[uuid.UUID | None]
+    attempts: Mapped[int]
+    run_after: Mapped[datetime]
+
+
+class PairScore(Base):
+    """One requirement against one passage, with the model that said so."""
+
+    __tablename__ = "pair_scores"
+    org_id: Mapped[uuid.UUID] = mapped_column(primary_key=True)
+    candidate_id: Mapped[uuid.UUID] = mapped_column(primary_key=True)
+    requirement_id: Mapped[uuid.UUID] = mapped_column(primary_key=True)
+    kind: Mapped[str]
+    passage_start: Mapped[int] = mapped_column(primary_key=True)
+    passage_end: Mapped[int]
+    score: Mapped[float]
+    model_version: Mapped[str]
+    created_at: Mapped[datetime] = _now()

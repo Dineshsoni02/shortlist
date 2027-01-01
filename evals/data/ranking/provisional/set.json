@@ -2,5 +2,5 @@
   "status": "PROVISIONAL: labelled by AI, not by people",
   "first_labeller": "ai-1 (two separate AI agents, each grading whole jobs)",
   "second_labeller": "ai-2 (another AI agent, which did not see the first grades)",
-  "note": "Jobs and resumes are made up, by two further AI agents. Agreement between two AI labellers is not human agreement."
+  "note": "Jobs and resumes are made up, by two further AI agents. Agreement between two AI labellers is not human agreement: here both are the same AI model in separate sessions, reading resumes written to be clear, so it shows that the grades can be repeated, not that they are right."
 }

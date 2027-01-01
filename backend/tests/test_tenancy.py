@@ -29,7 +29,8 @@ def test_X_TEN_01_every_endpoint_refuses_another_organisations_ids(
         reply = a.http.request(
             method,
             path.format(**ids),
-            content=pdf("from A") if method == "POST" else None,
+            content=pdf("from A") if path.endswith("/resumes") and method == "POST" else None,
+            json=None if path.endswith("/resumes") else {"items": []},
             headers={"Idempotency-Key": uuid.uuid4().hex, "X-Filename": "a.pdf"},
         )
         assert reply.status_code in (403, 404), f"{method} {path} gave {reply.status_code}"
