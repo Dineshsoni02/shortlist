@@ -4,12 +4,13 @@ It gets no secrets (an empty environment), no file names and no database. It lim
 before it reads a single byte; the worker enforces time and memory from outside as well."""
 
 import json
+import re
 import resource
 import sys
 import unicodedata
 from typing import Any
 
-from app.parsing.model import Hidden, Line, Parsed, Refused
+from app.parsing.model import WIDE, Hidden, Line, Parsed, Refused
 
 
 def _limit(cpu_seconds: int, memory_mb: int) -> None:
@@ -30,7 +31,7 @@ def _clean(parsed: Parsed) -> None:
         text = unicodedata.normalize("NFC", item.text)
         kept = "".join(c for c in text if c in "\n\t" or unicodedata.category(c)[0] != "C")
         removed += len(text) - len(kept)
-        item.text = " ".join(kept.split())
+        item.text = WIDE.join(" ".join(part.split()) for part in re.split(r"\s{3,}", kept.strip()))
     parsed.lines = [line for line in parsed.lines if line.text]
     if removed > 5:
         parsed.notes.append("odd_characters")

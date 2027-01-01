@@ -40,6 +40,8 @@ ignore = ["RUF001", "RUF002", "RUF003"]
 # Long patterns and "if this rule, then if that" read better left alone.
 "src/app/redact.py" = ["E501", "SIM102"]
 "src/app/vocabulary.py" = ["E501"]
+"src/app/sections.py" = ["E501"]
+"src/app/extract.py" = ["E501"]
 "tests/**" = ["S101", "S105", "S106", "S603", "S607", "S311"]
 "../scripts/*" = ["S603", "S607", "S310"]
 "../evals/**" = ["E402"]

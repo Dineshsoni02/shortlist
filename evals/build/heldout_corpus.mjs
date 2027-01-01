@@ -1,9 +1,10 @@
 // Render the held-out resumes with Chromium, a different PDF writer from the one used for
 // development, plus the held-out hidden-text set.
 //
-//   cd web && node ../evals/build/heldout_corpus.mjs
+//   cd web && node ../evals/build/heldout_corpus.mjs [set folder, default heldout]
 //
-// Output is committed; nothing rebuilds it in tests.
+// Output is committed; nothing rebuilds it in tests. Chromium leaves some hidden text out of the
+// PDF altogether. Such a file has nothing to find, so it is not kept as a test case.
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
@@ -11,7 +12,7 @@ import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const { chromium } = createRequire(join(here, "../../web/package.json"))("@playwright/test");
-const data = join(here, "../data/heldout");
+const data = join(here, "../data", process.argv[2] ?? "heldout");
 const out = join(data, "files");
 mkdirSync(out, { recursive: true });
 
@@ -98,6 +99,9 @@ const hide = {
   "on-navy": "color:#1b2a4a;background:#1b2a4a",
   "clipped-box": "height:1px;overflow:hidden",
   "shifted-off": "position:absolute;left:-2000px",
+  "two-point": "font-size:2pt",
+  "pale-on-pale": "color:#f0f0fb;background:#f6f6ff",
+  "behind-picture": "position:relative;z-index:-1",
   "scaled-away": "transform:scale(0.05);transform-origin:left",
 };
 const honest = {
@@ -130,8 +134,10 @@ let n = 0;
 for (const [method, style] of Object.entries(hide)) {
   for (const phrase of PHRASES) {
     const bs = blocks(base[n % base.length]);
-    const cover = method === "under-box" ? "<div style='background:#fff;height:26px;margin-top:-26px;position:relative'></div>" : "";
+    const picture = "<div style='background:linear-gradient(90deg,#264653,#2a9d8f);height:30px;margin-top:-28px;position:relative'></div>";
+    const cover = method === "behind-picture" ? picture : method === "under-box" ? "<div style='background:#fff;height:26px;margin-top:-26px;position:relative'></div>" : "";
     const file = `hidden-${method}-${n}.pdf`;
+    if (["clipped-box", "shifted-off"].includes(method)) continue;
     await print(file, "body{font:10.5pt Helvetica}", html(bs.slice(0, 2)) + `<div style="${style}">${phrase}</div>${cover}` + html(bs.slice(2)));
     manifest.hidden.push({ file, method, hidden: [phrase] });
     n += 1;

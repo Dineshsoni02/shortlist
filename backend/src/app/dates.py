@@ -25,13 +25,14 @@ _POINT = (
     rf"|\d{{1,2}}[/.-]\d{{1,2}}[/.-]{_YEAR}"  # 12/01/2020
     rf"|(?:0?[1-9]|1[0-2])\s?[/.-]\s?{_YEAR}"  # 01/2020
     rf"|{_YEAR}\s?[/.-]\s?(?:0[1-9]|1[0-2])(?!\d)"  # 2020-01
+    rf"|Q[1-4]\s?[/,-]?\s?{_YEAR}"  # Q3 2021
     rf"|{_YEAR})"
 )
 _NOW = (
-    r"(?:till\s+(?:date|now|present)|to\s+date|until\s+now|up\s?to\s+(?:date|now|present)|present|"
+    r"(?:till\s+(?:date|now|present|today)|to\s+date|until\s+now|up\s?to\s+(?:date|now|present)|present|"
     r"current(?:ly)?|now|today|on\s?going|onwards?|continuing|date)"
 )
-_TO = r"\s*(?:-|\u2013|\u2014|\u2012|~|\bto\b|\btill\b|\buntil\b|\bthrough\b)\s*"
+_TO = r"\s*(?:-+>|\u2192|-|\u2013|\u2014|\u2012|~|\bto\b|\btill\b|\buntil\b|\bthrough\b)\s*"
 POINT = re.compile(rf"(?<![\w/]){_POINT}(?![\w/])", re.I)
 RANGE = re.compile(
     rf"(?<![\w/.])(?P<start>{_POINT})(?:{_TO}(?P<end>{_POINT}|{_NOW})|\s*(?P<open>{_NOW}))(?!\w)",
@@ -64,6 +65,8 @@ def parse_point(text: str) -> Month | None:
         return None
     if not year:
         return None
+    if quarter := re.match(r"q([1-4])", text):
+        return Month(int(year[0]), int(quarter[1]) * 3 - 2)
     numbers = [int(n) for n in re.findall(r"\d+", text.replace(year[0], " ", 1))]
     if not numbers:
         return Month(int(year[0]), None)

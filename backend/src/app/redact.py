@@ -15,7 +15,7 @@ from dataclasses import dataclass, replace
 from app.dates import POINT, RANGE
 from app.sections import Section, heading_kind
 from app.vocabulary import (
-    DEMONYMS,
+    COMMUNITIES,
     PLACES,
     POSTCODE,
     STREET,
@@ -60,10 +60,13 @@ UNSURE = {
     "digits_left": "A long number that may be a phone or identity number was left in.",
 }
 
-EMAIL = re.compile(r"[\w.+%-]+\s?@\s?[\w-]+(?:\.[\w-]+)+")
+EMAIL = re.compile(
+    r"[\w.+%-]+\s?@\s?[\w-]+(?:\.[\w-]+)+|[\w.+-]+\s*[\[(]\s*at\s*[\])]\s*[\w-]+(?:\s*[\[(]\s*dot\s*[\])]\s*\w+|\.\w+)+",
+    re.I,
+)
 PHONE = re.compile(r"(?<![\w.])(?:\+|\(\+?|00)?\d(?:[\s().\-\u2013/]{0,3}\d){6,14}(?!\w)")
 PHONE_LABEL = re.compile(
-    r"(?:ph(?:one)?|mob(?:ile)?|tel(?:ephone)?|cell|contact|whats\s?app|call|fax|m|t|p)"
+    r"(?<![A-Za-z])(?:ph(?:one)?|mob(?:ile)?|tel(?:ephone)?|cell|contact|whats\s?app|call|fax|m|t|p)"
     r"(?:\s*(?:no|number|#))?\.?\s*[:.\-]*\s*$", re.I,
 )  # fmt: skip
 LINK = re.compile(
@@ -78,75 +81,96 @@ BARE_DOMAIN = re.compile(
 )  # fmt: skip
 
 HANDLE_LABEL = re.compile(
-    r"\b(?:skype|twitter|instagram|insta|telegram|github|linkedin|behance|medium|wechat|line\s+id|x)"
+    r"\b(?:skype|hackerrank|leetcode|kaggle|gitlab|facebook|fb|orcid|dribbble|tiktok|youtube|twitter|instagram|insta|telegram|github|linkedin|behance|medium|wechat|line\s+id|x)"
     r"(?:\s+(?:id|handle))?\s*[:\-\u2013]\s*(?=\S)", re.I,
 )  # fmt: skip
 ID_LABEL = re.compile(
     r"\b(?:passport|aadhaa?r|pan|ssn|nric|cnic|national\s+id(?:entity)?|driving\s+licen[cs]e|"
     r"voter\s+id|social\s+security|id\s+card)(?:\s+(?:card\s+)?(?:no|number|#))?\.?\s*[:\-\u2013]\s*", re.I,
 )  # fmt: skip
-_SEP = r"\s*[:\-\u2013=]+\s*"
+_SEP = r"(?:\s*[:\-\u2013=]+\s*|[ ]{3,})"
 DOB_LABEL = re.compile(
-    r"\b(?:date\s+of\s+birth|d\.?\s?o\.?\s?b\b\.?|birth\s?da(?:te|y)|born(?:\s+on)?)", re.I
+    r"\b(?:date\s+of\s+birth|d\.?\s?o\.?\s?b\b\.?|birth\s?da(?:te|y)|birth|year\s+of\s+birth|born(?:\s+on)?)",
+    re.I,
 )
+_YEARS = r"(?:\s*(?:years?|yrs?)(?:\s+(?:old|\d+\s+months?))?)?"
 AGE = re.compile(
-    r"\b(?:aged?" + r"\s*[:\-\u2013]?\s*)(\d{2}(?:\s*(?:years?|yrs?)(?:\s+old)?)?)\b"
+    rf"\b(aged?(?:\s*(?:&|and|/)\s*[\w.]+)?\s*[:\-\u2013]?\s*\d{{2}}{_YEARS})\b"
     r"|\b(\d{2}[\s-]*(?:years?|yrs?)[\s-]*(?:old|of\s+age|young))\b", re.I,
 )  # fmt: skip
 SHORT_AGE = re.compile(r"(?<![\w.])(\d{2}\s*(?:years?|yrs?|y/?o)\.?)(?=\s*(?:$|[,;|/)\n]))", re.I)
 GENDER = re.compile(
-    r"(?<![\w/])(?:(?:he|she|they)\s?/\s?(?:him|her|them)(?:\s?/\s?(?:his|hers|theirs))?"
-    r"|s/o|d/o|w/o|h/o|himself|herself|males?|females?|transgender|non-?binary"
-    r"|women['\u2019]?s?|woman['\u2019]?s?|men['\u2019]s|mens|lad(?:y|ies)|gentlem[ae]n|girls?['\u2019]?|boys?['\u2019]?"
-    r"|(?:chair|sales|sports?|fore|spokes|crafts|business|police|camera|repair|trades|fire|post|hand)m[ae]n(?:ship)?"
+    r"(?<!\w)(?:(?:he|she|they)\s?/\s?(?:him|her|them)(?:\s?/\s?(?:his|hers|theirs))?"
+    r"|s/o|d/o|w/o|h/o|himself|herself|bhai|behen|didi|sir|madam|ma['\u2019]am|males?|females?|transgender|non-?binary"
+    r"|wom[ae]n['\u2019]?s?|men(?:['\u2019]?s)?|man['\u2019]s|lad(?:y|ies)|gentlem[ae]n|girls?['\u2019]?|boys?['\u2019]?"
+    r"|(?:chair|sales|sports?|fore|spokes|crafts|business|police|camera|repair|trades|fire|post|hand|service|drafts|watch|line|delivery|door|weather)m[ae]n(?:ship)?"
     r"|(?:chair|sales|sports?|business|police|spokes)wom[ae]n"
     r"|wait(?:er|ress)|host(?:ess)|actress|stewardess|headm(?:aster|istress)|house(?:wife|husband)"
-    r"|mothers?|fathers?|mother-in-law|daughters?|sons?|wife|husband|brothers?|sisterhood|brotherhood|sorority|fraternity"
-    r"|motherhood|fatherhood|mum|mom|dad|widow(?:er)?|bride|groom)(?!\w)", re.I,
+    r"|mothers?(?!\s+tongue)|fathers?|mother-in-law|daughters?|sons?|wife|husband|brothers?|sisterhood|brotherhood|sorority|fraternity"
+    r"|motherhood|fatherhood|mum|mom|dad|widow(?:er)?|bride|groom)(?:['\u2019]s)?(?!\w)", re.I,
 )  # fmt: skip
 PRONOUN = re.compile(r"(?<![\w/.'\u2019-])(?:[Hh]e|[Ss]he|[Hh]im|[Hh]is|[Hh]ers?)(?![\w/]|\.\w)")
 HONORIFIC = re.compile(
-    r"(?<![\w.])(?:Mrs?|Ms|Miss|Smt|Shri|Sri|Kumari|Km|Sardar|Madam|Sir|Messrs|MR|MRS|SMT|SHRI|KUMARI|MISS)"
-    r"\.?(?=\s+(?:[A-Z]|$))"
+    r"(?<![\w.])(?:Mrs?|Ms|Mx|Miss|Smt|Shri|Sri|Sh|Kumari|Km|Sardar|Messrs|MR|MRS|MS|SMT|SHRI|KUMARI|MISS|"
+    r"Se\u00f1or(?:a|ita)?|Sra|Herr|Frau|Mme|Mlle|Monsieur|Madame|Signora?|Encik|Puan|Cik|Bapak|Ibu|Pak|"
+    r"Khun|Alhaji|Alhaja|Hajia|Mzee)\.?(?!\s+(?:Office|Excel|Word|Access|Project|Teams|PowerPoint|Outlook|SQL|Dynamics|Windows|Visio|Degree|in|from)\b)(?=\s+(?:[A-Z]|$))"
 )
 KIN_LABEL = re.compile(
     r"\b(father|mother|husband|wife|spouse|guardian|parent|brother|sister|partner|nominee|emergency\s+contact)"
-    r"(?:['\u2019]?s)?(?:\s*/\s*\w+(?:['\u2019]s)?)?(?:\s+name)?" + _SEP, re.I,
+    r"(?:['\u2019]?s)?(?:\s*/\s*\w+(?:['\u2019]s)?)?(?:\s+name)?(?:" + _SEP + r"|\s+(?=[A-Z][a-z]+\s+[A-Z]))", re.I,
 )  # fmt: skip
 NAME_LABEL = re.compile(
-    r"(?:^|(?<=[\s.(|]))(?:(?:full|candidate|applicant|first|last|middle|sur|my)\s?(?:['\u2019]s\s+)?name|name(?:\s+of\s+(?:the\s+)?"
-    r"(?:candidate|applicant))?|signature|signed|surname)(?:\s+in\s+full)?" + _SEP, re.I,
+    r"(?:^|(?<=[\s.(|]))(?:(?:full|english|given|legal|preferred|candidate|applicant|first|last|middle|sur|my)\s?(?:['\u2019]s\s+)?name|name(?:\s+of\s+(?:the\s+)?"
+    r"(?:candidate|applicant)|\s+as\s+per\s+\w+)?|signature(?:\s*/\s*\w+)?|signed|surname)(?:\s+in\s+full)?"
+    + _SEP + r"|\bfull\s+name\s+(?=[A-Z])", re.I,
 )  # fmt: skip
-MARITAL_LABEL = re.compile(r"\b(?:marital|civil|family)\s+status" + _SEP, re.I)
+MARITAL_LABEL = re.compile(
+    r"\b(?:marital(?:\s+status)?|(?:civil|family|relationship)\s+status|status|children|dependents|dependants)"
+    + _SEP, re.I,
+)  # fmt: skip
+_CHILD = r"(?:children|child|kids?|sons?|daughters?|twins|boys?|girls?)"
+_COUNT = r"(?:no|an?|one|two|three|four|five|six|\d)"
+_KIDS = rf"{_COUNT}\s+(?:\w+\s+)?{_CHILD}(?:\s*(?:,|and|&)?\s*{_COUNT}\s+{_CHILD})?"
 MARITAL = re.compile(
-    r"(?<!\w)(?:(?:un|happily\s+|newly\s+)?married(?:\s+(?:with|and)\s+[\w\s]{0,20}?(?:children|child|kids?|sons?|daughters?))?"
-    r"|divorced|divorcee|widowed|bachelor(?=\s*[,.\n|]|$)|spinster|engaged\s+to\s+be\s+married"
-    r"|(?:(?:mother|father|parent|mum|dad)\s+(?:of|to)\s+(?:an?\s+|\w+\s*)?(?:\w+\s+)?(?:children|child|kids?|sons?|daughters?|twins|boys?|girls?|one|two|three|four))"
-    r"|(?:no|one|two|three|four|\d)\s+(?:young\s+|small\s+|school-age\s+)?(?:children|child|kids?|sons?|daughters?))(?!\w)", re.I,
+    rf"(?<!\w)(?:(?:(?:not|happily|newly|recently|never|un)[\s-]*)?married(?:[,.]?\s+(?:with\s+|and\s+)?{_KIDS})?"
+    rf"|otherwise\s+single|by\s+marriage|divorced|divorcee|widowed|bachelor(?=\s*[,.\n|]|$)|spinster"
+    rf"|engaged\s+to\s+be\s+married|in\s+a\s+(?:civil\s+)?partnership|single\s+(?:mother|father|parent)"
+    rf"|(?:mother|father|parent|mum|mom|dad)\s+(?:of|to)\s+(?:{_KIDS}|{_COUNT}\b|{_CHILD}))(?!\w)", re.I,
 )  # fmt: skip
+KIDS = re.compile(rf"(?<!\w){_KIDS}(?!\w)", re.I)
 ORIGIN_LABEL = re.compile(
-    r"\b(?:nationality|citizen(?:ship)?|religion|caste(?:\s*/\s*\w+)?|sub-?caste|category|community|ethnicity|race|domicile|"
-    r"religion\s*/\s*caste|mother\s+tongue)" + _SEP, re.I,
+    r"\b(?:nationality|citizen(?:ship)?|religion|faith|tribe|denomination|ethnic\s+(?:group|origin)|caste|sub-?caste|"
+    r"category|community|ethnicity|race|domicile)(?:\s*[/&]\s*\w+)?" + _SEP, re.I,
 )  # fmt: skip
 ORIGIN = re.compile(
-    r"(?<!\w)(?:hindu(?:ism)?|muslim|islam(?:ic)?|christian(?:ity)?|sikh(?:ism)?|buddhis[tm]|jain(?:ism)?|parsi|zoroastrian|"
-    r"jew(?:ish)?|catholic|protestant|atheist|brahmin|dalit|obc|[A-Z][a-z]+(?:an|ese|ish|i)(?=\s+(?:national|citizen|passport)))(?!\w)", re.I,
-)  # fmt: skip
+    r"(?<!\w)[A-Z][a-z]+(?:an|ese|ish|i|ic|ch)\s+(?:national|citizen|passport(?:\s+holder)?)(?!\w)"
+)
 ADDRESS_LABEL = re.compile(
     r"\b(?:(?:(?:permanent|current|present|postal|mailing|home|residential|correspondence|communication|local|native|office)\s+)*"
     r"(?:address|addr)(?:\s+for\s+\w+)?|residence|residing\s+at|lives?\s+in|living\s+in|based\s+in|hometown|home\s+town|"
-    r"native\s+place|location|place|city|chamber|resident\s+of)(?:\s*[:\-\u2013]+\s*|(?<=in)\s+|(?<=at)\s+|(?<=of)\s+)", re.I,
+    r"native\s+place|location|place|city|chamber|resident\s+of|home|now\s+in|remote\s+from|settled\s+in|residing\s+in)(?:\s*[:\-\u2013]+\s*|(?<=in)\s+|(?<=at)\s+|(?<=of)\s+|(?<=from)\s+)", re.I,
 )  # fmt: skip
 OTHER_PERSON = re.compile(
     r"\b(?:report(?:s|ed|ing)?\s+(?:directly\s+)?to|under\s+(?:the\s+)?(?:guidance|supervision|mentorship)\s+of|"
-    r"supervis(?:ed|or)\s*(?:by|:)|mentored\s+by|managed\s+by|guide\s*:|advis[eo]r\s*:|manager\s*:|referred\s+by|"
+    r"referees?\s*:|(?<!\w)C\.A\.(?=\s+[A-Z])|supervis(?:ed|or)\s*(?:by|:)|mentored\s+by|managed\s+by|guide\s*:|advis[eo]r\s*:|manager\s*:|referred\s+by|"
     r"assist(?:ed|ant\s+to|ing)|worked\s+(?:with|under)|junior\s+to|reference\s*:|contact\s+person\s*:)\s+", re.I,
 )  # fmt: skip
+CALLED = re.compile(
+    r"\b(?:calls?|called|call)\s+(?:me|him|her)\s+(?:Miss\s+|Mr\.?\s+|Ms\.?\s+)?|\b(?:known\s+as|goes\s+by|nicknamed)\s+|"
+    r"\b(?:signed|friends(?:\s+and\s+\w+)?:|write\s+to\s+\w+\s+as(?:\s+Dr\.?)?)\s+(?=[A-Z])"
+)
+CITED = re.compile(
+    r"(?<!\w)(?:(?:da|de|van|von|del|di|el|al)\s+)?[A-Z\u00c0-\u00de][\w'\u2019-]+(?:\s[A-Z\u00c0-\u00de][\w'\u2019-]+)?,\s(?:[A-Z]\.[\s-]?){1,4}"
+)
+AFTER_QUOTE = re.compile(r"[\"\u201d.]\s*[(\-\u2013\u2014]*\s*(?=[A-Z])")
 TAUGHT = re.compile(
     r"\b(?:mentored|mentoring|trained|coached|supported|supporting|hired|supervised|supervising|succeeded|replaced|"
     r"alongside|deputised\s+for|deputy\s+to)\s+(?=[A-Z])"
 )
-TITLE = r"(?:Dr|Prof|Professor|Adv|Advocate|Er|CA|Capt|Captain|Col|Major|Rev|Fr|Sr|Justice|Hon|Engr|Ar)\.?"
+TITLE = (
+    r"(?:Dr|Prof|Professor|Adv|ADV|Advocate|Er|CA|C\.A|Capt|Captain|Col|Rev|Fr|Sr|Hon|Engr|Eng|Ing|Arq|"
+    r"Lic|Ar|Hav|Sgt|Cpt|Lt|Maj)\.?(?:\s*\(Retd\.?\))?"
+)
 # One word of a person's name, and a run of them.
 _PART = r"(?:[A-Z\u00c0-\u00de][^\W\d_]*(?:['\u2019-][^\W\d_]+)*\.?|(?:bin|binti|al|el|de|da|van|von|der|den|di|le|la|du|dos|bint|ibn|ul|ur|e)(?=\s))"
 PERSON = re.compile(rf"(?:{TITLE}\s+)?{_PART}(?:\s+{_PART}){{0,4}}")
@@ -288,9 +312,10 @@ def redact(text: str, sections: list[Section], hints: Iterable[str] = ()) -> Res
     for hint in hints:
         if hint.strip() and hint in text:
             names.append(hint.strip())
-    _other_people(doc)
+    _other_people(doc, names)
     _remove_names(doc, names)
     _addresses(doc)
+    _places_again(doc)
     _check_leftovers(doc, names)
     return Result(_merge(doc.spans), sorted(set(doc.unsure)))
 
@@ -385,7 +410,7 @@ def _contacts(doc: _Document) -> None:
     for m in HANDLE_LABEL.finditer(doc.text):
         if value := re.match(r"[^\s|,;]+", doc.text[m.end() :]):
             if doc.personal(m.start()) and not doc.taken(m.end(), m.end() + value.end()):
-                doc.add("URL", m.end(), m.end() + value.end())
+                doc.add("URL", m.start(), m.end() + value.end())
     for m in ID_LABEL.finditer(doc.text):
         value = re.match(r"(?=[^\n]{0,8}\d)[A-Z\d][A-Z\d \-/]{4,20}", doc.text[m.end() :])
         if value:
@@ -441,7 +466,7 @@ def _labelled_values(doc: _Document) -> None:
     for m in DOB_LABEL.finditer(doc.text):
         after = doc.text[m.end() : m.end() + 45]
         if point := re.search(
-            POINT.pattern + r"|\b\d{1,2}\s*[/.\-]\s*\d{1,2}\s*[/.\-]\s*\d{2,4}\b"
+            POINT.pattern + r"|\b\d{1,2}\s*[/.\-]\s*\d{1,2}\s*[/.\-]\s*['\u2019]?\d{2,4}\b"
             r"|\b\d{4}[/.\-]\d{1,2}[/.\-]\d{1,2}\b", after, re.I,
         ):  # fmt: skip
             start = m.end() + point.start()
@@ -464,7 +489,7 @@ def _labelled_values(doc: _Document) -> None:
             value = doc.text[start:end]
             if label == "NATIONALITY" and not doc.personal(m.start()) and len(value) > 30:
                 continue
-            cut = re.match(r"[^,;(.]{1,40}", value)
+            cut = re.match(r".{1,60}", value)
             doc.add(label, start, start + (cut.end() if cut else 0))
     for m in KIN_LABEL.finditer(doc.text):
         start, end = _value(doc, m.end())
@@ -506,28 +531,16 @@ def _gender_age_family(doc: _Document) -> None:
     for m in AGE.finditer(doc.text):
         group = 1 if m[1] else 2
         doc.add("AGE", *m.span(group))
+    _loose_facts(doc)
     for m in SHORT_AGE.finditer(doc.text):
         if doc.personal(m.start()) and 16 <= int(m[1][:2]) <= 75:
             doc.add("AGE", *m.span(1))
-    for offset, line in doc.lines():
-        if not doc.personal(offset):
-            continue
-        for at, piece in _pieces(line):
-            start, end = offset + at, offset + at + len(piece)
-            if re.fullmatch(r"[1-6]\d", piece.strip()) and re.search(
-                r"(?i)\b(?:male|female|single|married|indian|m|f)\b", line
-            ):
-                doc.add("AGE", start, end)
-            elif re.fullmatch(r"[A-Za-z ]+", piece) and piece.strip().lower() in DEMONYMS:
-                doc.add("NATIONALITY", start, end)
     for m in GENDER.finditer(doc.text):
         if m[0].lower().startswith(("s/o", "d/o", "w/o", "h/o")):
-            if person := re.compile(r"\s*\.?\s*").match(doc.text, m.end()):
+            if person := re.compile(r"[\s.:]*").match(doc.text, m.end()):
                 found = PERSON.match(doc.text, person.end())
                 if found:
                     doc.add("OTHER_NAME", *found.span())
-        if KIN_LABEL.match(doc.text, m.start()):
-            continue  # the field's own label, such as "Father's Name:", says nothing
         if m[0].lower() == "postman" and doc.kind_at(m.start()) == "skills":
             continue  # the testing tool
         if re.search(r"(?:&|\band)\s+$", doc.text[: m.start()][-6:]) and m[0] in (
@@ -542,8 +555,62 @@ def _gender_age_family(doc: _Document) -> None:
     for m in HONORIFIC.finditer(doc.text):
         doc.add("GENDER", *m.span())
     for m in ORIGIN.finditer(doc.text):
-        if doc.personal(m.start()) or "national" in doc.text[m.end() : m.end() + 10]:
-            doc.add("NATIONALITY", *m.span())
+        doc.add("NATIONALITY", *m.span())
+
+
+_NUMBER_WORD = re.compile(
+    r"(?i)(?:twenty|thirty|forty|fifty|sixty)(?:[\s-](?:one|two|three|four|five|six|seven|eight|nine))?"
+)
+_WORK = ("experience", "education", "skills", "projects", "certifications", "awards", "languages")
+
+
+def _loose_facts(doc: _Document) -> None:
+    """Facts without a label, as in "F / 30 / Single / Muslim" or "Born 1990. Mizo, Baptist."."""
+    for offset, line in doc.lines():
+        if doc.kind_at(offset) in _WORK or re.match(
+            r"(?i)\W*(?:languages?|linguistic|mother\s+tongue|speaks?)\b", line
+        ):
+            continue
+        facts = [
+            (offset + m.start(), m[0].strip())
+            for m in re.finditer(r"[^,;|/.\u00b7\u2022\u2013\u2014]+", line)
+            if m[0].strip()
+        ]
+        facts = [(at + len(re.match(r"\s*", doc.text[at:])[0]), fact) for at, fact in facts]  # type: ignore[index]
+        found = 0
+        for at, fact in facts:
+            bare = re.sub(r"[()]", "", fact)
+            words = tokens(bare)
+            if re.fullmatch(r"(?i)single", bare):
+                doc.add("MARITAL", at, at + len(fact))
+            elif KIDS.search(fact) and doc.taken(offset, offset + len(line)):
+                kids = KIDS.search(fact)
+                if kids:
+                    doc.add("MARITAL", at + kids.start(), at + kids.end())
+            elif (
+                words
+                and words[0] not in ("religion", "nationality", "faith", "citizenship")
+                and not (words[0] in ("sc", "st", "oc", "bc", "nt") and not bare.isupper())
+                and all(w in COMMUNITIES for w in words)
+            ) and not re.search(r"\d", fact):
+                doc.add("NATIONALITY", at, at + len(fact))
+            elif _NUMBER_WORD.fullmatch(bare):
+                doc.add("AGE", at, at + len(fact))
+            else:
+                continue
+            found += 1
+        if not found and not doc.taken(offset, offset + len(line)):
+            continue
+        beside = found or any(
+            s.label in ("MARITAL", "NATIONALITY", "GENDER", "AGE")
+            and offset <= s.start < offset + len(line)
+            for s in doc.spans
+        )
+        for at, fact in facts:
+            if beside and re.fullmatch(r"[1-6]\d(?:\s*(?:years?|yrs?|y/?o))?", fact):
+                doc.add("AGE", at, at + len(fact))
+            elif beside and re.fullmatch(r"[MF]", fact):
+                doc.add("GENDER", at, at + len(fact))
 
 
 # Names
@@ -561,8 +628,8 @@ def _pieces(line: str) -> Iterator[tuple[int, str]]:
 
 
 def _looks_like_name(text: str, lower_case_ok: bool = False) -> bool:
-    text = text.strip().strip("().,")
-    parts = text.split()
+    text = re.sub(r"[\"\u201c\u201d]", "", text.strip().strip("().,"))
+    parts = [p for p in text.split() if len(p.strip(".")) > 1] or text.split()[:1]
     if not 1 <= len(parts) <= 5 or not re.fullmatch(
         r"[^\W\d_]+[^\W\d_.'\u2019\s-]*(?:[\s.'\u2019-]+[^\W\d_]+\.?)*\.?", text
     ):
@@ -570,7 +637,7 @@ def _looks_like_name(text: str, lower_case_ok: bool = False) -> bool:
     lowered = tokens(text)
     if any(w in NOT_A_NAME for w in lowered) or heading_kind(text):
         return False
-    if is_job_title(text) or (len(parts) > 1 and is_organisation(text)):
+    if is_job_title(text) or (len(text.split()) > 1 and is_organisation(text)):
         return False
     if (lowered and all(w in PLACES for w in lowered)) or all(w in TECH_WORDS for w in lowered):
         return False
@@ -590,9 +657,20 @@ def _candidate_names(doc: _Document) -> list[str]:
             continue
         start, end = _next_line_value(doc, m.end())
         value = re.sub(HONORIFIC.pattern, " ", doc.text[start:end]).strip()
-        value = re.split(r"\s{2,}|[,(|]", value)[0].strip(" .")
+        value = re.split(r"\s{2,}|[,(|]|(?<=[a-z]{2})\.\s", value)[0].strip(" .")
         if value and len(value.split()) <= 6 and not any(c.isdigit() for c in value):
             found.append(value)
+
+    for m in CALLED.finditer(doc.text):
+        called = PERSON.match(HONORIFIC.sub(lambda t: " " * len(t[0]), doc.text), m.end())
+        called = called or re.compile(r"[a-z]{3,}").match(doc.text, m.end())
+        if called:
+            found.append(called[0].strip(" ."))
+
+    for offset, line in [*doc.lines()][:6]:
+        if re.fullmatch(r"\s*(?:[A-Z]\s{1,4}){3,}[A-Z]\s*", line):  # J A N E   D O E
+            found.append(" ".join("".join(w.split()) for w in re.split(r"\s{2,}", line.strip())))
+            doc.add("NAME", offset, offset + len(line))
 
     labelled = bool(found)
     handles = " ".join(
@@ -612,6 +690,7 @@ def _candidate_names(doc: _Document) -> list[str]:
             lambda m: " " * len(m[0]), clean,
         )  # fmt: skip
         clean = re.sub(rf"^\s*{TITLE}\s+", lambda m: " " * len(m[0]), clean)
+        clean = re.sub(r"(?i)\s+[sdwh]/o\b.*", "", clean)
         for at, piece in _pieces(clean):
             if doc.taken(offset + at, offset + at + len(piece)):
                 continue
@@ -660,6 +739,11 @@ def _remove_names(doc: _Document, names: list[str]) -> None:
                 single = " " not in name.strip()
                 if single and _reads_as_word(doc, m.start(), m.end()):
                     continue
+                doc.add("NAME", *m.span())
+    for name in names:
+        letters = "".join(w[0] for w in re.findall(r"[^\W\d_]+", name)).upper()
+        if len(letters) >= 3:
+            for m in re.finditer(rf"(?<!\w){letters}(?!\w)", doc.text):
                 doc.add("NAME", *m.span())
     nicknames = {
         w
@@ -712,6 +796,18 @@ def _next_to_name(doc: _Document, start: int, end: int) -> bool:
     )
 
 
+_MONTHS = frozenset(
+    ["january", "february", "march", "april", "may", "june", "july", "august", "september"]
+)
+_VERB = re.compile(
+    r"is|was|has|had|does|did|writes|leads|led|works|worked|runs|ran|builds|built|joined|brings|holds|"
+    r"enjoys|specialises|specializes|believes|manages|managed|teaches|speaks|loves|also|can|"
+    r"designs|makes|helps|started|began|spent|moved|lives|cooks|sells|studied|tastes|keeps|never|"
+    r"treats|explains|stays|knows|gets|takes|handles|plans|cares|trains|drives|likes|wants|grew|who|"
+    r"became|came|served|serves|reads|closes|fixes|turned|learned|learnt|delivers|delivered|oversees"
+)
+
+
 def _reads_as_word(doc: _Document, start: int, end: int) -> bool:
     """For names that are also words: does this use read as the word?"""
     word = doc.text[start:end].lower()
@@ -727,19 +823,35 @@ def _reads_as_word(doc: _Document, start: int, end: int) -> bool:
     line = doc.text[line_start : doc.line_end(start)]
     if line.strip(" ().,") == doc.text[start:end] and doc.kind_at(start) != "skills":
         return False  # alone on a line: a title or a signature
-    if doc.kind_at(start) == "skills":
+    if doc.kind_at(start) == "skills" and len(line.split()) < 7:
         return True
     if re.search(
         r"(?:^|\n)(?:About|Meet|Hi,? I(?:'|\u2019)?a?m|I am)\s+$",
         doc.text[max(start - 14, 0) : start],
     ):
         return False
-    follows = re.match(r"\s+(\w+)", doc.text[end:])
-    verb = follows and re.fullmatch(
-        r"(?:is|was|has|had|writes|leads|led|works|worked|runs|ran|builds|built|joined|brings|holds|"
-        r"enjoys|specialises|specializes|believes|manages|managed|teaches|speaks|loves|also|can|will|"
-        r"designs|makes|helps|started|began|spent|moved|lives|cooks|sells|studied)", follows[1])  # fmt: skip
-    return not verb
+    before = doc.text[line_start:start]
+    after = doc.text[end : doc.line_end(start)]
+    opens = not before.strip(" \"\u201c'\u2018(") or before.rstrip().endswith(
+        (".", ":", "!", "?", "\u2013")
+    )
+    follows = re.match(r"\s+(\w+)", after)
+    verb = bool(follows and _VERB.fullmatch(follows[1]))
+    if re.search(r"[\"\u201c]\s*$", before):
+        return not (verb or (follows and re.fullmatch(r"[a-z]{3,}s", follows[1])))
+    if word in TECH_WORDS:
+        return not verb
+    if re.match(r"\s+(?:\d|[A-Z])", after) or re.search(
+        r"(?<![\w])(?!(?:When|If|As|The|Yes|No|For|With|Ask|And|But|That|Our|My|Since|Then)\s)[A-Z][\w&]*\s$",
+        before,
+    ):
+        return True  # April 2021, Hope Centre: part of a date or a longer name
+    if word in PLACES or word in _MONTHS:
+        placed = re.search(r"\b(?:in|at|to|from|near|until|since|by|and|of)\s+(?:the\s+)?$", before)
+        return bool(placed or re.match(r",\s*[A-Z]|\s+and\s+[A-Z]", after))
+    if opens:
+        return not verb
+    return False  # a capital in the middle of a sentence
 
 
 def _take_initials(doc: _Document) -> None:
@@ -753,13 +865,13 @@ def _take_initials(doc: _Document) -> None:
                 start -= len(m[0])
         if m := re.search(rf"(?<!\w){TITLE}[ ]+$", doc.text[max(start - 12, 0) : start]):
             start -= len(m[0])
-        if m := re.match(r"(?:\s[A-Z]\.?(?!\w)){1,2}", doc.text[end:]):
+        if m := re.match(r"(?:[ ][A-Z]\.?(?!\w)){1,2}", doc.text[end:]):
             end += m.end()
         if (start, end) != (span.start, span.end):
             doc.spans.append(Redaction("NAME", start, end))
 
 
-def _other_people(doc: _Document) -> None:
+def _other_people(doc: _Document, names: list[str]) -> None:
     for m in OTHER_PERSON.finditer(doc.text):
         title = HONORIFIC.match(doc.text, m.end())
         start = title.end() + 1 if title else m.end()
@@ -781,6 +893,44 @@ def _other_people(doc: _Document) -> None:
         person = PERSON.match(doc.text, m.end() + 1, doc.line_end(m.end()))
         if person and _looks_like_name(person[0]):
             doc.add("OTHER_NAME", *person.span())
+    own = {w for name in names for w in tokens(name) if len(w) > 2}
+    for m in CITED.finditer(doc.text):
+        if doc.kind_at(m.start()) not in ("experience", "skills"):
+            mine = own & set(tokens(m[0]))
+            doc.add("NAME" if mine else "OTHER_NAME", m.start(), m.end())
+    for offset, line in doc.lines():
+        # "... said so." Savio Gracias, CTO, Some Company
+        for quote in AFTER_QUOTE.finditer(line):
+            person = PERSON.match(line, quote.end())
+            if (
+                person
+                and re.match(r"\s*,\s*\w", line[person.end() :])
+                and len(person[0].split()) > 1
+            ):
+                rest = line[person.end() : person.end() + 50]
+                if _looks_like_name(person[0]) and is_job_title(rest):
+                    doc.add("OTHER_NAME", offset + person.start(), offset + person.end())
+        # The foreman, Jagdish Prasad Suthar, gave me ... / Head Chef Lorenzo Batti will ...
+        if len(line.split()) < 7:
+            continue
+        for word in re.finditer(r"(?<![\w-])[A-Za-z]{4,}(?:,\s*|\s+|:\s*)(?=[A-Z])", line):
+            if not is_job_title(word[0]) or (
+                doc.kind_at(offset) == "experience" and "," in word[0]
+            ):
+                if "foreman" not in word[0].lower():
+                    continue
+            person = PERSON.match(line, word.end())
+            follows = person and re.match(r"(?:,|\s+(?:[a-z]+|\[|\())", line[person.end() :])
+            if person and follows and 2 <= len(person[0].split()) <= 4:
+                if _looks_like_name(person[0]) and not heading_kind(person[0]):
+                    doc.add("OTHER_NAME", offset + person.start(), offset + person.end())
+    for m in re.finditer(r"\bChambers\s+of\s+", doc.text):
+        if person := PERSON.match(doc.text, m.end(), doc.line_end(m.end())):
+            doc.add("OTHER_NAME", *person.span())
+    for m in re.finditer(r"(?<!\w)Sr\.\s+", doc.text):  # a nun or senior nurse, not "Sr. Engineer"
+        person = PERSON.match(doc.text, m.end(), doc.line_end(m.end()))
+        if person and _looks_like_name(person[0]) and doc.kind_at(m.start()) == "references":
+            doc.add("GENDER", m.start(), m.end())
     for section in doc.sections:
         if section.kind != "references":
             continue
@@ -808,7 +958,10 @@ def _without_title(text: str) -> str:
 def _addresses(doc: _Document) -> None:
     for m in ADDRESS_LABEL.finditer(doc.text):
         in_work = doc.kind_at(m.start()) in ("experience", "education", "projects", "skills")
-        if in_work or not re.match(r"[A-Z\d#]", doc.text[m.end() : m.end() + 1] or "A"):
+        lower = doc.text == doc.text.lower()
+        if in_work or (
+            not lower and not re.match(r"[A-Z\d#]", doc.text[m.end() : m.end() + 1] or "A")
+        ):
             continue
         start, end = _value(doc, m.end(), multiline=True)
         if doc.kind_at(m.start()) == "summary":
@@ -829,8 +982,8 @@ def _addresses(doc: _Document) -> None:
             if is_job_title(piece) and not POSTCODE.search(piece):
                 continue
             street = STREET.search(piece) and (any(c.isdigit() for c in piece) or "," in piece)
-            place = bool(words & PLACES) and len(piece.split()) <= 6 and not is_organisation(piece)
-            if POSTCODE.search(piece) or street or place:
+            near = bool(words & PLACES) and len(piece.split()) <= 6 and not is_organisation(piece)
+            if POSTCODE.search(piece) or street or near:
                 label = re.match(r"[\w\s.'\u2019-]{2,25}?\s*[:]\s*", piece)
                 doc.add("ADDRESS", start + (label.end() if label else 0), end)
                 if previous and previous[1] + 1 >= offset:
@@ -841,9 +994,28 @@ def _addresses(doc: _Document) -> None:
         previous = (offset, offset + len(line)) if candidate else None
 
 
+def _places_again(doc: _Document) -> None:
+    """The home town once more beside the signature."""
+    towns = {
+        w
+        for s in doc.spans
+        if s.label == "ADDRESS"
+        for w in re.findall(r"[A-Z][a-z]{3,}", doc.text[s.start : s.end])
+    }
+    tail = [(o, ln) for o, ln in doc.lines() if ln.strip()][-6:]
+    for offset, line in [
+        *tail,
+        *((o, ln) for o, ln in doc.lines() if doc.kind_at(o) == "personal"),
+    ]:
+        for m in re.finditer(r"[A-Z][a-z]{3,}", line):
+            alone = line.strip() == m[0] or re.search(r"\b(?:at|in)\s+$", line[: m.start()])
+            if m[0] in towns and alone:
+                doc.add("ADDRESS", offset + m.start(), offset + m.end())
+
+
 def _bar_pieces(line: str) -> Iterator[tuple[int, str]]:
     position = 0
-    for m in re.finditer(r"\s*(?:\||\u00b7|\u2022|\s{3,}|\t)\s*|$", line):
+    for m in re.finditer(r"\s*(?:\||\u00b7|\u2022|\s[\u2013\u2014]\s|\s{3,}|\t)\s*|$", line):
         piece = line[position : m.start()]
         # An email or phone in a comma-separated line should not hide the town beside it.
         if EMAIL.search(piece) or PHONE.search(piece):

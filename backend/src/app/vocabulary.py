@@ -20,7 +20,18 @@ stewardess librarian translator photographer illustrator animator artist produce
 devops cto ceo cfo coo vp tgt pgt prt fresher freelancer contractor bookkeeper sous commis barista
 captain housekeeper custodian banker teller underwriter actuary economist statistician chemist
 biologist geologist pilot staff volunteer warden matron midwife sister salesperson controller
-controllership generalist recruiter storekeeper practice student teaching
+generalist recruiter storekeeper teaching correspondent reporter columnist anchor presenter packer
+loader helper incharge guard constable foreman forewoman machinist fitter turner operative labourer
+laborer gardener tailor weaver potter carpenter painter mason roofer glazier courier rider conductor
+guide interpreter stylist hairdresser beautician masseuse butcher baker fisherman farmer farmhand
+farmworker grower agronomist veterinarian vet dentist optician optometrist radiographer paramedic
+caregiver carer nanny au-pair childminder headteacher dean registrar provost postdoc postdoctoral
+fellowship demonstrator examiner invigilator counsel magistrate notary broker dealer trader buyer
+merchandising marketer marketeer copywriter videographer cameraman soundman choreographer dancer
+musician drummer singer actor actress model salesman saleswoman salesgirl salesboy server waiter
+waitress host hostess runner dishwasher porter bellboy bellhop concierge supervisor foreperson
+dispatcher controller clerkship apprentice articled trainee analyst volunteer organizer organiser
+campaigner evangelist minister priest pastor imam chaplain
 """)
 
 ORG_WORDS = _words("""
@@ -103,8 +114,32 @@ american canadian mexican brazilian argentinian argentine chilean colombian peru
 english scottish welsh irish french german dutch belgian swiss austrian italian spanish portuguese
 greek turkish polish czech hungarian romanian bulgarian ukrainian russian swedish norwegian danish
 finnish icelandic egyptian moroccan tunisian algerian nigerian ghanaian kenyan ugandan tanzanian
-ethiopian rwandan zimbabwean australian emirati saudi kuwaiti qatari omani bahraini lebanese
+ethiopian rwandan senegalese cameroonian ivorian tibetan colombian ecuadorian venezuelan cuban
+jamaican serbian croatian slovak slovenian latvian lithuanian estonian georgian armenian kazakh uzbek
+mongolian laotian sudanese somali congolese zambian namibian botswanan malian gambian yemeni libyan
+palestinian guatemalan honduran salvadoran bolivian uruguayan paraguayan panamanian dominican haitian zimbabwean australian emirati saudi kuwaiti qatari omani bahraini lebanese
 jordanian syrian iraqi iranian israeli afghan african european asian
+""")
+
+# Peoples, communities, castes, faiths and churches.
+COMMUNITIES = DEMONYMS | _words("""
+hindu hinduism muslim islam islamic christian christianity sikh sikhism buddhist buddhism jain
+jainism parsi zoroastrian jewish judaism catholic protestant presbyterian baptist methodist lutheran
+anglican pentecostal orthodox adventist evangelical shia sunni sufi ahmadi bahai atheist agnostic
+sarna taoist shinto rastafarian coptic maronite druze
+sc st obc ews oc bc mbc general nt sbc open brahmin kshatriya vaishya shudra dalit rajput jat maratha
+kayastha bania yadav kurmi lingayat vokkaliga reddy kamma kapu nair ezhava nadar vanniyar thevar
+mudaliar chettiar iyer iyengar vankar gurjar gujjar meena ahir patidar mahar chamar valmiki ramgarhia
+adivasi scheduled caste tribe tribal backward class gorkha mizo khasi garo jaintia naga ao angami
+sema kuki meitei bodo oraon santal santhal munda ho gond bhil kharia lepcha bhutia tamang sherpa
+kashmiri tibetan punjabi bengali tamil telugu malayali marathi gujarati konkani tulu sindhi
+yoruba igbo hausa fulani edo ijaw tiv zulu xhosa swazi sotho tswana venda ndebele shona kikuyu luo
+luhya kalenjin kamba maasai akan ashanti ewe ga amhara oromo tigray somali hutu tutsi berber amazigh
+arab arabic kurdish kurd pashtun baloch sinhalese malay javanese sundanese batak minangkabau balinese
+chinese hokkien cantonese hakka hmong karen shan mon khmer kinh tagalog cebuano ilocano visayan
+igorot roma romani sami basque catalan latino latina hispanic mestizo maori pacific islander black
+white caucasian native aboriginal indigenous oci nri
+roman baptised practising non faith religion citizen national citizenship passport holder by birth
 """)
 
 STREET = re.compile(
@@ -112,7 +147,7 @@ STREET = re.compile(
     r"gali|galli|marg|chowk|apartments?|apt|floor|phase|p\.?\s?o|post|dist(?:rict)?|taluka?|tehsil|"
     r"village|vill|avenue|ave|rue|drive|boulevard|blvd|near|opp(?:osite)?|behind|society|heights|"
     r"residency|enclave|vihar|puram|pura|wadi|bagh|mohalla|ward|layout|extension|cross|block|"
-    r"p\.?\s?o\.?\s+box|c/o|pin(?:\s?code)?|unit|suite|close|crescent|terrace|stra(?:ss|\u00df)e|calle|"
+    r"p\.?\s?o\.?\s+box|c/o|b/h|vpo|tehsil|distt|chawl|manzil|grove|annexe|kalan|khurd|para|circle|d\.?no|qr\.?\s?no|old\s+no|new\s+no|ward\s+no|pin(?:\s?code)?|unit|suite|close|crescent|terrace|stra(?:ss|\u00df)e|calle|"
     r"via|jalan|jl|towers?|villa|bhavan|bhawan|niwas|nivas|illam|kunj|building|bldg)\b\.?",
     re.I,
 )
@@ -124,7 +159,7 @@ DEGREE = re.compile(
     r"b\.?\s?com|m\.?\s?com|b\.?\s?ed|m\.?\s?ed|b\.?\s?arch|m\.?\s?arch|b\.?\s?des|m\.?\s?des|b\.?\s?eng|m\.?\s?eng|"
     r"b\.?\s?pharm|m\.?\s?pharm|b\.?\s?b\.?\s?a|m\.?\s?b\.?\s?a|b\.?\s?c\.?\s?a|m\.?\s?c\.?\s?a|ll\.?\s?b|ll\.?\s?m|ph\.?\s?d|"
     r"m\.?\s?phil|m\.?b\.?b\.?s|b\.?d\.?s|m\.?d|g\.?n\.?m|a\.?n\.?m|b\.?h\.?m|b\.?f\.?a|m\.?f\.?a|c\.?a|d\.?phil|a\.?\s?a|"
-    r"bachelors?|masters?|doctorate|diploma|associate\s+degree|postgraduate|post\s+graduate|graduate|"
+    r"m\.?s\.?w|b\.?s\.?w|m\.?p\.?t|b\.?p\.?t|b\.?b\.?m|m\.?d\.?s|m\.?s\.?n|b\.?s\.?n|a\.?d\.?n|b\.?a\.?ms|b\.?h\.?ms|b\.?v\.?sc|d\.?pharm|d\.?el\.?ed|n\.?t\.?c|n\.?v\.?q|hnd|hnc|pg\s+diploma|pgdm|pgce|plus\s+two|matric|craft\s+course|licenciatura|licentiate|laurea|magister|diplom|maestr[i\u00ed]a|t[e\u00e9]cnic[oa]|ingenier[oa]|ii\s+puc|waec|wassce|ssce|kcse|o[- ]levels?|h\.s\.c|s\.s\.c|s\.s\.l\.c|bachillerato|ged|jaiib|bachelors?|masters?|doctorate|diploma|associate\s+degree|postgraduate|post\s+graduate|graduate|"
     r"degree|certificate|licence|senior\s+secondary|higher\s+secondary|secondary|intermediate|matriculation|"
     r"class\s+(?:x|xii|10|12)(?:th)?|10\s?\+\s?2|(?:10|12)th|hsc|ssc|sslc|puc|iti|a[- ]levels?|gcses?|"
     r"high\s+school\s+diploma|abitur|baccalaur[e\u00e9]at|foundation)(?!\w)\.?",

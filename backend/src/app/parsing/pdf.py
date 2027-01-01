@@ -13,7 +13,7 @@ import numpy as np
 import pypdfium2 as pdfium
 import pypdfium2.raw as raw
 
-from app.parsing.model import Hidden, Line, Parsed, Refused
+from app.parsing.model import WIDE, Hidden, Line, Parsed, Refused
 from app.parsing.order import Word, reading_order
 
 MAX_SIDE = 5000  # points; A0 paper is 3370
@@ -226,14 +226,16 @@ def _lines(words: list[Found], page: int) -> list[Line]:
         if previous:
             space = min(w.y0 for w in line) - max(w.y1 for w in previous)
             gap = space > 0.45 * size or space < -2 * size
-        # Overlapping copies of a word are how some writers fake bold type.
-        texts = [
-            w.text
-            for i, w in enumerate(line)
-            if i == 0 or w.text != line[i - 1].text or abs(w.x0 - line[i - 1].x0) > 0.3 * w.size
-        ]
+        text = ""
+        for i, w in enumerate(line):
+            before = line[i - 1] if i else None
+            # Overlapping copies of a word are how some writers fake bold type.
+            if before and w.text == before.text and abs(w.x0 - before.x0) < 0.3 * w.size:
+                continue
+            wide = before is not None and w.x0 - before.x1 > 0.9 * w.size
+            text += (WIDE if wide else " " if before else "") + w.text
         bold = all(w.bold for w in line)
-        out.append(Line(text=" ".join(texts), page=page, size=size, bold=bold, gap=gap))
+        out.append(Line(text=text, page=page, size=size, bold=bold, gap=gap))
         previous = line
     return out
 

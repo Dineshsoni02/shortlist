@@ -2,10 +2,11 @@
 
 Every person, company and contact detail here is invented.
 
-| Set | Files | Written by | Seen while writing the rules? |
+| Set | Resumes | Written by | Seen while writing the rules? |
 |---|---|---|---|
-| `dev/` | 16 | The AI agent that also wrote the redaction and extraction rules | Yes |
-| `heldout/` | 30 | A separate AI agent that never saw the rules | No. Committed unopened, before any rule existed |
+| `dev/` | 16 | The AI agent that also wrote the rules | Yes |
+| `round1/` | 30 | A separate AI agent that never saw the rules | Not for the first measurement. Its misses were then read to improve the rules, so it is development data now |
+| `heldout/` | 24 | Another separate AI agent that never saw the rules, the code or the other sets | No. Committed unopened, before the second round of work on the rules |
 
 `NN.txt` is the resume with inline labels `{{LABEL|text}}`. `NN.json` holds the gold roles,
 education and skills.

@@ -115,7 +115,6 @@ def _best_cut(rows: list[Row]) -> _Cut | None:
 def _judge(rows: list[Row], start: int, stop: int, x: float) -> _Cut | None:
     left = [any(s.x1 <= x for s in row.segments) for row in rows[start:stop]]
     right = [any(s.x0 >= x for s in row.segments) for row in rows[start:stop]]
-    # Trim rows at the ends that lie on one side only: they may be ordinary full-width text.
     both = [i for i, (a, b) in enumerate(zip(left, right, strict=True)) if a and b]
     if not both:
         only = _alternating(left, right)
@@ -123,8 +122,19 @@ def _judge(rows: list[Row], start: int, stop: int, x: float) -> _Cut | None:
             return None
         first, last = only
     else:
+        # Rows above the first shared row belong to the block if they stand in a column. The
+        # page header may too: it comes out first either way, unless it is centred.
         first, last = both[0], len(left) - 1
-        while first > 0 and right[first - 1] and not left[first - 1]:
+        edges = [
+            min(s.x0 for s in rows[start + i].segments if s.x0 >= x)
+            for i, there in enumerate(right)
+            if there
+        ]
+        edge = median(edges)
+        while first > 0:
+            row = rows[start + first - 1]
+            if right[first - 1] and abs(row.segments[0].x0 - edge) > 4:
+                break
             first -= 1
     a, b = left[first : last + 1], right[first : last + 1]
     left_only = sum(1 for p, q in zip(a, b, strict=True) if p and not q)

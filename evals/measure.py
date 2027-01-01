@@ -252,7 +252,7 @@ def extraction(documents: list[Labelled], misses: list[str], extractor: Any) -> 
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("sets", nargs="*", default=["dev", "heldout"])
+    parser.add_argument("sets", nargs="*", default=["dev", "round1", "heldout"])
     parser.add_argument("--misses", action="store_true")
     parser.add_argument("--model", action="store_true", help="extract with the language model")
     options = parser.parse_args()

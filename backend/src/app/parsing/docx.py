@@ -11,7 +11,7 @@ from typing import Any
 
 from lxml import etree
 
-from app.parsing.model import Hidden, Line, Parsed, Refused
+from app.parsing.model import WIDE, Hidden, Line, Parsed, Refused
 
 W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 MC = "{http://schemas.openxmlformats.org/markup-compatibility/2006}"
@@ -224,7 +224,7 @@ class _Walker:
                 size = max(size, run.get("size") or 22)
         heading = self.styles.is_heading(style_id)
         for i, line in enumerate(text.split("\n")):
-            clean = " ".join(line.split())
+            clean = re.sub(r"\s{3,}", WIDE, line.strip())
             if clean:
                 gap = self.empty_before or (heading and i == 0)
                 self.lines.append(
@@ -258,7 +258,7 @@ class _Walker:
             elif tag == f"{W}t":
                 seen.append((item.text or "", look))
             elif tag in (f"{W}tab", f"{W}ptab"):
-                seen.append(("  ", look))
+                seen.append((WIDE, look))
             elif tag in (f"{W}br", f"{W}cr"):
                 seen.append(("\n", look))
             elif tag == f"{W}noBreakHyphen":

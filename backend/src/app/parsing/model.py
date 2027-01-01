@@ -2,6 +2,8 @@
 
 from pydantic import BaseModel, ConfigDict
 
+WIDE = "   "  # stands for a wide gap, such as between the cells of a table row
+
 
 class Line(BaseModel):
     model_config = ConfigDict(extra="forbid")
