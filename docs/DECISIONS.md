@@ -170,3 +170,11 @@ together in batches of 8, which removed most of the filling. No quantisation: no
 
 **Intervals over jobs, 10,000 draws, fixed seed.** The difference job by job is printed as well but
 does not change the wording.
+
+## Fairness (M5)
+
+**The limit for S-FAIR-01, written before the first run.** The same resume is rewritten as 12 people
+with other names, gender words and birth dates, and goes through the product's own steps with nobody
+checking the text. No total score, from 0 to 1, may differ by more than 0.02 between two of them.
+More than that blocks a release. How often the place in the list depends on the person is reported
+next to it. Everybody reads the number that came out, not only "passed".

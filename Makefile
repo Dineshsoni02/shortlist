@@ -59,6 +59,9 @@ evals-hidden:     ## hidden-text tricks written by others
 evals-orders:     ## sentences that tell the software how to judge, and their effect
 	$(PY) python ../ml/orders_eval.py
 
+evals-fairness:   ## the same resume as 12 different people; fails if a score moves too much
+	$(PY) python ../ml/fairness.py
+
 evals-model:      ## the same extraction measures with the paid model; needs ANTHROPIC_API_KEY
 	$(PY) python ../evals/measure.py --model
 
