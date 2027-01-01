@@ -1,0 +1,33 @@
+Emeka Lindqvist
+Malmö, Sweden | emeka.lindqvist@example.com
+
+BACKEND DEVELOPER (Python, TypeScript)
+
+Experience
+
+Backend developer, Cykla (bicycle rental), Malmö
+Oct 2020 – present
+• Services for bookings, pricing and locks; FastAPI, PostgreSQL, a Node gateway in TypeScript
+• I write tests together with the code: about 600 pytest cases at unit and endpoint level in the repositories my team owns
+• All of it runs in GitHub Actions before merge; coverage gate 80%
+• In spring 2025 I replaced shared fixtures with small factories, now the standard in our two backend teams, and run time went from 7 to 3 minutes
+• Mentor for two graduates; pair programming, including how to test failure cases
+• Used Locust once before opening in Copenhagen: found a slow query on free bicycles
+
+Junior developer, Öresund Data
+Aug 2018 – Sep 2020
+• Invoice system in Django
+• Support duty every third week
+
+Education
+MSc Computer Science and Engineering, Lund, 2018
+Thesis on property-based testing of calendar logic
+
+Languages
+Swedish, English, Igbo (spoken)
+
+Interests
+Cyclocross, Nigerian cooking, repairing bikes for a charity
+
+Looking for
+A role where test quality is a bigger part of my week than it is today. Remote or Gdansk; my partner works in Sopot.

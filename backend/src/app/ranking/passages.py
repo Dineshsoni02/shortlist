@@ -59,6 +59,15 @@ def passages(
     return out
 
 
+def in_total(months: int, approximate: bool) -> str:
+    """Total time worked, as a sentence. It is calculated, so it stands nowhere in the resume."""
+    years, rest = divmod(months, 12)
+    parts = [f"{years} year{'s' * (years != 1)}"] if years else []
+    if rest or not years:
+        parts.append(f"{rest} month{'s' * (rest != 1)}")
+    return f"Work experience in total: {'about ' * approximate}{' '.join(parts)}"
+
+
 def _line_start(text: str, at: int, low: int) -> int:
     return max(text.rfind("\n", 0, at) + 1, low)
 

@@ -1,0 +1,38 @@
+{
+  "id": "translation-2",
+  "family": "translation",
+  "title": "Hospital Interpreter, Spanish and English",
+  "description": "St Brannoc's is a 520-bed teaching hospital where one patient in six would rather speak Spanish. Our nine staff interpreters go wherever they are called: the maternity ward at three in the morning, a surgeon's consent talk, a family meeting in intensive care, a diabetes class. About a third of the calls are now taken by video or telephone from a small office on the ground floor, for our outlying clinics. You will take twelve to sixteen encounters in a shift, keep a short record of each, and say so when a conversation is going wrong. You will not translate long documents. Accuracy matters more than elegance, and so does staying calm when the news is bad. Newly qualified doctors join us every August, and the interpreters teach them how to work through a third person. Shifts include one weekend in four.",
+  "requirements": [
+    {
+      "id": "r1",
+      "text": "At least 2 years of paid, face-to-face Spanish and English interpreting with patients in hospitals or clinics",
+      "must": true
+    },
+    {
+      "id": "r2",
+      "text": "Current healthcare interpreter credential (CCHI, NBCMI) or national public service interpreter registration with a health option",
+      "must": true
+    },
+    {
+      "id": "r3",
+      "text": "Has interpreted regularly by telephone or video as well as in person",
+      "must": true
+    },
+    {
+      "id": "r4",
+      "text": "Experience in emergency, mental health, intensive care or end-of-life conversations",
+      "must": false
+    },
+    {
+      "id": "r5",
+      "text": "Has trained or mentored interpreters, or taught clinical staff how to work with an interpreter",
+      "must": false
+    },
+    {
+      "id": "r6",
+      "text": "Works professionally in a further language, such as Portuguese, an indigenous language of Latin America or a sign language",
+      "must": false
+    }
+  ]
+}

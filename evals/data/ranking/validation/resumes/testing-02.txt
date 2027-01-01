@@ -1,0 +1,40 @@
+NIKHIL VARADARAJAN
+Chennai, India
+nikhil.varadarajan@example.com
+
+Test Automation Engineer
+
+Career Objective
+To work as Test Automation Engineer in a reputed organisation using Playwright, Cypress, Selenium, TypeScript, Python, Jenkins, GitLab CI, GitHub Actions, k6, JMeter.
+
+Technical Skills
+Automation: Selenium WebDriver, Cypress, Playwright, Appium, Rest Assured
+Languages: Java, Python, TypeScript, SQL
+CI/CD: Jenkins, GitLab CI, GitHub Actions, Docker, Kubernetes
+Performance: JMeter, k6, Gatling
+Methods: Agile, Scrum, BDD, TDD
+
+Work Experience
+
+Test Engineer, Coraltree Infotech, Chennai
+June 2022 – Present
+Project: Hospital billing portal (client in UAE), team size 9
+• Execute manual test cases, 60 to 80 per sprint, and log defects in Jira
+• Since October 2025, run the Selenium regression suite made by the automation team and share the report
+• Updated locators in 25 scripts after the new login page
+• Prepare test data in SQL
+
+Trainee, Coraltree Infotech
+January 2022 – May 2022
+• Training in Java and Selenium with a demo project (shopping site)
+
+Education
+B.E. Electronics and Communication, Anna University, 2021, 78%
+
+Certification
+ISTQB Foundation Level, 2022
+Playwright with TypeScript, online course, 2026
+
+Personal Details
+Languages known: Tamil, English, Hindi
+Hobbies: cricket, chess

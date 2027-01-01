@@ -9,7 +9,7 @@ from typing import Any
 
 from app.parsing.model import Line, Parsed
 from app.pipeline import analyse
-from app.ranking.passages import Passage, passages
+from app.ranking.passages import Passage, in_total, passages
 from app.ranking.score import MUST, NICE, Requirement
 
 RANKING = Path(__file__).resolve().parents[1] / "evals/data/ranking"
@@ -77,7 +77,7 @@ def load_set(name: str) -> RankingSet:
     return found
 
 
-def read_resume(text: str, count: Callable[[str], int]) -> list[Passage]:
+def read_resume(text: str, count: Callable[[str], int], years: bool = False) -> list[Passage]:
     """Exactly what the product does: split into sections, hide personal details, cut."""
     lines, gap = [], False
     for raw in text.split("\n"):
@@ -85,7 +85,10 @@ def read_resume(text: str, count: Callable[[str], int]) -> list[Passage]:
             lines.append(Line(text=raw.strip(), page=1, gap=gap))
         gap = not raw.strip()
     found = analyse(Parsed(lines=lines, pages=1), date(2027, 1, 1), None, "rules")
-    return passages(
+    extra = []
+    if years and found.worked.months:
+        extra = [Passage("dates", 0, 1, in_total(found.worked.months, found.worked.approximate))]
+    return extra + passages(
         found.blind.text,
         [(s.kind, s.start, s.end) for s in found.sections],
         [(i.start, i.end) for i in found.items if i.kind == "role"],
@@ -102,6 +105,22 @@ class Group:
     requirement: str
     texts: tuple[str, ...]
     grades: tuple[int, ...]
+
+
+def load_unrelated() -> dict[str, list[str]]:
+    """Per training requirement ("job.number"), passages that an agent read and found to say
+    nothing about it. Made by unrelated.py; see docs/TRAINING-2.md."""
+    texts: dict[str, str] = {}
+    numbers: dict[str, int] = {}
+    for file in sorted((RANKING / "train").glob("?.jsonl")):
+        for line in file.read_text().splitlines():
+            row = json.loads(line)
+            n = numbers.get(row["job"], 0)
+            numbers[row["job"]] = n + 1
+            for p, passage in enumerate(row["passages"]):
+                texts[f"{row['job']}.{n}.{p}"] = passage["text"]
+    kept = json.loads((RANKING / "train/unrelated.json").read_text())
+    return {key: [texts[name] for name in names] for key, names in kept.items()}
 
 
 # Whole jobs go to one side. Four from each writer, chosen by number before any training.

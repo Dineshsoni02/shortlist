@@ -1,0 +1,30 @@
+Chloe Whitcombe
+Bristol · chloe.whitcombe@example.com · 0117 496 0000
+
+Junior analyst moving from research into product
+
+PhD RESEARCHER AND POSTDOC, Severn University, Dept of Psychology, 2018 – 2025
+I designed and ran eleven randomised experiments on how people choose between food labels, 200 to 3,500 online participants each. Pre-registered sample size calculations, mixed models in R, all code public. Six papers. I taught statistics to 120 second-year students each autumn.
+Two studies were run with a supermarket's loyalty scheme. Their data team sent us extracts as CSV files; I followed 8,000 cardholders for a year to see who kept buying the relabelled products.
+
+DATA ANALYST, Avonbank Housing Charity, Sept 2025 – now (fixed term, 3 days a week)
+Write SQL against the tenancy database (Postgres, about 300,000 rows in the largest table). Made a Power BI page on rent arrears that the six housing officers use in their Tuesday meeting. Clean up addresses.
+
+EDUCATION
+PhD Psychology, 2023
+BSc Psychology, First, 2017
+
+SKILLS
+R (very strong: lme4, ggplot2, Shiny), Python (some), SQL (one year), Git, Quarto, Power BI
+
+COURSES
+dbt Fundamentals, Nov 2025
+BigQuery course, evenings
+
+TALKS
+"Nudges that did not replicate", Bristol Science Café, 2024
+
+INTERESTS
+Bouldering, sourdough, a very old cat
+
+References: two, on request

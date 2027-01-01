@@ -1,0 +1,36 @@
+Mohammad Reza Tavakoli, P.Eng., Ph.D.
+North Vancouver, BC
+mr.tavakoli@example.com
+
+Tall buildings.
+
+Practice
+Burrard Strait Structural Ltd. — Senior engineer 2019–, engineer 2015–2019
+Concrete towers in Vancouver, Burnaby, Seattle. Lead for the cores and outriggers of 41, 36, 33 and 28 storey projects; sealed since 2018. Three of these went through peer review panels with nonlinear response history analysis (Perform-3D), I prepared and defended them.
+Wind tunnel: brief to laboratory, accelerations, one building with sloshing tank.
+Contractor RFIs, pour sequence, creep shortening.
+Review group of 4 EITs, each has one hour of me weekly.
+One heritage job: 1912 brick warehouse, new steel frames inside, anchors to façade, 2022.
+
+Research
+Ph.D., Coast Mountain University, 2015, coupled walls
+M.Sc., Shiraz, 2009
+
+Before Canada
+Fars Saze Consultants, Shiraz, 2006–2010, designer, 5–12 storey steel frames
+
+Registration
+P.Eng. BC (2018), P.E. Washington (2020). Both current.
+
+Codes committee
+Corresponding member, concrete design standard, seismic clause
+
+Software
+ETABS, Perform-3D, SAFE, Python/OpenSees
+
+Languages
+Farsi, English
+
+I do not write long CVs. Drawings and references can be shown in person.
+
+Weekend: snowshoe, tar (the instrument), daughter's robotics team

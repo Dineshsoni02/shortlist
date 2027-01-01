@@ -1,0 +1,41 @@
+Vikram Oberoi-Jensen
+Aarhus, Denmark
+v.oberoijensen@example.com
+
+Profile
+Young structural engineer with solid theoretical background; tall buildings, dynamics, parametric tools.
+
+Skills (selection)
+ETABS, SAP2000, RFEM, Robot, Perform-3D, OpenSees, Abaqus, Ansys, Revit, Tekla, Dynamo, Grasshopper, Karamba, Python, MATLAB, C#, Civil 3D, InfoDrainage, SWMM, HEC-RAS, AutoCAD, Navisworks, Eurocodes 0–8, ACI 318, ASCE 7, seismic design, wind engineering, retrofitting, drainage, road design
+
+Experience
+Graduate engineer, Jyske Rådgivere A/S, Aarhus, Feb 2025 – present
+– Calculation reports for balconies and steel stairs
+– Parametric script for column layouts
+– Support to the BIM group
+
+Teaching assistant, structural dynamics, Aarhus, 2023 – 2024
+
+Intern, tall-building studio in Mumbai, summer 2023, 8 weeks
+– Studied outrigger options for a 50-storey tower under supervision
+– Prepared presentation images
+
+Education
+MSc Structural Engineering, Aarhus Fjord University, 2025. Thesis: tuned mass dampers in slender towers
+BSc Civil Engineering, 2022
+
+Competitions
+Student tower shake-table contest, Patras, 2022, second place (balsa model, 1.5 m)
+
+Courses
+Structural Engineering of Skyscrapers, online, 2021
+Urban Drainage, online, 2024
+
+Membership
+Student, then graduate member of the national engineers' union
+
+Languages
+Danish, Hindi, English
+
+Hobbies
+Chess puzzles, badminton, drone photography of cranes

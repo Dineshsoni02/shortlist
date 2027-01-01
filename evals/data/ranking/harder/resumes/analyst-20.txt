@@ -1,0 +1,27 @@
+Katharina Obermoser
+Innsbruck, Austria | k.obermoser@example.com
+
+Dashboards, SQL and data models. Six years.
+
+ALPENRAD VERSAND GMBH, online shop for cycling parts
+Analytics engineer, 04/2022 – today
+Keep the company's data models: 180 dbt models, tests on all of them, code review, releases with GitHub Actions. Snowflake, 2 TB. Event tracking plan for the web shop. The product analysts take my tables to read their split tests; I built the assignment and exposure tables, and a check which warns if the split is uneven. Self-service area in Lightdash: 130 employees have an account, 80 use it weekly. Defined together with finance what an "active customer" and a "lost customer" are, and built the cohort table which everyone now quotes.
+
+TIROL ENERGIEDATEN GMBH
+Data analyst, 01/2020 – 03/2022
+Smart meter data in PostgreSQL/Timescale, 900 million rows. Reports for eleven municipal utilities. Python for outlier detection.
+
+EDUCATION
+MSc Informatics, Innsbruck, 2019
+
+SKILLS
+SQL (window functions in my sleep), dbt, Snowflake, BigQuery (two freelance projects), Python, Airflow, Terraform basic, Lightdash, Git
+
+LANGUAGES
+German, English C1, Italian B1
+
+FREELANCE, 2024 – 2025, evenings
+Moved a ski school's booking data to BigQuery; a small donation dashboard for a mountain rescue association.
+
+LEISURE
+Ski touring, accordion

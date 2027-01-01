@@ -1,0 +1,38 @@
+{
+ "id": "dental-1",
+ "family": "dental",
+ "title": "Associate Dentist, General Practice",
+ "description": "We are a family practice with five surgeries in a town of 40,000 people. One of our dentists is retiring and you will take over her list of about 1,900 patients, many of whom have been coming here for decades. The work is general dentistry for all ages: examinations, fillings, crowns, extractions, dentures and root canal treatment. The nearest specialist is 70 kilometres away, so we treat most back teeth ourselves rather than refer them. Around a quarter of the patients are children, and we are known locally for taking people who have avoided the dentist for years. You will have your own nurse, digital X-ray, rotary instruments and a microscope shared with one colleague. The week is four days. There is no pressure to sell treatment. The owner works in the practice and discusses cases with the team every Thursday.",
+ "requirements": [
+  {
+   "id": "r1",
+   "text": "Qualified dentist with a current registration or licence to practise",
+   "must": true
+  },
+  {
+   "id": "r2",
+   "text": "At least 3 years treating own patients in general practice since qualifying",
+   "must": true
+  },
+  {
+   "id": "r3",
+   "text": "Carries out root canal treatment on molars personally and regularly",
+   "must": true
+  },
+  {
+   "id": "r4",
+   "text": "Regularly treats children",
+   "must": false
+  },
+  {
+   "id": "r5",
+   "text": "Treats anxious patients, with sedation or other recognised methods",
+   "must": false
+  },
+  {
+   "id": "r6",
+   "text": "Fits crowns, bridges or implant restorations",
+   "must": false
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+  "id": "library-1",
+  "family": "library",
+  "title": "Archivist, Collections and Digital Records",
+  "description": "Harrowmere County Record Office looks after parish, business and family papers going back to the fifteenth century, and a fast-growing body of council records that never existed on paper. We have about 600 linear metres waiting to be sorted and described. You will take collections from the loading bay to the reading room: survey the boxes, decide the order, repackage, write the catalogue and publish it online. You will also bring in files from departing council departments and from donors' old computers, and make sure they can still be opened and trusted in twenty years. You will work with one other archivist, a conservator who visits weekly, and a group of regular volunteers. Some boxes contain medical, adoption or personnel papers, so careful decisions about who may see what are part of the week. The post is permanent and based on site.",
+  "requirements": [
+    {
+      "id": "r1",
+      "text": "At least 3 years of paid work sorting and describing archive or manuscript collections, adding up to 100 linear metres or more",
+      "must": true
+    },
+    {
+      "id": "r2",
+      "text": "Has written published catalogues or finding aids to a recognised standard such as ISAD(G), DACS or EAD",
+      "must": true
+    },
+    {
+      "id": "r3",
+      "text": "Has personally taken in born-digital records, for example disk imaging, checksums, or ingest into a preservation system",
+      "must": true
+    },
+    {
+      "id": "r4",
+      "text": "Postgraduate qualification in archives or records management",
+      "must": false
+    },
+    {
+      "id": "r5",
+      "text": "Has supervised volunteers, interns or trainees on archive projects",
+      "must": false
+    },
+    {
+      "id": "r6",
+      "text": "Has reviewed collections for personal or confidential data and set closure periods or access conditions",
+      "must": false
+    }
+  ]
+}

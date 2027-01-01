@@ -1,0 +1,38 @@
+Carlos Miguel Baluyot
+Quezon City, Philippines
+carlos.baluyot@example.com
+
+STRUCTURAL ENGINEER
+
+WORK EXPERIENCE
+
+Design Engineer, Bayanihan Structural Consultants, Oct 2016 – Present
+High-rise residential in Metro Manila and Cebu, earthquake zone 4 and typhoon area.
+- Designer of lateral system for 32-storey condominium (Cebu, 2022), 26-storey (Pasig, 2020), 18-storey dormitory (2019). Dual system, special shear walls. Base shear, torsion, drift, wall boundary elements.
+- Wind from code and for the 32-storey from wind tunnel result
+- Evaluation of 3 existing school buildings and 1 hospital for retrofit, concrete jacketing plans
+- Train new engineers; check beams and column schedule of 3 juniors
+- ETABS, SAFE, SP Column
+
+Site Engineer, R.D. Magsino Builders, 2014 – 2016
+
+EDUCATION
+BS Civil Engineering, 2013, Intramuros Institute of Engineering
+
+LICENSE
+Registered Civil Engineer, passed board exam Nov 2013. PRC ID expired April 2024, renewal when CPD units complete (30 of 45 units)
+
+MEMBERSHIP
+Association of Structural Engineers, regular member
+
+TRAININGS
+Performance Based Design seminar, 2023
+Nonlinear analysis in ETABS, 2021
+
+SKILLS
+ETABS, SAFE, SAP2000, Revit, AutoCAD, Excel macro
+
+PERSONAL
+Born 1991, married, one child
+English, Tagalog, Cebuano
+Plays basketball and ukulele

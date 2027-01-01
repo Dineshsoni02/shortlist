@@ -1,0 +1,38 @@
+{
+ "id": "dental-2",
+ "family": "dental",
+ "title": "Dental Practice Manager",
+ "description": "Our practice has six surgeries, seven dentists, two hygienists and a support team of fourteen nurses and receptionists. The owner wants to go back to treating patients and hand over the running of the business. You will lead the support team, plan the rota, recruit, and deal with absence and complaints. You will make sure that we are ready for an inspection on any day of the year, from instrument decontamination to staff records. You will run payroll with our accountant, follow up claims and unpaid bills, and agree the yearly budget with the owner. We are also changing to new patient software this autumn, and last year we lost about 9 percent of appointments to patients who did not come. We want someone who will improve this. You do not need a clinical qualification, but you must know how a dental practice works.",
+ "requirements": [
+  {
+   "id": "r1",
+   "text": "Has managed the daily running of a dental practice with 3 or more surgeries or chairs",
+   "must": true
+  },
+  {
+   "id": "r2",
+   "text": "Has line-managed 8 or more staff, including recruitment or rotas",
+   "must": true
+  },
+  {
+   "id": "r3",
+   "text": "Has been responsible for infection control and regulatory compliance, including an inspection or audit",
+   "must": true
+  },
+  {
+   "id": "r4",
+   "text": "Has handled practice finances such as payroll, budgets, insurance or public claims, or debt collection",
+   "must": false
+  },
+  {
+   "id": "r5",
+   "text": "Has worked as a dental nurse, hygienist or dental assistant",
+   "must": false
+  },
+  {
+   "id": "r6",
+   "text": "Has introduced new practice software or measurably reduced missed appointments",
+   "must": false
+  }
+ ]
+}

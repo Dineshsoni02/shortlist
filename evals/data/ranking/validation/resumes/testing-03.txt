@@ -1,0 +1,39 @@
+Yaroslava Hrytsenko
+Lviv, Ukraine / remote
+yaroslava.hrytsenko@example.com
+
+Automation QA Engineer (JavaScript / TypeScript)
+
+Summary
+Automation QA with Cypress and Playwright, CI experience, API testing in Postman. I like tidy tests.
+
+Work experience
+
+Automation QA Engineer, Dim Market (online furniture store)
+September 2025 – present
+- Write browser tests in Playwright and TypeScript, 140 so far, for search, basket and checkout
+- Tests run in GitLab CI on each merge request; the pipeline was prepared by our DevOps engineer, I added the test step
+- Use the framework of the lead automation engineer, and add page objects to it
+- Brought down failures on the checkout tests from about 10 to 2 per week
+
+Manual QA, Dim Market
+February 2023 – August 2025
+- Test cases, smoke and regression, checks of the admin panel
+- Postman collections for the delivery service, started by hand before release
+
+English teacher, language school "Mist", Lviv
+2017 – 2022
+
+Education
+Lviv Polytechnic, Applied Linguistics, MA, 2017
+Course "JavaScript for QA", 4 months, 2024
+ISTQB Foundation, 2023
+
+Languages
+Ukrainian, English C1, Polish B2
+
+Pet project
+k6 script that checks how my blog behaves with 50 visitors
+
+Interests
+Embroidery, hiking in the Carpathians, podcasts about language

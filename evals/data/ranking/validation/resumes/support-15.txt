@@ -1,0 +1,22 @@
+Ottoline Brandsma — Utrecht — ottoline.brandsma@example.com
+
+Profile
+I work out why things broke and then tell people in words they can use. Dutch native, English daily at work, German good enough to run a whole case by phone (five years of customers in Nordrhein-Westfalen).
+
+Experience
+
+Application Consultant Care, Plankton Kassa BV (till and stock software for 900 garden centres and shops), 09/2020 – now
+Cases reach me after the helpdesk has given up. I recreate what the shop did, go through the server's event files, and look in the tables themselves to see which record is off. About half I can solve with a correction script; for the rest I write the steps for the developers and usually point to the line. Shops ring me back directly until it is finished.
+Our internal wiki was four pages long when I arrived. It now has some 160 entries by my hand, and the helpdesk closes about a third more by itself. The twenty most-read ones were put on the customer portal.
+One Saturday in four I hold the phone. Tills that are down must be picked up in 15 minutes.
+
+Helpdesk medewerker, Plankton Kassa BV, 02/2019 – 08/2020
+First answer by phone and mail, 40 contacts a day.
+
+Shop assistant, Tuincentrum De Linde, 2015 – 2018, next to study
+
+Education
+HBO Bedrijfskundige Informatica, Hogeschool Utrecht, 2018
+
+Tools
+PostgreSQL, Postman, Kibana, TOPdesk (I made the categories and the automatic assignment), a little Python

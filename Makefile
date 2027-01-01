@@ -1,4 +1,4 @@
-.PHONY: setup db dev show-login lint types unit e2e test audit licenses stop evals evals-hidden evals-orders evals-model weights evaluate evaluate-llm speed train label
+.PHONY: setup db dev show-login lint types unit e2e test audit licenses stop evals evals-hidden evals-orders evals-model weights evaluate evaluate-llm speed train train2 try-years label
 PY = cd backend && uv run --env-file ../.env
 
 setup:            ## install everything and write .env
@@ -76,6 +76,12 @@ speed:            ## is scoring within the time budget on this machine?
 
 train:            ## fine-tune the ranking model; continues if it was stopped
 	$(PY) python ../ml/train.py
+
+try-years:        ## does a passage with the total years help? validation set only
+	$(PY) python ../ml/try_years.py
+
+train2:           ## the second attempt, see docs/TRAINING-2.md
+	$(PY) python ../ml/train2.py
 
 label:            ## grade resumes by hand: NAME=yourname, SECOND=1 for the second person
 	$(PY) python ../ml/label.py --name "$(NAME)" $(if $(SECOND),--second)

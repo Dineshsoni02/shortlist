@@ -1,0 +1,43 @@
+Piers Langstroth
+Bristol, UK
+piers.langstroth@example.com
+
+Quality manager, manufacturing
+
+Profile
+Nineteen years in factory quality. Test plans, release decisions, audits and supplier control for electronic parts in trains and aircraft.
+
+Career
+
+Quality Manager, Severn Actuators Ltd
+2014 – present
+• Nine inspectors and test technicians on two shifts
+• Decide whether a batch ships; stopped 3 of 212 in 2025
+• Traceability from drawing to test certificate; AS9100 audits every year
+• Visits to suppliers in Poland and Taiwan, corrective action plans
+• Customer witnesses come to watch acceptance tests before delivery
+
+Test Engineer, Severn Actuators Ltd
+2007 – 2014
+• Vibration, temperature and endurance rigs
+• LabVIEW program that runs the endurance rig and stores readings
+
+Apprentice, Avon Electronics, 2003 – 2007
+
+Education
+HNC Electrical Engineering, 2007
+Chartered Quality Institute, Practitioner member
+
+Recent study
+ISTQB Foundation Level, November 2026
+"Software testing with Selenium", evening course, 30 hours, 2026
+
+IT
+SAP QM, Minitab, LabVIEW, Excel
+
+Interests
+Steam railway volunteer, signalling and points
+Allotment
+
+Reason for change
+The site closes at the end of 2027 and I would like to take my trade into software.

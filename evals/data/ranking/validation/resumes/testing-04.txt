@@ -1,0 +1,24 @@
+Ruxandra Dobrescu
+Cluj-Napoca, Romania
+ruxandra.dobrescu@example.com
+
+QA Lead
+
+2023-03 → present, Medilink Soft, Cluj
+Software for hospital pharmacies, sold in 6 countries.
+Lead of five testers (two juniors). I decide the scope for each release, every 8 weeks, and sign the release note or refuse it; the product director and medical safety officer are in that meeting.
+Pharmacists from two hospitals come for two days before a major version; I write their scenarios, sit beside them and sort what they report.
+The product falls under medical device rules, so each requirement has its test and its proof. Notified body audit 2025: one minor remark for our part.
+I still write code one or two days a week: the pytest library for the prescriptions interface is mine, all five use it, and it runs on every merge request.
+
+2019-09 → 2023-02, Medilink Soft
+Test engineer. Python tests against the HTTP interface, and a few Selenium ones. Connected them to Jenkins. Before that the tests were run from my laptop.
+
+2018-06 → 2019-08, Call centre for an airline, English and Italian
+
+Education
+Chemistry, Babeș-Bolyai University, 2018
+ISTQB Foundation 2020, Advanced Test Manager 2024
+
+Something else
+I grow chillies on the balcony and run a book club for people who do not finish books.

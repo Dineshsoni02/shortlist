@@ -1,0 +1,37 @@
+Rodrigo Vasconcelos Prado
+São Paulo, Brazil
+rodrigo.prado@example.com
+
+Digital Marketing and Growth Analyst
+
+Profile
+Marketing professional focused on data, A/B tests, dashboards and retention for subscription brands. Passionate about coffee.
+
+Experience
+
+Growth Analyst — Clube do Grão (coffee subscription, 11,000 subscribers) — Feb 2023 to today
+- Responsible for email and landing page A/B tests in RD Station and Google Optimize, later VWO. The tool shows the winner and we publish it. About 6 tests per month.
+- Looker Studio dashboard with campaign results, connected to Google Ads, Meta and the shop platform. The director looks at it on Mondays.
+- Monthly churn figure, received from the finance team, presented in the marketing meeting.
+- Win-back campaigns: 640 customers returned in 2025.
+
+Marketing Assistant — Agência Três Pontas — 2020 to 2023
+- Google Ads and Meta reports for 14 small clients
+- Spreadsheet automation with Apps Script
+- Social media calendar
+
+Education
+Bachelor in Advertising, Faculdade Paulista de Comunicação, 2020
+Short course: SQL for Marketers, 20 hours, 2024
+
+Skills
+Google Analytics 4, Looker Studio, VWO, Excel advanced, Google Sheets, BigQuery (connector), SQL basic, HTML basic
+
+Certificates
+Google Ads Search, GA4, HubSpot Email Marketing
+
+Languages
+Portuguese, English intermediate, Spanish
+
+Interests
+Home roasting, futsal

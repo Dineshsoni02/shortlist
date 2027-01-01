@@ -1,0 +1,37 @@
+Alejandra Quiñones Vera
+Guadalajara, Mexico
+alejandra.quinonesvera@example.com
+
+DevOps Engineer with focus on pipelines and test infrastructure
+
+Experience
+
+DevOps Engineer, Cacao Pagos (payment app), Guadalajara
+August 2021 – present
+- Own the GitHub Actions setup for 45 repositories; every pull request builds, runs the tests the QA team supplies, and is blocked when they fail
+- Cut pipeline duration from 41 to 16 minutes by caching and by running jobs in parallel
+- Keep the Selenium grid and the browser containers alive for QA
+- Load test environment: I create and tear down the servers, and the performance team runs Gatling on them
+- Terraform, AWS, on-call one week in five
+- Two audits for card data security: provided access lists and change records
+
+Systems Administrator, Universidad del Valle de Atemajac
+2017 – 2021
+- Linux servers, backups, Moodle for 9,000 students
+- Python scripts for account creation, with unit tests
+
+Education
+Ingeniería en Computación, Universidad de Guadalajara, 2017
+
+Certifications
+AWS Solutions Architect Associate, 2022, renewed 2025
+Certified Kubernetes Administrator, 2023
+
+Languages
+Spanish, English C1
+
+Community
+Co-organiser of a women in infrastructure group, monthly evening sessions; I gave the one on "what a pipeline should refuse"
+
+Hobbies
+Roller derby, ceramics

@@ -1,0 +1,30 @@
+Liselotte Abendroth
+Hamburg, Germany
+liselotte.abendroth@example.com
+
+Head of Test, freelance since 2022
+
+What I am asked to do
+Companies call me when a launch date is fixed and nobody can say whether the thing works.
+
+Recent assignments
+
+Health insurer, 2.1 million members, new claims system — Jan 2024 to Oct 2026
+Eleven testers, five on site and six in Sofia from a service company, all under my direction. I laid down the approach, the order, and the point at which we would stop. Four launches, one postponed by three weeks on my recommendation to the board. Forty claims handlers worked a parallel week in the new system each time. The regulator's examiners were given the chain from requirement to result and had no questions.
+
+Savings bank association, instant transfers — Mar 2022 to Dec 2023
+Seven testers. Same role. End-to-end runs with four other banks.
+
+Earlier
+Test manager, Hanse Versicherung, 2011 to 2022; team grew from 3 to 12
+Programmer, COBOL and later Java, 1998 to 2011
+
+Education
+Diplom-Mathematikerin, Kiel, 1997
+ISTQB Advanced Level Test Manager 2013; Expert Level, Improving the Test Process, 2017
+
+Languages
+German, English (C2), Dutch (B1)
+
+Residence
+Canadian husband, permanent resident of Canada from June 2026. Moving to Toronto in February.

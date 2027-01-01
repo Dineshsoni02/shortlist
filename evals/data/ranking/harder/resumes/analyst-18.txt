@@ -1,0 +1,29 @@
+Ayaka Morishita
+Osaka
+ayaka.morishita@example.com
+
+Career: Market research, 2017 to now
+
+Present company: Naniwa Research Co., Senior Researcher (April 2017 -)
+
+Main duties
+1. Surveys of consumers for food and drink makers. I design the questionnaire, order the panel company to collect answers (usually 1,000 to 5,000 people), and check the tabulation.
+2. Product tests. Two groups try two recipes at home and answer on day 7 and day 14. I decide group size and read significance in SPSS. About 15 tests in a year. Clients: canned coffee, yogurt, cat food.
+3. Report in PowerPoint, 60 to 100 pages, and presentation to the client's planning department.
+4. Trend dashboard in Tableau for one beverage client, renewed each quarter. The dashboard was constructed by a partner company according to my design.
+
+Achievement
+- Found that the "less sweet" can was liked by people who do not buy cans. Client stopped the launch.
+- President's prize 2022
+
+Education
+Bachelor of Sociology, Kansai Minato University, March 2017
+
+Skills
+SPSS, Excel, PowerPoint, Tableau (viewing, small changes), R (self study since 2024), SQL (self study, passed a basic database exam 2025)
+
+Languages
+Japanese, English (TOEIC 880), Korean beginner
+
+Private
+Coffee instructor certificate, grade 2. Every weekend I visit one new café and write a note; now 400 notes.

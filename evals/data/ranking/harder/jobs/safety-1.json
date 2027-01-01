@@ -1,0 +1,38 @@
+{
+  "id": "safety-1",
+  "family": "safety",
+  "title": "Health and Safety Manager, Major Construction Projects",
+  "description": "Corvane Build is putting up a hospital wing, two residential towers and a rail depot, with up to 900 people a day across the three sites. We are looking for the person who leads safety on the largest of them. You will walk the site every day, stop work when it has to stop, and sit with subcontractors before they start to go through how they intend to do the job. When something goes wrong you will lead the investigation yourself, find out what lay behind it and keep after the fixes until they are done. Five safety advisers will report to you. Tower cranes, basements of eleven metres and façade work at height are the main risks for the next two years. The client audits us twice a year, and your figures go to the board each month. This is a site post.",
+  "requirements": [
+    {
+      "id": "r1",
+      "text": "At least 5 years in a full-time safety role on construction sites, including one with 200 or more workers at peak",
+      "must": true
+    },
+    {
+      "id": "r2",
+      "text": "Has personally led accident or near-miss investigations with a root-cause method and followed the actions to closure",
+      "must": true
+    },
+    {
+      "id": "r3",
+      "text": "Holds a current professional-level safety qualification, such as NEBOSH Diploma, CSP, CMIOSH or a national equivalent",
+      "must": true
+    },
+    {
+      "id": "r4",
+      "text": "Has controlled high-risk work such as crane lifts, work at height or deep excavation through permits or method reviews",
+      "must": false
+    },
+    {
+      "id": "r5",
+      "text": "Has audited, or prepared a site for audit, against ISO 45001",
+      "must": false
+    },
+    {
+      "id": "r6",
+      "text": "Has managed a team of 3 or more safety officers or advisers",
+      "must": false
+    }
+  ]
+}

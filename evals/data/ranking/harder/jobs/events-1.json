@@ -1,0 +1,38 @@
+{
+ "id": "events-1",
+ "family": "events",
+ "title": "Senior Conference Manager",
+ "description": "We are a professional congress organiser based in Vienna. Our clients are mostly European medical and scientific societies, whose annual meetings bring between 800 and 4,500 delegates to a different city each year. You will take charge of three of these meetings at a time, from the choice of the city to the final accounts. You will be the client's main contact, answer to its board for the money, and lead a project team of three to five colleagues from registration, programme and exhibition. You will agree terms with congress centres and hotels, often two or three years ahead. You will be on site for the whole of each meeting. The work involves about 50 days of travel a year. We need someone who has already carried this responsibility and can take over a congress for 2,200 delegates that is ten months away.",
+ "requirements": [
+  {
+   "id": "r1",
+   "text": "Has been the person in charge of in-person conferences or congresses with 1,000 or more attendees",
+   "must": true
+  },
+  {
+   "id": "r2",
+   "text": "Has held event budgets of at least EUR 500,000 (or equivalent), including the final accounts",
+   "must": true
+  },
+  {
+   "id": "r3",
+   "text": "Has personally negotiated contracts with venues or hotels, including room blocks or cancellation terms",
+   "must": true
+  },
+  {
+   "id": "r4",
+   "text": "Has worked for medical, scientific or academic associations",
+   "must": false
+  },
+  {
+   "id": "r5",
+   "text": "Has run events with a live online audience alongside the people in the room",
+   "must": false
+  },
+  {
+   "id": "r6",
+   "text": "Has sold or managed sponsorship or exhibition space",
+   "must": false
+  }
+ ]
+}

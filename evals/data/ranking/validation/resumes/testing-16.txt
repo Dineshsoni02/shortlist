@@ -1,0 +1,42 @@
+Curtis Delacroix-Boateng
+Montreal, QC
+curtis.delacroixboateng@example.com
+
+QUALITY ENGINEERING MANAGER
+
+SUMMARY
+20+ years in IT. Test Manager / Test Automation / Agile / Leadership / Digital transformation.
+
+SKILLS
+Selenium, Playwright, Cypress, Tosca, UFT, Java, Python, TypeScript, Jenkins, Azure DevOps, k6, JMeter, LoadRunner, ISTQB, TMMi, SAFe, UAT, go/no-go, test strategy, payments, healthcare, aviation, offshore, onshore, vendor management, AI testing
+
+EXPERIENCE
+
+Practice Lead, Quality Engineering, Boréal Conseil (consultancy), Montreal
+2017 – present
+• Sell testing services to banks, insurers and hospitals; 6 million CAD signed in 2024
+• Write the testing chapter of proposals
+• Recruit consultants for the bench; 35 consultants are assigned to client projects and steered by the client's test managers
+• Speak at breakfasts for clients on automation and AI
+
+Account Manager, Boréal Conseil
+2010 – 2017
+• Renewals and new business, public sector
+
+Test Analyst, Aviatech Systèmes
+2004 – 2010
+• Ran test scripts for crew planning software, reported defects
+• Coordinated two other testers on one release in 2009
+
+EDUCATION
+BSc Computer Science, Université du Saint-Laurent, 2003
+
+CERTIFICATIONS
+ISTQB Foundation Level, 2006
+SAFe Agilist, 2019 (one-year validity)
+
+LANGUAGES
+French, English, Twi
+
+INTERESTS
+Golf, jazz radio, mentoring at a youth centre

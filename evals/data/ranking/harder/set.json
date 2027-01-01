@@ -1,0 +1,6 @@
+{
+  "status": "PROVISIONAL: labelled by AI, not by people",
+  "first_labeller": "ai-1 (two separate AI agents, each grading whole jobs)",
+  "second_labeller": "ai-2 (another AI agent, which did not see the first grades; 4 of the 16 jobs, drawn at random before any grading)",
+  "note": "The harder set: 8 lines of work that are not in the training data, 24 resumes each, many of them near misses on purpose. Jobs and resumes are made up, by two further AI agents. No writer or labeller saw the training data or any score. Agreement between two AI labellers is not human agreement: both are the same AI model in separate sessions, so it shows that the grades can be repeated, not that they are right."
+}

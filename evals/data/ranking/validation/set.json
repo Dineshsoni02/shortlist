@@ -1,0 +1,5 @@
+{
+  "status": "PROVISIONAL: labelled by AI, not by people",
+  "first_labeller": "ai-3 (one AI agent)",
+  "note": "Used only to choose a setting of the second training attempt (docs/TRAINING-2.md), never to report quality. Jobs and resumes are made up by another AI agent, in 4 lines of work that are in no other set."
+}

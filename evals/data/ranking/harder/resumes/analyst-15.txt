@@ -1,0 +1,33 @@
+Lwazi Dube — BI Developer
+Johannesburg | lwazi.dube@example.com | github: lwazi-dube-example
+
+Profile
+Six years building reporting for mines, retailers and a medical scheme. Strong in the Microsoft stack.
+
+Employment
+
+Senior BI Developer, Karoo Analytics Consulting, 2022/05 – now
+  * Star-schema warehouses on SQL Server and Azure Synapse; biggest fact table 1.4 billion rows of till slips
+  * Power BI estate for a grocery chain: 38 reports, 600 store managers look at them before the morning stock order
+  * T-SQL stored procedures, SSIS and Data Factory pipelines, row-level security
+  * Deployment pipelines in Azure DevOps, all code in Git, data tests written in tSQLt
+
+BI Developer, Umlambo Medical Scheme, 2020/02 – 2022/04
+  * Monthly membership and hospital cost reports for the finance department
+  * Rebuilt the lapse report: how many members leave, by option and broker
+  * Query tuning, one overnight job from 5 hours to 40 minutes
+
+Support Technician, Umlambo Medical Scheme, 2018/11 – 2020/01
+
+Education
+National Diploma: Information Technology, Highveld Technical Institute, 2018
+Microsoft Certified: Power BI Data Analyst Associate (renewed 2026)
+
+Skills
+T-SQL, DAX, Power Query, SSRS, SSAS Tabular, Synapse, Data Factory, a bit of PySpark
+
+Reading now
+"Trustworthy Online Controlled Experiments". Hoping to move towards product work in the next step.
+
+Languages: isiZulu, English, Sesotho
+References are available on request.

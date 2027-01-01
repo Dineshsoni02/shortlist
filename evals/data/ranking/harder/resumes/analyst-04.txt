@@ -1,0 +1,37 @@
+Oisín Mac Giolla
+Galway | oisin.macgiolla@example.com
+
+Scrum Master & Agile Coach
+
+Certified Scrum Professional with a background in requirements, acceptance testing and process improvement across insurance and banking.
+
+EXPERIENCE
+
+Scrum Master, Corrib Life Assurance | 2021 – present
+- Facilitate ceremonies for two teams building the broker portal
+- Coach product owners in writing stories and acceptance criteria
+- Remove impediments, track velocity, run retrospectives
+- Organised the release train event for 90 people
+- Introduced a shared definition of ready; stories returned by developers fell by a third
+
+Scrum Master, Atlantic Trust Bank | 2018 – 2021
+- Payments team, nine engineers and a BA
+- Worked with the operations manager on a value stream map of failed payments. The recommendations were presented to the board in 2020.
+
+Test Analyst, Atlantic Trust Bank | 2015 – 2018
+- Executed system and regression tests, wrote test scripts in HP ALM
+- Coordinated room bookings and logins for business users in UAT weeks
+
+Support Desk, Various | 2012 – 2015
+
+EDUCATION
+BSc Computing, Galway Coastal College, 2012
+
+CERTIFICATES
+CSP-SM (2023), SAFe 5 Advanced Scrum Master, ISTQB Foundation, ICAgile Coaching
+
+SKILLS
+Jira administration, Miro, facilitation, conflict resolution, metrics, BPMN, SQL select statements
+
+INTERESTS
+Traditional flute, sea swimming, under-12 football coach

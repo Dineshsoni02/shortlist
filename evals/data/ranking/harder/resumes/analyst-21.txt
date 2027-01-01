@@ -1,0 +1,27 @@
+Agnieszka Wrona-Kelly
+12 Example Terrace, Limerick, Ireland
+agnieszka.wk@example.com
+
+WORK HISTORY
+
+Shannonside Hospitals Group
+Business Analyst (Patient Administration), October 2017 – now
+The group replaced its outpatient booking system between 2019 and 2022. I was the analyst for booking and referrals, and for the last release I also covered billing.
+I interviewed clerks in five hospitals, observed clinics, and found that each hospital had its own unwritten way to handle referrals. I got them to agree on one. It is used in all five since 2021; average wait from letter to appointment offer fell from 19 days to 8.
+Specifications, rules, screens, interface lists: written by me, about 600 pages over the programme, later as tickets in Jira.
+For each of the three releases (the last one reached 850 clerks and nurses) I prepared the trial with users: who, what cases, which data, what counts as a pass. I ran the sessions and signed the recommendation for the steering group.
+I query the SQL Server reporting copy when a user says "the patient has disappeared".
+
+Dell'Arno Foods Ireland
+Process analyst, 2014 – 2017
+Order-to-cash mapping, small changes in the ERP system, training notes.
+
+STUDIES
+MA Economics, Kraków, 2012
+IIBA CCBA, 2019 (lapsed 2022)
+
+LANGUAGES
+Polish, English, basic Irish
+
+FREE TIME
+Choir, hill walking, two children who play hurling

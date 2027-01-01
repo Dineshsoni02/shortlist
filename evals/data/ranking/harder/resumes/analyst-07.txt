@@ -1,0 +1,36 @@
+Rustam Yuldashev
+Tashkent, Uzbekistan / remote
+rustam.yuldashev@example.com
+
+Data analyst
+
+Job 1. Silk Market (online marketplace), 2023 February - 2024 March
+SQL in ClickHouse every day.
+Conversion reports for category managers, Superset dashboards, 50 users.
+Two A/B tests of product card: I prepared split with developer, calculated z-test, made conclusion. First test failed because of sample mismatch, we repeated.
+
+Job 2. Military service, 2024 April - 2025 April
+
+Job 3. Freelance, 2025 May - present
+- Parsing sites with Python, price monitoring for 3 shops
+- Telegram bots
+- Google Sheets reports for a tourist agency
+- Helped with one dashboard in Metabase for a gym network (members who stop coming after 2 months)
+
+Education
+Tashkent Silk Road University of IT, bachelor, 2022
+
+Internship
+Bank Registon, analytics department, summer 2022, 2 months. Excel, little SQL.
+
+Skills
+SQL (ClickHouse, Postgres), Python (pandas, requests, scipy), Superset, Metabase, Docker, Linux, Git
+Statistics: t-test, z-test, bootstrap, CUPED (read about it, tried on pet project)
+
+Pet projects
+- CUPED simulator, 40 stars on github
+- dbt + duckdb project with chess games, 3 million games, tests and docs
+
+English B2, Russian fluent, Uzbek native, Turkish B1
+
+Ready for relocation. Chess first category.

@@ -1,0 +1,36 @@
+Farzaneh Mohebbi
+Toronto, ON
+farzaneh.mohebbi@example.com | 416-555-0142
+
+BUSINESS SYSTEMS ANALYST
+
+PROFESSIONAL EXPERIENCE
+
+Lakeshore Casualty & Property, Toronto
+Senior Business Systems Analyst, April 2021 – Present
+• Analyst for payments and recoveries during move from a mainframe to a packaged claims platform. Held 60+ sessions with adjusters, produced the business rules, data mapping and user stories, and defended scope with the vendor.
+• Queried DB2 and Snowflake daily to compare converted files; found 2,300 reserves loaded with the wrong sign before go-live.
+• Redesigned the salvage recovery flow with the recovery unit (18 people). Average recovery time reduced by 11 days.
+• Business testing belongs to a separate QA office here. I answer testers' questions and triage what they find.
+
+Ontario Credit Cooperative, Toronto
+Business Analyst, Sept 2016 – March 2021
+• Requirements for online loan application and branch teller changes
+• Process maps (as-is / to-be) for loan renewals, introduced in 27 branches
+
+Pars Data Co., Tehran
+Programmer, 2010 – 2014
+
+EDUCATION
+M.Eng. Information Systems, 2016, Ontario Lakes University
+B.Sc. Software Engineering, 2010, Tehran
+
+CERTIFICATIONS
+CBAP (valid through 2028)
+Chartered Insurance Professional program, 4 of 10 courses
+
+TECHNICAL
+SQL, Jira, Confluence, Lucidchart, Guidewire ClaimCenter, Postman
+
+COMMUNITY
+Mentor for newcomers to Canada in IT careers

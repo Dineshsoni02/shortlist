@@ -1,0 +1,22 @@
+Wren Okonkwo-Hale
+Minneapolis, MN
+wren.okonkwohale@example.com
+
+I answer people who use software for a living, and I read what the machine wrote when it failed.
+
+Clinicbook (scheduling product for dental offices), remote
+Customer Engineer — Nov 2024 to now
+Product Support Rep — Jul 2023 to Nov 2024
+
+Everything that involves our data import and the calendar sync lands on my desk. I pull the request logs in Datadog, resend the call with curl until it fails for me too, and check rows with read-only SQL. Around nine cases a day, mostly by email and screen share with office managers. In 2025, 84 percent of what I took on was finished without a developer. I have written 55 pages in our public help center. The one on duplicate patients gets about 700 reads a month and the matching tickets dropped by half.
+
+Before that
+Barista and shift lead, Loon Coffee, 2020 to 2023. Opened the store, trained new staff, fixed the grinder.
+
+School
+B.A. Linguistics, Macalester College, 2020. A year in Freiburg; seminar papers in German.
+
+Skills I use every week: SQL, Datadog, curl, Zendesk (I own our triggers and macros), writing
+Skills I am learning: Python, for log parsing
+
+Also: I rotate as Sunday contact every fifth week, with a one-hour reply promise to customers.

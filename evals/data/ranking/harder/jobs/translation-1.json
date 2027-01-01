@@ -1,0 +1,38 @@
+{
+  "id": "translation-1",
+  "family": "translation",
+  "title": "Senior Medical Translator, Spanish to English",
+  "description": "We are a 40-person language company that works only for drug makers, device makers and contract research organisations. Our Spanish to English desk handles study documents from Spain and Latin America: protocols, ethics committee letters, patient information, hospital discharge summaries and side-effect reports with a 24-hour deadline. You will translate around half of the week and spend the other half checking the work of freelancers and two junior colleagues before it goes to the client. Every job has a second pair of eyes, and the check is recorded. You will look after the memories and glossaries of six regular clients and decide when a machine draft is good enough to start from. Clients will ask you why you chose a word, and you must be able to answer. The post is full time, and can be done from home in any time zone within three hours of Madrid.",
+  "requirements": [
+    {
+      "id": "r1",
+      "text": "At least 4 years of paid Spanish to English translation of clinical or pharmaceutical documents, such as protocols, patient leaflets or safety reports",
+      "must": true
+    },
+    {
+      "id": "r2",
+      "text": "Regular use of a translation memory tool (Trados, memoQ, Phrase or similar), including upkeep of memories or term bases",
+      "must": true
+    },
+    {
+      "id": "r3",
+      "text": "Has revised other translators' work as the second person in a recorded quality check, as in ISO 17100",
+      "must": true
+    },
+    {
+      "id": "r4",
+      "text": "Current certification for Spanish to English from ATA, ITI, CIOL or a similar body, or sworn translator status",
+      "must": false
+    },
+    {
+      "id": "r5",
+      "text": "Has post-edited machine translation with a measured result, such as words per day or error scores",
+      "must": false
+    },
+    {
+      "id": "r6",
+      "text": "Degree or formal training in a health or life science subject",
+      "must": false
+    }
+  ]
+}

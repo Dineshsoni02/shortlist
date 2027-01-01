@@ -1,0 +1,31 @@
+Mei-Ling Hsiao (蕭美玲)
+Taipei, Taiwan · mlhsiao@example.com
+
+Summary: Product analyst, mobile games and audio streaming, 4 yrs 7 mos.
+
+WaveNest Audio (monthly paid music app, 2.3M payers) — Product Analyst — 2023.09 to now
+- own test read-outs for paywall and trial length. wrote the calculator for minimum detectable effect that the PMs use; stopped the team from peeking at day 2
+- 7-day vs 30-day trial test: shorter trial +3.2% paid conversion, no harm on month-3 stay. shipped to all markets
+- weekly "who left and why" deck, survival curves in R
+- Tableau workbook for content team, 25 to 30 daily viewers
+- Presto / Hive SQL, event table about 4 billion rows per month
+
+Lucky Otter Games — Data Analyst — 2022.05 to 2023.08
+- daily SQL on BigQuery, level difficulty, purchase funnels
+- price test of starter pack with designers, 50/50 split, I did the numbers
+- small LiveOps dashboard, used in Monday meeting
+
+Education
+National Formosa Institute of Technology, M.S. Statistics, 2022
+B.S. Mathematics, 2020
+
+Tools
+R (tidyverse, survival), SQL, Tableau, Python beginner, git
+
+Language
+Mandarin native, English TOEIC 930, Japanese N3
+
+Others
+Talk at local R user meetup 2025, "Your p-value does not care about your launch date"
+Volunteer: cat shelter data entry on Sundays
+Open to relocation in Europe; husband is from Rotterdam.

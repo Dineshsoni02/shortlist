@@ -1,0 +1,38 @@
+Babak Rostamian
+Yerevan, Armenia
+babak.rostamian@example.com
+Telegram available
+
+MOBILE TEST AUTOMATION ENGINEER
+
+Employment
+
+Ararat Ride (taxi app), Yerevan, 04/2022 – present
+Automated tests for the Android and iOS passenger app
+• Kotlin with Espresso for Android, Appium with Python for both platforms; 320 scenarios
+• Runs nightly in Jenkins on 12 real phones; results are posted to the team channel in the morning
+• Extracted screens and gestures into a library which the driver-app tester also uses
+• Flaky rate reduced from 18% to 4% with waits on network events rather than sleep
+• Some API calls in Python to create rides before a test
+
+Manual Tester, Ararat Ride, 06/2020 – 03/2022
+• Regression on phones, bug reports, test cases in TestRail
+
+Electronics repair, own kiosk, Tehran, 2013 – 2019
+• Phones and tablets, soldering, screen changes
+
+Education
+BSc Electrical Engineering, Karaj, 2012
+
+Courses
+Android development, 120 hours, 2021
+ISTQB Foundation Level, 2021
+
+Languages
+Persian, Armenian (B2), English (B2), Russian (A2)
+
+Currently learning
+Playwright: repository with 15 tests of a demo shop
+
+Hobbies
+Mountaineering (Aragats in winter), old radios, cooking for too many people

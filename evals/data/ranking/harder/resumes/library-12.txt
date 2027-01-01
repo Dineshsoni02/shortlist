@@ -1,0 +1,38 @@
+Mei-Ling Zhao
+Digital Archivist
+mei-ling.zhao@example.com · Kestrel Point, New Zealand
+
+Profile
+Digital archivist specialising in born-digital acquisition and long-term preservation.
+
+Experience
+
+Digital Archivist, Kestrel Point National Film and Document Trust — 2020 to present
+• Receive born-digital transfers from government agencies and donors: 96 accessions, 41 TB so far
+• Forensic imaging of legacy media, virus and format checks, fixity, and ingest to Rosetta
+• Wrote the trust's digital preservation policy and its pre-transfer checklist for agencies
+• Create the accession-level record for each transfer; the description team takes it from there and prepares the full finding aid
+• Flag files holding personal information with Bulk Extractor and pass results to the access officer
+• Mentor one graduate intern every summer
+
+Digitisation Technician, same trust — 2017 to 2020
+• Scanned 130,000 pages and glass negatives, quality control, file naming, colour targets
+
+IT Support Analyst, Waimarie District Health — 2013 to 2017
+• Desktop support for 600 users
+
+Education
+Master of Information Studies, 2019
+Bachelor of Information Technology, 2012
+
+Technical
+BitCurator, FTK Imager, KryoFlux, DROID, JHOVE, Siegfried, PREMIS, METS, Python, Bash, Rosetta
+
+Presentations
+"Eight-inch floppies and other animals", national digital forum, 2023
+
+Languages
+English, Mandarin, beginner te reo Māori
+
+Interests
+Synthesiser repair, tramping, competitive jigsaw puzzles with my sister

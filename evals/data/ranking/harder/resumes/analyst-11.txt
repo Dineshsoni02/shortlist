@@ -1,0 +1,31 @@
+Ilse van Roosmalen
+Den Bosch, Netherlands
+ilse.vroosmalen@example.com
+
+Profile
+Experienced product manager for consumer apps, strongly data-driven.
+
+Work
+
+Product Manager — Maaltijdbox Hollands Best (meal subscription, 210,000 customers), 2020 – present
+Responsible for the "pause and cancel" flow and the recipe choice page. Decide which A/B tests we run and what we do with the outcome; our analyst designs them and calculates the results. Over 60 tests in five years. Reduced churn by 1.3 percentage points with a skip-a-week button. Use the Looker dashboards every morning and specify new ones with the data team. Lead a squad of five developers and a designer.
+
+Product Owner — Treinkaartje Direct, 2017 – 2020
+Backlog for the ticket app. Customer interviews every two weeks. Introduced Optimizely with an agency.
+
+Communication Officer — Gemeente Oss, 2013 – 2017
+Website and newsletters.
+
+Education
+MA Communication Science, Nijmegen, 2013
+Professional Scrum Product Owner I and II
+Course "SQL for product people", two days, 2021
+
+Skills
+Roadmaps, discovery interviews, Figma, Amplitude, Looker (viewer and simple explores), Jira, experimentation, retention, BigQuery (now and then, queries from a colleague as a starting point)
+
+Languages
+Dutch, English, German
+
+Private
+Partner, two daughters, field hockey coach on Saturdays. I ride a cargo bike in all weathers.

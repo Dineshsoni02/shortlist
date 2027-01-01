@@ -1,0 +1,29 @@
+Peter Mwangi Kariuki
+Nairobi, Kenya
+p.kariuki@example.com
+
+PROFILE
+Business analyst, seven years, in mobile money and microfinance. I like going to where the work is done.
+
+EMPLOYMENT
+
+Tujenge Microfinance Bank, Nairobi. Business Analyst. May 2019 to present.
+The bank moved its 1,400 loan officers from paper to a tablet application. I travelled with officers in Kisumu, Nakuru and Garissa for six weeks and wrote the field process as it was, then the one we wanted. The group lending visit went from 3 forms to 1 and is now done that way in all 52 branches.
+I wrote the requirements for the tablet application and for the collections module, and answered daily questions of the development company in Kampala.
+Trial before launch: I chose 8 pilot branches, prepared the cases and ran the training-and-try sessions, kept the list of faults, and told management to postpone once. They did.
+I make my own queries in MySQL to look at arrears and duplicate customers.
+
+Pesa Haraka Ltd. Operations Officer, later Junior Business Analyst. 2016 to April 2019.
+Agent complaints and reconciliation. From January 2018 I wrote change requests for the agent menu.
+
+EDUCATION
+BCom, Rift Valley University College, 2015
+
+CERTIFICATION
+PMI-PBA, obtained 2022, valid until 2028
+
+LANGUAGES
+English, Swahili, Kikuyu
+
+INTERESTS
+Long-distance running, of course. Sunday school teacher.

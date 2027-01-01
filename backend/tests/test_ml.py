@@ -6,12 +6,13 @@ import threading
 import urllib.error
 import urllib.request
 from http.server import ThreadingHTTPServer
+from itertools import combinations
 from pathlib import Path
 from typing import Any
 
 import numpy as np
 import pytest
-from ml.data import RANKING, VALIDATION, load_set, load_training
+from ml.data import RANKING, VALIDATION, load_set, load_training, load_unrelated
 from ml.label import SECOND, Book, handler
 from ml.llm_ranker import HARD_CAP, Budget, OverCap, Reply, run
 from ml.metrics import bootstrap, ndcg, recall, reciprocal_rank, verdict, weighted_kappa
@@ -41,6 +42,39 @@ def test_S_ML_01_no_job_in_two_splits() -> None:
 
     seen = set().union(*(runs(t) for g in trained for t in g.texts))
     assert not seen & set().union(*(runs(t) for t in test.texts.values()))
+
+
+def test_S_ML_01_the_second_attempt_keeps_its_sets_apart() -> None:
+    """Training, the new validation set and both test sets share no job, line of work,
+    requirement or sentence. One closing phrase that many resumes use is allowed."""
+    train, short = load_training()
+    sets = {name: load_set(name) for name in ("validation", "provisional", "harder")}
+    stock = "the above information is true to the best of my knowledge"
+
+    def runs(text: str) -> set[str]:
+        words = re.findall(r"\w+", text.lower())
+        found = {" ".join(words[i : i + 10]) for i in range(len(words) - 9)}
+        return {f for f in found if f not in stock}
+
+    titles = {"training": {g.title.lower() for g in [*train, *short]}}
+    asks = {"training": {g.requirement.lower() for g in [*train, *short]}}
+    texts = {"training": set().union(*(runs(t) for g in [*train, *short] for t in g.texts))}
+    for name, found in sets.items():
+        titles[name] = {j.title.lower() for j in found.jobs} | {j.family for j in found.jobs}
+        asks[name] = {r.text.lower() for j in found.jobs for r in j.requirements}
+        texts[name] = set().union(*(runs(t) for t in found.texts.values()))
+    for part in (titles, asks, texts):
+        for a, b in combinations(part, 2):
+            assert not part[a] & part[b], (a, b)
+    assert [len(s.jobs) for s in sets.values()] == [8, 15, 16]
+    harder = sets["harder"]
+    twice = sum(len(rows) for rows in harder.second.values())
+    assert twice / sum(len(j.resumes) for j in harder.jobs) >= 0.2
+
+
+def test_every_requirement_has_enough_unrelated_passages() -> None:
+    found = load_unrelated()
+    assert len(found) == 128 and min(len(v) for v in found.values()) >= 10
 
 
 def test_S_ML_03_metrics_match_values_worked_out_by_hand() -> None:

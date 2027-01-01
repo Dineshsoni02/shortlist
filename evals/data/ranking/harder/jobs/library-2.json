@@ -1,0 +1,38 @@
+{
+  "id": "library-2",
+  "family": "library",
+  "title": "Branch Library Manager",
+  "description": "Northgate is the busiest neighbourhood library in the Tolverton network, with 190,000 visits a year, a homework room, twelve public computers and a long queue on Saturday mornings. We need someone to run it. You will be the person who decides who is on which desk, deals with the broken lift and the difficult visitor, and answers for the loans, the visits and the spending. You will lead a team of eleven paid staff, some of whom have been here for twenty years. Work with under-elevens and their parents is the heart of the branch, and we expect the manager to take a turn in front of the group, not only to plan it. Next autumn the whole network changes to a new library system, and each branch manager will lead the change in their own building. Evening and Saturday work is shared on a rota.",
+  "requirements": [
+    {
+      "id": "r1",
+      "text": "At least 2 years in charge of a public library branch, or as its regular deputy, covering opening, staffing rotas and daily problems",
+      "must": true
+    },
+    {
+      "id": "r2",
+      "text": "Has been line manager of at least 5 paid staff, including appraisals, absence or recruitment",
+      "must": true
+    },
+    {
+      "id": "r3",
+      "text": "Has planned and personally led regular reading or story sessions for children or families",
+      "must": true
+    },
+    {
+      "id": "r4",
+      "text": "Has held a stock or materials budget of 20,000 a year or more (dollars, pounds or euros)",
+      "must": false
+    },
+    {
+      "id": "r5",
+      "text": "Has worked with schools or community groups to bring in people who did not use the library",
+      "must": false
+    },
+    {
+      "id": "r6",
+      "text": "Has taken part in moving a library to a new library management system",
+      "must": false
+    }
+  ]
+}

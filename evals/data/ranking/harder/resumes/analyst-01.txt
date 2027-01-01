@@ -1,0 +1,36 @@
+PRIYANKA RAGHUNATHAN
+Data Analyst
+Chennai, India | priyanka.raghunathan@example.com | 90000 01234
+
+OBJECTIVE
+To obtain a challenging position as a Product Data Analyst where I can utilise my SQL, A/B testing, dashboarding and Python skills.
+
+TECHNICAL SKILLS
+SQL, BigQuery, Snowflake, Redshift, PostgreSQL, MySQL, Python, R, Pandas, NumPy, SciPy, Scikit-learn, TensorFlow, Tableau, Power BI, Looker, Metabase, Superset, dbt, Airflow, Spark, Kafka, Git, Excel, A/B Testing, Hypothesis Testing, Cohort Analysis, Churn Analysis, Retention, Customer Lifetime Value, Google Analytics, Amplitude, Mixpanel, Optimizely
+
+EXPERIENCE
+Data Analyst Trainee, Vistara Softlabs Pvt Ltd, Chennai (July 2025 – Present)
+- Working on client reports in Excel and Power BI
+- Attending data quality calls and updating the tracker
+- Completed internal training on Snowflake
+
+Intern, Kaveri Retail Solutions (Jan 2025 – April 2025)
+- Cleaned product data in Excel
+- Assisted the team in making a sales dashboard
+
+ACADEMIC PROJECTS
+1. Customer churn prediction on a public telecom dataset (7,043 rows), accuracy 81%
+2. A/B test analysis of cookie game dataset from an online course
+3. Coffee shop sales dashboard in Tableau Public
+
+CERTIFICATIONS
+Data Analytics Professional Certificate (online), 2024
+SQL for Data Science (online), 2024
+dbt Fundamentals badge, 2025
+Experimentation for Product Managers (online), 2025
+
+EDUCATION
+B.E. Computer Science, Coromandel Engineering College, 2025, CGPA 8.4
+
+PERSONAL
+Hobbies: Carnatic singing, chess

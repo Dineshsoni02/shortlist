@@ -1,0 +1,38 @@
+{
+ "id": "events-2",
+ "family": "events",
+ "title": "Event Operations Coordinator, Outdoor Events",
+ "description": "Our team puts on a summer programme of outdoor events for the city and its partners: two music weekends in the park, a half marathon, a food market series and the winter lights trail. Attendance ranges from 2,000 to 25,000 a day. You will look after what happens on the ground. Before each event you will draw up the site plan, write the safety documents and take them through the city's safety advisory group. During the build and the event you will direct crew, stewards, suppliers and volunteers, and deal with whatever the weather brings. Afterwards you will return the park in the condition we received it. You will report to the Head of Events. Work is outdoors in all seasons, with about 20 weekends a year, early starts and some nights. Time off is given in return.",
+ "requirements": [
+  {
+   "id": "r1",
+   "text": "At least 2 years of paid on-site operations work at outdoor public events",
+   "must": true
+  },
+  {
+   "id": "r2",
+   "text": "Has written risk assessments or event safety plans that a council, police or licensing authority accepted",
+   "must": true
+  },
+  {
+   "id": "r3",
+   "text": "Has scheduled and directed 30 or more crew, stewards or volunteers on event days",
+   "must": true
+  },
+  {
+   "id": "r4",
+   "text": "Holds a current first aid, crowd safety or event safety certificate",
+   "must": false
+  },
+  {
+   "id": "r5",
+   "text": "Has planned temporary site services such as power, water, toilets, waste, fencing or road closures",
+   "must": false
+  },
+  {
+   "id": "r6",
+   "text": "Draws site plans in CAD or similar software, or holds a forklift or telehandler licence",
+   "must": false
+  }
+ ]
+}

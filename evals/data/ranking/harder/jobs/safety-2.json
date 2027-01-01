@@ -1,0 +1,38 @@
+{
+  "id": "safety-2",
+  "family": "safety",
+  "title": "Environmental and Process Safety Specialist, Chemical Plant",
+  "description": "Our plant at Ostrel makes resins and coatings in batch reactors, day and night, with 240 employees. The river is 300 metres away and the nearest houses are not much further. We need a specialist who knows what leaves the site, through the stack, the drain and the gate, and can prove it. You will hold the permits, plan the sampling, check the laboratory results and send the returns to the authority on time. When the inspector comes, you are the one who walks round with them. The other half of the post is the process itself: you will sit with operators and engineers to work through what could go wrong in each new or changed process, write it down properly and see that the safeguards are put in. We want to cut solvent losses by a fifth in three years and would like you to show us how.",
+  "requirements": [
+    {
+      "id": "r1",
+      "text": "At least 3 years at a working manufacturing or chemical plant with direct responsibility for air, wastewater or hazardous waste permits",
+      "must": true
+    },
+    {
+      "id": "r2",
+      "text": "Has compiled and submitted emissions, discharge or waste reports to an environmental authority",
+      "must": true
+    },
+    {
+      "id": "r3",
+      "text": "Has led or recorded process hazard studies such as HAZOP, What-if or LOPA",
+      "must": true
+    },
+    {
+      "id": "r4",
+      "text": "Degree in chemistry, chemical engineering, environmental engineering or environmental science",
+      "must": false
+    },
+    {
+      "id": "r5",
+      "text": "Has cut waste, water use, solvent loss or emissions, with a measured figure",
+      "must": false
+    },
+    {
+      "id": "r6",
+      "text": "Has run or maintained an ISO 14001 environmental management system",
+      "must": false
+    }
+  ]
+}

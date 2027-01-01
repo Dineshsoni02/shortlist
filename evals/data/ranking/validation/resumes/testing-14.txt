@@ -1,0 +1,23 @@
+Tomasz Gwizdala
+Gdansk
+tomasz.gwizdala@example.com
+github: on request
+
+Exp:
+
+Freelance / contract, 2023.01 - now
+ - Ferry company (18 months, ended 2024.06): no tests at all when I came. Wrote Playwright + TS from zero, booking, payment, check-in. Runs in GitHub Actions at each pull request, red = no merge. Devs (11) now write own ones, I left README and templates, still used as they told me.
+ - Bank in Warsaw (2024.09 - now): python, requests, pytest. API of loans. 1400 tests, was 38 min, is 11 min. Threw out 200 that checked nothing. I maintain helper lib for 3 teams.
+
+Sklep Morski sp. z o.o., 2018.10 - 2022.12
+ developer PHP then from 2020.05 only tests. Cypress. Jenkins. Before Black Friday JMeter, found that DB connection pool was 10.
+
+Edu: Politechnika Gdanska, informatics, 4 years, not finished (work)
+
+Lang: polish, english B2, german A2
+
+Know: ts, py, js, bash, sql, docker, playwright, cypress, pytest, jmeter, actions, jenkins
+
+Talk: local meetup 2024, "Your tests are lying", 60 people
+
+Other: wind surfing, 2 kids. I prefer b2b contract but normal employment also ok. Not want to be manager. Can come to office 2-3 days, I live 15 min from Oliwa by bicycle. Free from March, notice 2 months.

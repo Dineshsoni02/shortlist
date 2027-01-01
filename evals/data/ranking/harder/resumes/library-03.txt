@@ -1,0 +1,26 @@
+Rafael Quintanilha
+Porto Alvor, Portugal
+rafael.quintanilha@example.com
+
+Digital preservation at a public broadcaster, then a literary foundation.
+
+EXPERIENCE
+
+Fundação Casa das Letras Alvor — Archivist
+October 2021 to present
+The foundation receives writers' estates. Since I arrived: nine estates, 74 metres of paper, and the contents of seventeen laptops, two phones and a great many CDs.
+I open the boxes, decide how to respect the writer's own order, give each folder a number and write the description that goes on our site (EAD3, which I learned here). For the computers I work with Guymager and BitCurator, keep the image, record SHA-256, normalise old word processor files and deposit the result in our RODA repository. I also wrote the two-page rule the board now uses on when letters from living people may be read.
+
+Rádio e Televisão do Alvor — Media archive technician
+March 2016 to September 2021
+Migration of 22,000 tapes to file. Checked the files, added metadata, corrected errors, looked for lost programmes. In the last two years I also sorted the station's written papers, 38 metres, which nobody wanted to touch, and made the list and the guide to them.
+
+EDUCATION
+Postgraduate diploma, Information and Documentation Sciences (archives branch), 2016
+Degree in Sound and Image, 2012
+
+LANGUAGES
+Portuguese, English, Spanish
+
+SOMETIMES
+I teach one afternoon about personal digital papers at the local senior university. I supervised one trainee in 2023 for four months.

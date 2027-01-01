@@ -1,0 +1,28 @@
+Zsófia Barnabás
+Budapest, Hungary (remote)
+zsofia.barnabas@example.com
+
+ABOUT
+I write code whose job is to catch other code. Seven years of it.
+
+EXPERIENCE
+
+Menetrend Zrt (ticket sales for trains and buses)
+Software Engineer, Quality — 2021/05 to present
+The old suite drove the whole site through the browser, took 52 minutes and failed by chance once in six runs. I moved most of it below the screen, straight against the services, split the rest over eight machines, and gave each check its own data. It now takes 9 minutes and we see a false alarm about twice a month. Nothing merges to main in GitLab until it is green.
+The common building blocks (login, baskets, fake payment provider) live in one TypeScript package. Four teams import it, and I review what they add.
+Before the summer timetable I simulate the rush with k6, last time 14,000 searches a minute.
+Developers sit with me on Thursdays and we write a check for whatever they are building.
+
+Kettős Bt
+Junior developer in test — 2019/02 to 2021/04
+Python scripts against the ordering interface of a pharmacy wholesaler, run nightly by Jenkins.
+
+EDUCATION
+BSc Computer Science, Szeged, 2018
+
+TOOLS
+TypeScript, Playwright, Python, pytest, Docker, GitLab, k6
+
+LANGUAGES
+Hungarian, English, a little Polish from my grandmother

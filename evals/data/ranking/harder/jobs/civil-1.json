@@ -1,0 +1,38 @@
+{
+ "id": "civil-1",
+ "family": "civil",
+ "title": "Senior Structural Engineer, Buildings",
+ "description": "We are a consultancy of 45 people working on residential towers, hotels, hospitals and the conversion of older buildings. We are looking for an engineer who can take the structure of a tall building from first sketch to completion. You will choose the structural system with the architect, carry out or direct the analysis, sign off calculations and drawings, and answer the contractor's questions during construction. Most of our projects are in reinforced concrete, some in steel, and several are in areas where earthquakes or strong winds govern the design. You will lead a group of two to four engineers and review their work before it leaves the office. About a third of our work is on existing buildings, where drawings are often missing. You will report to a director and deal with clients and checking authorities directly.",
+ "requirements": [
+  {
+   "id": "r1",
+   "text": "At least 8 years of structural design of buildings in a design role",
+   "must": true
+  },
+  {
+   "id": "r2",
+   "text": "Holds a current professional licence or chartered status in structural or civil engineering (PE, SE, CEng, P.Eng or national equivalent)",
+   "must": true
+  },
+  {
+   "id": "r3",
+   "text": "Has personally designed the system resisting wind or earthquake for a building of 10 or more storeys",
+   "must": true
+  },
+  {
+   "id": "r4",
+   "text": "Has assessed or strengthened existing structures",
+   "must": false
+  },
+  {
+   "id": "r5",
+   "text": "Uses building analysis software such as ETABS, SAP2000, Robot, RFEM or similar",
+   "must": false
+  },
+  {
+   "id": "r6",
+   "text": "Has checked the calculations of, or supervised, less experienced engineers",
+   "must": false
+  }
+ ]
+}

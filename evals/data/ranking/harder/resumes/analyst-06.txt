@@ -1,0 +1,29 @@
+Jean-Baptiste Nkounkou
+Lyon, France
+jb.nkounkou@example.com
+
+CHEF DE PROJET MOA / BUSINESS OWNER'S REPRESENTATIVE
+(The French "MOA" role is the one who speaks for the users in an IT project.)
+
+Since 11/2016 — Mutuelle Rhône Santé, health cover, 420,000 members
+Reimbursement and disputes department.
+. Collect needs from the 260 reimbursement agents, arbitrate, write the "cahier des charges" and the detailed rules. 3 big versions and about 20 small ones.
+. Prepare and lead the "recette utilisateurs" (trial by the users before opening): test book, calendar, 30 agents detached, go/no-go file. Last one October 2025, all 260 agents switched in one weekend.
+. Redrew the path of a contested reimbursement. Before: 4 services and 23 days. Now: 2 services and 9 days. In place since 2020.
+. Extractions in SQL (PostgreSQL) for checking amounts after each opening.
+
+09/2012 – 10/2016 — Consultant, Cabinet Saône Conseil
+Missions for a bank and a regional transport authority: workshops, specifications, user manuals.
+
+Education
+Master in information systems management, Lyon, 2012
+
+Training
+Lean Green Belt, 2018
+Requirements engineering IREB CPRE Foundation, 2017
+
+Languages
+French, Lingala, English (professional; the vendor is Irish and all meetings are in English)
+
+Personal
+Basketball referee, regional level. Father of three.

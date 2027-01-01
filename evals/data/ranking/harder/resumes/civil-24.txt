@@ -1,0 +1,33 @@
+Sofía Larrañaga Ibarra
+Montevideo, Uruguay → Leuven, Belgium
+sofia.larranaga@example.com
+
+Hydraulics and water
+
+Current
+KU Dijle Hydrology Institute, Leuven. Research assistant, doctoral track, Sept 2022 –
+Topic: flooding of cities by short storms. I build models of pipe networks and streets in InfoWorks ICM and SWMM for three Flemish towns (the largest 48,000 inhabitants, 3,900 manholes), calibrate them with rain gauges and compare retention options: green roofs, ponds, wider pipes. Two papers. The results went to the municipalities as reports with suggestions.
+
+Earlier
+Intendencia department of sanitation, Montevideo. Intern 2020, technician 2021 – 2022 (14 months). Maintenance plans of sewer network in GIS, camera inspection reports, registers of complaints. Visits with the cleaning crew.
+
+Education
+MSc Water Resources Engineering, Leuven, 2022
+Civil engineer, hydraulic-environmental, Montevideo, 2020
+
+Computer
+InfoWorks ICM, SWMM, Python, R, QGIS, ArcGIS, LaTeX. AutoCAD from university; Civil 3D trial version, tutorials done Nov 2026.
+
+Languages
+Spanish, English C1, Dutch B1, Portuguese B2
+
+Teaching
+Exercise sessions, urban drainage course, 60 students: pipe sizing, pump curves
+
+Grants
+Erasmus scholarship 2020 – 2022
+
+Hobbies
+Candombe drums, birdwatching
+
+I am finishing in 2027 and want to design something which gets built.

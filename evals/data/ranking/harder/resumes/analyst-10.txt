@@ -1,0 +1,20 @@
+Dessislava Petkova
+Sofia, Bulgaria
+desi.petkova@example.com
+
+Dear reader, my work in short:
+
+2023 March – now: analyst at Podarko.bg, internet shop for gifts (1.1 million customers). We are three analysts. My part is the checkout and the search. I write SQL whole day in BigQuery. I make the split tests for checkout: I choose the metric, count how long it must run, check the groups are balanced, and at the end say yes or no with interval. 16 tests in 2025. One big was free delivery from 60 leva instead of 50, we did not lose orders and earned 4% more margin. I also made "repeat buyers" report: who comes back after 90 days and from which first product. Buyers team changed the christmas order because of it.
+Metabase: I keep 12 boards, call center and buyers team open them each day.
+
+2021 July – 2023 February: operations analyst, Balkan Parcel. SQL reports from PostgreSQL about late parcels, 30 million rows. Board for depot managers. Python script for forecast of parcels by week, still used.
+
+2019 – 2021: call center at the same company, part-time during studies.
+
+Education: Bachelor Statistics, Sofia, 2021.
+
+I know: SQL very good, Python good (pandas, scipy), Metabase, Excel, git little. Began dbt this year, moved 9 queries in it.
+
+Languages: Bulgarian, English, Russian, now learning Dutch.
+
+I like mountain and board games.

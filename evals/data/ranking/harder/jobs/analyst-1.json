@@ -1,0 +1,38 @@
+{
+ "id": "analyst-1",
+ "family": "analyst",
+ "title": "Senior Business Analyst, Claims Systems",
+ "description": "We handle motor and home insurance claims for about 900,000 policyholders, and we are replacing the system our claims handlers work in every day. You will sit between the claims floor and the delivery team. You will find out how the work is really done, agree what has to change, write it down so that developers and testers can use it, and stay with each release until staff are working with it. You will own two of the five workstreams and report to the Head of Change. Expect to spend two days a week with handlers and team leaders in our Leeds and Cardiff offices. You will also plan acceptance testing with business users and decide with them whether a release is ready. This is a permanent role with no direct reports, although you will guide one junior analyst.",
+ "requirements": [
+  {
+   "id": "r1",
+   "text": "At least 5 years in paid roles as the analyst responsible for gathering and writing requirements for software changes",
+   "must": true
+  },
+  {
+   "id": "r2",
+   "text": "Has planned and run user acceptance testing for a system release used by 200 or more staff",
+   "must": true
+  },
+  {
+   "id": "r3",
+   "text": "Has mapped how an operations team works today, designed the new process and seen it put into use",
+   "must": true
+  },
+  {
+   "id": "r4",
+   "text": "Experience with insurance, ideally claims handling",
+   "must": false
+  },
+  {
+   "id": "r5",
+   "text": "Holds a current business analysis certificate such as CBAP, CCBA, PMI-PBA or the BCS International Diploma",
+   "must": false
+  },
+  {
+   "id": "r6",
+   "text": "Writes own SQL queries to check data or investigate problems",
+   "must": false
+  }
+ ]
+}

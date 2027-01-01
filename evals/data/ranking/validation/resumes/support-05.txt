@@ -1,0 +1,31 @@
+LUCIEN FAVREAU-DIOP
+Lyon / remote
+lucien.favreaudiop@example.com
+
+SUPPORT ENGINEER
+
+Arpège Paie (payroll software, 3,100 company customers)
+Support engineer level 2 · Jan 2022 – present
+• Own 25–30 open cases at a time, from payroll offices in France, Belgium and Switzerland, by phone and ticket
+• Trace wrong payslips back to the data with SQL (Oracle) and compare against the calculation trace
+• Replay failed exchanges with the tax authority's web service to see which field was refused
+• Took part in the rotation during the last three days of each month: blocked payroll to be answered within 30 minutes; 97% met in 2025
+• Rebuilt our Freshdesk queues by payroll date so that urgent cases rise on their own
+
+Support engineer level 1 · Sept 2020 – Dec 2021
+• Calls and mails from payroll clerks; 35 per day
+
+Intern, IT department, Hôpital Saint-Aubin · 2020
+• Installed printers and PCs
+
+EDUCATION
+BTS Services informatiques aux organisations, Lyon, 2020
+
+LANGUAGES
+French (mother tongue), English (C1, used with the Irish team), Wolof (spoken)
+
+KNOWLEDGE SHARING
+Since 2024 I keep the "known oddities" list, which has one page per recurrent fault with cause and remedy. Level 1 opens it before sending me anything. I also recorded five short videos for payroll clerks on year-end closing.
+
+OFF WORK
+Double bass, badly. Cycling.

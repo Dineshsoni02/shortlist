@@ -1,0 +1,29 @@
+GARETH PRYCE-WILLIAMS
+Cardiff | gareth.prycewilliams@example.com
+
+Desktop and infrastructure support, 12 years.
+
+Career
+
+IT Support Analyst (second line), Cardiff Vale Council
+2016 – present
+Second line support for 1,800 council staff. I look after laptops, Windows 11 builds, Active Directory accounts, Office 365, printers and meeting room kit. Tickets come from the service desk through Jira Service Management, 12 to 18 a day. Priority 1 within one hour, and we have hit the target nine quarters in a row. On the out-of-hours rota for elections and storms. Look at Windows event logs when a laptop will not join the network. Wrote staff guides on VPN and multi-factor sign-in, with pictures; the intranet counter shows 6,000 views.
+Problems in the council tax or housing systems are logged with the software supplier, and I chase them until they answer.
+
+IT Technician, Ysgol Glan Taf
+2014 – 2016
+School network, 600 pupils. Projectors, tablets, toner.
+
+Training
+CompTIA A+ 2014, Network+ 2016
+Microsoft 365 Endpoint Administrator 2023
+ITIL Foundation 2017
+
+Education
+HND Computing, Cardiff Metropolitan University, 2014
+
+Languages
+English, Welsh, GCSE German (2009)
+
+Spare time
+Mountain rescue volunteer, home brewing

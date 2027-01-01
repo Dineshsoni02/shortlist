@@ -1,0 +1,34 @@
+Hamish Oduya
+Edinburgh — hamish.oduya@example.com
+
+TEST LEAD
+
+Profile
+Test lead with experience leading testers, writing test plans and supporting UAT for retail and loyalty applications.
+
+Career
+
+Test Lead, Thistle Rewards (loyalty card app), Edinburgh
+February 2026 – present
+Lead a team of four testers. I assign stories each morning, prepare the test plan for the fortnightly release, and give the delivery manager a list of open defects. The delivery manager and product owner decide on the release. Store managers in six shops tried the new app in May; I collected their comments in a spreadsheet.
+
+Senior Tester, Thistle Rewards
+March 2023 – January 2026
+Exploratory and regression testing on iOS and Android. Looked after a new graduate for six months. Checked screens with VoiceOver and wrote up 30 accessibility problems, 26 of them fixed.
+
+Tester, Cairn Games, Dundee
+July 2021 – February 2023
+Mobile puzzle games, device lab of 40 phones, release checks for the app stores.
+
+Shop assistant, various, 2016 – 2021
+
+Education
+BA Philosophy, Dundee, 2019
+ISTQB Foundation, 2021
+ISTQB Agile Tester, 2024
+
+Skills
+Jira, Xray, Charles Proxy, TestRail, test strategy, stakeholder reporting, risk-based testing, leadership
+
+Interests
+Shinty, stand-up comedy (three open mics, never again)

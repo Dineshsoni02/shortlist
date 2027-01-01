@@ -1,0 +1,28 @@
+Anh Thư Phạm
+Ho Chi Minh City, Vietnam
+anhthu.pham@example.com
+
+Experience:
+
+Company Sài Gòn Hạ Tầng Consultant (infrastructure). From July 2022 until now. Engineer.
+- design inside road and sewer for 6 residential area and 2 industrial park, biggest 45 hectare
+- calculate rain water by local formula and check again by SWMM model. Pipe D400 to box culvert 2x2 m. Pumping station I calculate volume, mechanical colleague choose pump
+- level plan for ground fill, count m3
+- make drawing by Civil 3D and Autocad: plan, profile, manhole detail. Drawing signed and stamped and contractor build from it
+- answer comment of Department of Construction and water supply company until they agree. Usually 3 times
+- supervise design on site one day per week, one time found wrong level 30 cm of old sewer and change profile
+
+Internship: same company, 2022 January - June
+
+Education:
+University of Technology Cửu Long, Engineer of Infrastructure (road, water supply and drainage), 2022
+
+Certificate:
+Practice certificate class III design technical infrastructure, 2025
+IELTS 6.0
+
+Software: Civil 3D, SWMM, EPANET, Autocad, Excel VBA little
+
+Hobby: badminton, cook
+
+Want to work in foreign company for learn more about sustainable drainage. My English writing is not beautiful but I understand meeting.

@@ -1,0 +1,36 @@
+CURRICULUM VITAE
+
+Name: Babajide Okunlola
+Town: Birmingham, UK
+Mail: b.okunlola@example.com
+
+Professional Summary
+Senior Business Analyst with expertise in requirements elicitation, UAT, process mapping, BPMN, stakeholder management, Agile, SQL and insurance claims transformation.
+
+Career
+
+Business Analyst, Harrowgate Mutual Insurance — Jan 2024 to present
+• Part of a six-strong BA team on the claims transformation programme (1,100 users)
+• Document requirements for the correspondence workstream under the direction of the Lead BA
+• Support UAT by logging defects raised by testers and preparing the daily status slide
+• Attend process mapping workshops and tidy up the Visio diagrams afterwards
+
+Claims Handler, Harrowgate Mutual Insurance — Sept 2019 to Dec 2023
+• Managed a caseload of 120 open motor claims from first notification to settlement
+• Negotiated with repairers, hire companies and third-party insurers
+• Nominated as a "super user" when the telephone system was changed
+• Mentored three new starters
+
+Customer Adviser, Brightline Energy — 2017 to 2019
+• Inbound calls, billing queries, complaints
+
+Education
+BA (Hons) Business Management, 2:1, Midlands City University, 2017
+
+Certifications
+BCS Foundation Certificate in Business Analysis (2024)
+BCS International Diploma in Business Analysis — two of four modules passed
+Cert CII (Claims), 2021
+
+Skills
+Jira, Confluence, Visio, Excel, MoSCoW, user stories, BPMN 2.0, SQL (introductory course, 2025)

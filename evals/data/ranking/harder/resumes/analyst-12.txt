@@ -1,0 +1,39 @@
+Nkechi Abara-Simmons
+Atlanta, GA | nkechi.abara@example.com | 404-555-0188
+
+SENIOR BUSINESS ANALYST | CLAIMS | UAT | REQUIREMENTS
+
+Experience
+
+Peachtree Benefit Administrators, Atlanta GA
+Senior Business Analyst, 06/2023 – Present
+- Lead BA for dental and vision claims intake; 90 examiners use the system
+- Elicit, document and prioritize requirements; maintain traceability matrix
+- Plan and execute UAT for quarterly releases with 12 business testers; zero critical defects in last three releases
+- Redesigned the pended-claims process with supervisors, live since February 2024, backlog down 38%
+- Write SQL to validate claim loads
+
+Peachtree Benefit Administrators
+Business Analyst, 01/2022 – 05/2023
+- Documented requirements for provider letters and portal changes
+- Created as-is and to-be flows
+
+Southern Crescent School District
+Math Teacher, Grade 8, 08/2013 – 12/2021
+- Taught five sections per day, average class size 28
+- Chaired the curriculum team, rolled out a new gradebook system to 45 teachers
+- Teacher of the Year, 2019
+
+Education
+M.Ed., 2016; B.S. Mathematics, 2013, Georgia Pines University
+
+Certifications
+ECBA (IIBA), 2022
+CBAP application in progress, exam planned summer 2027
+Certified SAFe Practitioner
+
+Tools
+Azure DevOps, Visio, SQL Server, Excel, Balsamiq
+
+Volunteer
+Saturday coding club for girls, 2022 to present

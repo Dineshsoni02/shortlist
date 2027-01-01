@@ -1,0 +1,39 @@
+GERALD FINNEMORE
+Test Manager – Payments and Banking
+Mississauga, Ontario
+gerald.finnemore@example.com
+
+EXECUTIVE SUMMARY
+Test Manager in payments programme with go/no-go, UAT, test strategy, ISO 20022, audit evidence and vendor governance exposure.
+
+PROFESSIONAL EXPERIENCE
+
+Project Manager, Payments Programme, Northern Crest Bank
+April 2021 – present
+- Plan and budget for card replacement project (4.2 million CAD)
+- Report project status, risks and milestones to the steering committee
+- Receive the test summary from the Test Manager and include it in the go/no-go pack
+- Booked rooms and invited branch staff for UAT, which the testing team prepared and ran
+- Manage contract with the testing supplier: rates, invoices, renewals
+
+Business Analyst, Northern Crest Bank
+2016 – 2021
+- Requirements for online transfers; process maps; workshops with branches
+- Checked three releases in 2018 against my requirements when the tester was on leave
+
+Branch Supervisor, Northern Crest Bank
+2011 – 2016
+
+EDUCATION
+BCom, Toronto, 2010
+
+CERTIFICATIONS
+PMP, renewed 2025
+ISTQB Foundation Level, 2017
+ISTQB Advanced Level Test Manager (exam planned for spring 2027)
+
+TECHNICAL
+MS Project, Jira, Confluence, Azure DevOps dashboards
+
+INTERESTS
+Curling, woodworking, treasurer of the condo board

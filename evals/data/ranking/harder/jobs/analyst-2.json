@@ -1,0 +1,38 @@
+{
+ "id": "analyst-2",
+ "family": "analyst",
+ "title": "Product Data Analyst",
+ "description": "We sell coffee subscriptions in six European countries and have around 140,000 active customers. The product team ships changes to the site and the app every week and needs to know which of them work. You will be the second analyst in the team. You will work directly with two product managers and a designer, turn their questions into analysis, set up and read tests, and look after the dashboards that the rest of the company uses each morning. Our data is in BigQuery, with models kept in version control and reviewed by colleagues. You will answer some questions in an hour and others in three weeks, and you will present your findings yourself, including the ones people did not hope for. The role is hybrid, two days a week in Utrecht, and is open to people in the early part of their career.",
+ "requirements": [
+  {
+   "id": "r1",
+   "text": "At least 2 years of paid work in which writing SQL against a data warehouse or large production database was a main task",
+   "must": true
+  },
+  {
+   "id": "r2",
+   "text": "Has designed controlled experiments (A/B tests) and analysed the results personally, including sample size or significance",
+   "must": true
+  },
+  {
+   "id": "r3",
+   "text": "Has built dashboards or reports that non-analysts used regularly to make decisions",
+   "must": true
+  },
+  {
+   "id": "r4",
+   "text": "Uses Python or R for analysis at work",
+   "must": false
+  },
+  {
+   "id": "r5",
+   "text": "Has built or maintained tested, version-controlled data models, for example with dbt",
+   "must": false
+  },
+  {
+   "id": "r6",
+   "text": "Has analysed retention, churn or repeat purchase for a subscription or consumer business",
+   "must": false
+  }
+ ]
+}

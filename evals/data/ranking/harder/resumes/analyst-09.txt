@@ -1,0 +1,31 @@
+Marit Solbakken
+Bergen, Norway | marit.solbakken@example.com | +47 555 01 223
+
+ABOUT ME
+I spend my days between people who do the work and people who build the tools. Most of my career has been in pensions and travel cover.
+
+WORK
+
+Fjordtrygg Forsikring, Bergen
+Change lead, member services (March 2019 - present)
+- Sat beside the 340 people who register and settle travel and accident cases, wrote down each step they took, and cut the route from 31 steps to 17. The new route has been the standard since autumn 2021.
+- Wrote what the replacement case system had to do: 412 stories with acceptance rules, agreed line by line with team leaders and the vendor.
+- Before each of four go-lives, picked 25 handlers, wrote their scripts, ran the two-week trial, kept the fault list and chaired the meeting that said yes or no.
+- When figures look odd I go into the Oracle tables myself and trace the record.
+
+Nordsjø Pensjon, Stavanger
+Systems analyst (Aug 2014 - Feb 2019)
+- Described changes for the contribution and payout screens; two developers and one tester worked from my documents.
+- Re-drew the handling of returned payments together with the accounts team.
+
+EDUCATION
+MSc Information Science, University of Bergen, 2014
+
+CERTIFICATES
+CBAP, first awarded 2020, renewed 2026
+
+LANGUAGES
+Norwegian, English, some German
+
+OTHER
+Treasurer in a rowing club. I mend old radios.

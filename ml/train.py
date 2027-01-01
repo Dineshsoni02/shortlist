@@ -19,7 +19,7 @@ import json
 import random
 import sys
 import time
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any
@@ -185,8 +185,23 @@ def train(
     config: Config,
     device: torch.device,
     folder: Path | None = None,
+    *,
+    drawn: Callable[[int], list[Group]] | None = None,
+    judge: Callable[[CrossEncoder], dict[str, float]] | None = None,
 ) -> dict[str, Any]:
-    """Trains `model` in place and leaves it at its best epoch."""
+    """Trains `model` in place and leaves it at its best epoch.
+
+    The second attempt (train2.py) passes `drawn`, which gives the groups of one epoch, and
+    `judge`, whose "value" decides the epoch. Without them the validation loss decides."""
+
+    def measured() -> dict[str, float]:
+        if judge:
+            return judge(model)
+        return check(model, validation, pairs, config, device)
+
+    def value(entry: dict[str, Any]) -> float:
+        return float(entry["value"] if judge else -entry["loss"])
+
     seed_everything(config.seed)
     trained = choose_trained(model, config.layers)
     model.to(device)
@@ -211,9 +226,7 @@ def train(
     def snapshot() -> dict[str, Tensor]:
         return {n: weights[n].detach().cpu().clone() for n in trained}
 
-    log: list[dict[str, Any]] = [
-        {"epoch": 0, "train_loss": None, **check(model, validation, pairs, config, device)}
-    ]
+    log: list[dict[str, Any]] = [{"epoch": 0, "train_loss": None, **measured()}]
     best, best_epoch, seconds, first = snapshot(), 0, 0.0, 1
     checkpoint = folder / "checkpoint.pt" if folder else None
     if checkpoint and checkpoint.exists():
@@ -233,7 +246,8 @@ def train(
         torch.manual_seed(config.seed * 1000 + epoch)  # so a resumed run drops the same words
         model.train()
         losses = []
-        for inputs, grades in moved(loader(groups, pairs, config, epoch), device):
+        now_groups = drawn(epoch) if drawn else groups
+        for inputs, grades in moved(loader(now_groups, pairs, config, epoch), device):
             optimiser.zero_grad()
             loss = loss_of(model(*inputs).view(grades.shape), grades)
             loss.backward()  # type: ignore[no-untyped-call]
@@ -242,11 +256,11 @@ def train(
             optimiser.step()
             schedule.step()
             losses.append(loss.item())
-        now = check(model, validation, pairs, config, device)
+        now = measured()
         seconds += time.perf_counter() - started
         log.append({"epoch": epoch, "train_loss": round(sum(losses) / len(losses), 4), **now})
         print(f"  {log[-1]}", flush=True)
-        if now["loss"] < log[best_epoch]["loss"]:
+        if value(now) > value(log[best_epoch]):
             best, best_epoch = snapshot(), epoch
         if checkpoint:
             checkpoint.parent.mkdir(parents=True, exist_ok=True)

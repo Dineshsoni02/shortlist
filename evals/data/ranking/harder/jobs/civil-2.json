@@ -1,0 +1,38 @@
+{
+ "id": "civil-2",
+ "family": "civil",
+ "title": "Civil Design Engineer, Drainage and Roads",
+ "description": "Our infrastructure team designs the roads, sewers and surface water systems for new housing areas and small industrial sites. Sites are usually between 50 and 600 homes. You will join a group of seven and work on four or five sites at once, under a senior engineer who reviews your work. You will lay out roads and levels, size pipes and storage, prepare drawings and long sections, and help take the designs through approval by the council and the water company. You will visit sites when the contractor has questions or when something in the ground is not what the survey showed. We expect you to have done real design work already and to be able to produce your own calculations. We will support you towards professional registration, with a mentor and paid study days.",
+ "requirements": [
+  {
+   "id": "r1",
+   "text": "Degree in civil engineering or a closely related subject",
+   "must": true
+  },
+  {
+   "id": "r2",
+   "text": "At least 1 year of paid design work on drainage, sewers or roads, producing own calculations",
+   "must": true
+  },
+  {
+   "id": "r3",
+   "text": "Has produced construction drawings in Civil 3D, OpenRoads, 12d or similar software",
+   "must": true
+  },
+  {
+   "id": "r4",
+   "text": "Has modelled storm runoff or pipe networks in software such as InfoDrainage, MicroDrainage, SWMM or InfoWorks",
+   "must": false
+  },
+  {
+   "id": "r5",
+   "text": "Has spent time on construction sites inspecting, surveying or setting out",
+   "must": false
+  },
+  {
+   "id": "r6",
+   "text": "Has taken designs through approval by a local authority, road authority or water company",
+   "must": false
+  }
+ ]
+}

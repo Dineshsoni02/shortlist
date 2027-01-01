@@ -1,0 +1,38 @@
+{
+  "id": "fundraising-2",
+  "family": "fundraising",
+  "title": "Head of Individual Giving",
+  "description": "Open Harbour Hospices cares for 3,200 families a year, and nearly half of the cost is met by people who give ten or fifteen pounds a month. There are 21,000 of them, and we lose too many in the first year. The Head of Individual Giving will put that right. You will own the yearly plan for everything we send and say to our supporters, from the winter mailing to the thank-you call, and decide what to test, what to repeat and what to stop. You will be responsible for an income target of 3.4 million and for the spending that goes with it. Four people report to you, and we use outside firms for street recruitment, telephone work and print. The rules on consent and tax relief on gifts must be right every time. You will present results to the trustees each quarter.",
+  "requirements": [
+    {
+      "id": "r1",
+      "text": "Has been responsible for a monthly or regular giving programme with at least 5,000 active donors",
+      "must": true
+    },
+    {
+      "id": "r2",
+      "text": "Has planned appeals by post, email, telephone or face to face, using tests and reporting response or retention results",
+      "must": true
+    },
+    {
+      "id": "r3",
+      "text": "Has owned a yearly fundraising income target of 1 million or more (dollars, pounds or euros)",
+      "must": true
+    },
+    {
+      "id": "r4",
+      "text": "Has line managed 3 or more fundraising staff",
+      "must": false
+    },
+    {
+      "id": "r5",
+      "text": "Has handled consent, data protection or tax relief on donations, such as Gift Aid",
+      "must": false
+    },
+    {
+      "id": "r6",
+      "text": "Has chosen and managed outside agencies, such as street, telephone or print suppliers",
+      "must": false
+    }
+  ]
+}

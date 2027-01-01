@@ -1,0 +1,37 @@
+Hyun-woo Baek
+Email: hyunwoo.baek@example.com
+Location: Saebyeol City, Korea
+
+Systems Librarian / Developer
+
+Summary
+I keep library software running. Eleven years between code and catalogues.
+
+Work
+Saebyeol Institute of Technology Library | Systems librarian | 2018.03 – present
+· Migrated 1.2 million bibliographic records from a legacy ILS to Alma; wrote the mapping and the validation scripts
+· Maintains DSpace repository with 60,000 theses and papers, DOI registration, nightly fixity job and replicated storage
+· Built a discovery interface used by 14,000 students
+· On call one week in four
+· Supervises one contract developer
+
+Daon Soft | Software engineer, library products | 2015.02 – 2018.02
+· Developed the loan module of a commercial library system used by 300 small libraries
+· Customer visits and training for school librarians
+
+Education
+MS in Library and Information Science, 2015. Thesis: linked data for Korean name authority
+BS in Computer Science, 2012
+
+Skills
+Java, Python, PostgreSQL, Solr, MARC21, MODS, Dublin Core, BIBFRAME, OAI-PMH, SRU, Docker, Linux administration, Ansible, METS, PREMIS
+
+Talks
+"Fixity at night", regional repository meeting, 2022
+"Our migration diary", library systems conference, 2020
+
+Languages
+Korean (native), English (business), Japanese (reading)
+
+Interests
+Go (the board game, 2 dan), night hiking, mechanical keyboards

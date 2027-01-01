@@ -1,0 +1,38 @@
+{
+  "id": "fundraising-1",
+  "family": "fundraising",
+  "title": "Trusts and Institutional Grants Manager",
+  "description": "Lantern Rivers works with fishing and farming families in eleven countries on clean water, schooling and income. Four fifths of our 9 million a year comes from foundations, governments and international bodies, and this post is responsible for bringing in a good part of it. You will find the funders worth approaching, build the case with programme staff in the field, write the proposal and the budget notes, and see it through the questions that follow. Once the money is granted, you will make sure the funder hears what was done with it, on time and with figures that match the accounts. At any moment you will have about fifteen applications and twenty reports in hand. You will work alone on smaller bids and lead a group of colleagues, and sometimes partner organisations, on the large ones. Travel is two or three trips a year.",
+  "requirements": [
+    {
+      "id": "r1",
+      "text": "Has won at least 3 grants of 50,000 or more each (dollars, pounds or euros) as the lead writer",
+      "must": true
+    },
+    {
+      "id": "r2",
+      "text": "At least 3 years of paid work writing funding applications for charities or non-profit organisations",
+      "must": true
+    },
+    {
+      "id": "r3",
+      "text": "Has written reports to funders that set results and spending against the agreed plan and budget",
+      "must": true
+    },
+    {
+      "id": "r4",
+      "text": "Has worked on bids to government, EU, UN or other institutional funders, or with a consortium of partners",
+      "must": false
+    },
+    {
+      "id": "r5",
+      "text": "Has built logframes, theories of change or similar result plans for proposals",
+      "must": false
+    },
+    {
+      "id": "r6",
+      "text": "Has kept a pipeline of prospects and deadlines in a donor database or CRM",
+      "must": false
+    }
+  ]
+}

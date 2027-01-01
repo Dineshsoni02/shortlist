@@ -1,0 +1,36 @@
+Consolata Wanjiru Mbugua
+Nairobi, Kenya
+consolata.mbugua@example.com
+
+QA TEAM LEAD, MOBILE MONEY
+
+Professional Experience
+
+Pesaflow Link Ltd, Nairobi
+QA Team Lead
+July 2022 to date
+I lead five testers. We check the mobile money app, the agents' terminals and the link to nine banks. Releases are monthly.
+• I prepare the plan of testing, and on the Wednesday before launch I present what passed, what failed and my advice to the Chief Operating Officer and the head of risk. They have gone against it once.
+• Forty agents from Kisumu, Mombasa and Nairobi use each big release for one week in a closed environment. I recruit them, brief them and go through their findings every evening.
+• The Central Bank requires proof of testing for new products. I file it.
+• Failed transactions in the first week after launch: 1.9% in 2022, 0.6% in 2025.
+
+QA Analyst, Pesaflow Link Ltd
+January 2019 to June 2022
+Manual and database checks, SQL, reconciliation of test accounts.
+
+Customer Care, Savanna Mobile
+2016 to 2018
+
+Education
+BSc Mathematics and Computer Science, Kenyatta University, 2016
+
+Certificates
+ISTQB Foundation 2019
+Advanced Level Test Analyst 2023
+
+Languages
+English, Swahili, Kikuyu
+
+Referees
+Chief Operating Officer, Pesaflow Link; former line manager

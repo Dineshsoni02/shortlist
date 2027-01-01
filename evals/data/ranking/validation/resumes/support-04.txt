@@ -1,0 +1,35 @@
+Name: Blessing Adeyemi-Cole
+Location: Lagos, Nigeria
+Email: blessing.adeyemicole@example.com
+
+TECHNICAL SUPPORT SPECIALIST
+
+Skilled technical support specialist for SaaS software with knowledge of SQL, APIs, log analysis, Zendesk, Freshdesk, Jira Service Management, knowledge base writing and SLA management.
+
+KEY SKILLS
+SQL | REST API | Postman | Kibana | Splunk | Datadog | Zendesk | Freshdesk | Intercom | Jira | Linux | AWS | Python | Bash | HTML | French (beginner, Duolingo)
+
+EMPLOYMENT HISTORY
+
+Customer Support Associate, Tallybird (bookkeeping app for market traders)
+April 2025 to date
+- Reply to users on chat and email on how to reset password, add products and export reports
+- Use macros in Zendesk to answer common questions, average 75 chats a day
+- Pass bugs and sync problems to the technical team through a form
+- Keep response time within the two-hour SLA
+
+Front Desk Officer, Marigold Suites, Ikeja
+January 2023 to March 2025
+- Check in and check out, phone calls, payments by POS
+- Recorded guest complaints in the book and informed the manager
+
+EDUCATION
+B.Sc. Computer Science, University of Ilorin, 2022 (Second Class Upper)
+Final year project: library database with MySQL and PHP
+
+CERTIFICATES
+SQL for Beginners, online, 2025
+Zendesk Support Administrator, in progress
+
+REFEREES
+Available on request

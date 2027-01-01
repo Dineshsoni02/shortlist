@@ -1,0 +1,22 @@
+Tomás Echeverri Ruiz
+Medellín, Colombia → living in Eindhoven since 2022
+tomas.echeverri@example.com
+
+What I do
+I answer product questions with data. Currently for a company that rents bicycles by the month.
+
+Pedalea Maandfiets BV, Eindhoven. Since June 2022.
+The app and site have 90,000 paying riders. I am the only person in the growth squad who works with numbers full time. Every change to the sign-up flow first goes to half of the visitors; I work out beforehand how many visitors we need and how small a difference we could still see, and I write the verdict afterwards. 41 of these so far. Eleven were winners, and I also stopped two launches which looked good only because of a holiday week.
+I found that riders who have a repair in their first 30 days leave at twice the normal rate. The service team now calls them, and monthly departures went from 6.1 to 4.8 percent.
+The Looker pages that I built are opened by about 70 colleagues each week, mostly in operations and customer service.
+The tables behind them are in a dbt repository, with tests that run each night. I review the changes of two engineers and they review mine.
+
+Banco Andino Digital, Medellín. 2020 - 2022.
+Junior analyst in cards. Queries in Redshift all day, tables of 200 million+ rows, and weekly reports for the fraud desk. Started to use pandas here.
+
+Studies
+Industrial engineering, Universidad del Valle Verde, 2019
+
+Tools I use weekly: BigQuery, dbt, Looker, Python (pandas, statsmodels), Git
+
+Dutch B1, English C1, Spanish native
