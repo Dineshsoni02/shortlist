@@ -1,0 +1,36 @@
+{
+ "roles": [
+  {
+   "title": "DATA ANALYST",
+   "company": "SUTLEJ RETAIL ANALYTICS",
+   "start": "04/2021",
+   "end": "Current"
+  },
+  {
+   "title": "MIS EXECUTIVE",
+   "company": "GILL & GREWAL HOSIERY",
+   "start": "07/2018",
+   "end": "03/2021"
+  }
+ ],
+ "education": [
+  {
+   "degree": "MSc Statistics",
+   "institution": "Doaba University",
+   "year": "2018"
+  },
+  {
+   "degree": "BSc Mathematics",
+   "institution": "Satluj Valley College",
+   "year": "2016"
+  }
+ ],
+ "skills": [
+  "SQL",
+  "Power BI",
+  "Python (pandas)",
+  "Excel",
+  "A/B testing",
+  "Statistics"
+ ]
+}

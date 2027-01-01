@@ -1,38 +1,48 @@
 {
  "roles": [
   {
-   "title": "Embedded Systems Trainee",
-   "company": "Sonbhadra Microsystems",
-   "start": "10 June 2024",
-   "end": "26 July 2024"
+   "title": "Head Pastry Chef",
+   "company": "Maison Verdier",
+   "start": "2022",
+   "end": "today"
+  },
+  {
+   "title": "Pastry Chef de Partie",
+   "company": "Hôtel du Vieux Pont",
+   "start": "2019",
+   "end": "2022"
+  },
+  {
+   "title": "Commis Pastry Chef",
+   "company": "Boulangerie Petit & Fils",
+   "start": "2017",
+   "end": "2019"
+  },
+  {
+   "title": "Apprentice",
+   "company": "Glacier Blanche Neige",
+   "start": "Summer 2016",
+   "end": null
   }
  ],
  "education": [
   {
-   "degree": "B.Tech ECE",
-   "institution": "Magadh Institute of Engineering",
-   "year": "2025"
+   "degree": "Brevet Technique des Métiers Pâtissier",
+   "institution": "École des Métiers du Rhône",
+   "year": "2017"
   },
   {
-   "degree": "Class 12 (BSEB)",
-   "institution": "Gandhi Maidan Inter College",
-   "year": "2020"
-  },
-  {
-   "degree": "Class 10 (CBSE)",
-   "institution": "Gyan Jyoti Residential School",
-   "year": "2018"
+   "degree": "CAP Pâtissier",
+   "institution": "Lycée Professionnel Les Cerisiers",
+   "year": "2015"
   }
  ],
  "skills": [
-  "C",
-  "Embedded C",
-  "Python",
-  "STM32",
-  "Arduino",
-  "8051",
-  "Keil uVision",
-  "Proteus",
-  "Git"
+  "Chocolate tempering",
+  "sugar work",
+  "plated desserts",
+  "viennoiserie",
+  "stock ordering",
+  "HACCP"
  ]
 }

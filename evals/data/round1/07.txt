@@ -1,0 +1,36 @@
+{{NAME|R U B Y   F E R N A N D E S}}
+QA automation engineer
+
+{{EMAIL|hello@rubytests.example.com}}
+{{URL|https://rubytests.example.com}}
+{{PHONE|+91 (832) 000-7719}}
+{{ADDRESS|Margao, Goa}}
+
+/ profile
+Tester who codes. Seven years of breaking web and mobile apps politely. Yes, {{NAME|Ruby}} writes Ruby; the jokes have all been made.
+
+/ experience
+QA Lead @ Susegad Travel Tech ........ 2021-09 → now
+  – Owns release quality for a booking platform with 40 engineers
+  – Ruby + Capybara suite, 1,900 checks, 11 minutes end to end
+  – Hired and mentored five testers
+
+Automation Tester @ Kombdi Games ........ 2018-02 → 2021-08
+  – Appium farm with 26 real devices
+  – Found the save-file bug that had cost 2% of weekly players
+
+Manual Tester @ Kombdi Games ........ 2017-05 → 2018-01
+  – Test cases, bug triage, device lab housekeeping
+
+/ education
+BCA — Zuari College of Arts and Science — 2017
+
+/ toolbox
+Ruby · Capybara · RSpec · Appium · Postman · JMeter · Git
+
+/ side things
+Organises Ruby Tuesday, a monthly coding evening in Panjim.
+Judge, Ms. Code Goa hackathon for {{GENDER|women}} in tech, 2022.
+
+/ said about me
+"{{NAME|Ruby}} files the kind of bug report that fixes itself. I would hire {{GENDER|her}} again tomorrow." {{OTHER_NAME|Savio Gracias}}, CTO, Susegad Travel Tech

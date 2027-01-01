@@ -1,51 +1,47 @@
-To,
-The Branch Head
+{{NAME|TAN WEI LING, CHERYL}}
+{{ADDRESS|23-08 Seri Kenari Condominium, Jalan Ipoh, 51200 Kuala Lumpur}}
+H/P: {{PHONE|+60 12-000 0528}}
+Email: {{EMAIL|cheryltwl@example.com}}
 
-Sub: Resume for the post of Credit Officer
+PERSONAL PARTICULARS
+NRIC Name: {{NAME|Tan Wei Ling}}
+Race: {{NATIONALITY|Chinese}}
+Citizenship: {{NATIONALITY|Malaysian}}
+Gender: {{GENDER|F}}
+Marital Status: {{MARITAL|Single}}
+Year of Birth: {{DOB|1995}}
 
-Respected {{GENDER|Sir}}/{{GENDER|Madam}},
-Please find my particulars.
+CAREER HISTORY
+Apr 2022 - Current
+Audit Senior
+Lim Hock & Partners PLT
+- Lead statutory audits for 14 private companies in trading and property
+- Review the working papers of three associates
 
-{{NAME|LAKSHMI NARAYANAN SUBRAMANIAM}}
-{{ADDRESS|Old No. 22, New No. 9, Agraharam Street, Kumbakonam - 612 000, Tamil Nadu}}
-Landline {{PHONE|0435 - 0000 118}}    Handphone {{PHONE|9 4 4 0 0 0 0 1 1 8}}
-{{EMAIL|lns.credit@example.in}}
+Sep 2019 - Mar 2022
+Audit Associate
+Lim Hock & Partners PLT
+- Tested revenue, payables and inventory balances
+- Attended year-end stock counts at plantations and warehouses
 
-EXPERIENCE DETAILS
+Jan 2019 - Jun 2019
+Finance Intern
+Golden Lotus Biscuit Industries Sdn Bhd
+- Chased debtors and matched supplier statements
 
-Name of the Employer : Lakshmi Sagar Small Finance Ltd, Thanjavur
-Position Held        : Credit Officer
-Tenure               : 01-Jul-2019 to Present
-Nature of Work       : Appraisal of MSME loans up to 25 lakhs; field verification; NPA follow up. Portfolio of 18 crore with 1.2% overdue.
+EDUCATION AND PROFESSIONAL QUALIFICATION
+2023   ACCA, Association of Chartered Accountants (Example Branch)
+2019   Bachelor of Accounting (Hons), Universiti Lembah Hijau
+2014   STPM, SMK Taman Kenari
 
-Name of the Employer : Cholan Cooperative Urban Bank, Kumbakonam
-Position Held        : Clerk cum Cashier
-Tenure               : 14-Nov-2012 to 28-Jun-2019
-Nature of Work       : Cash, gold loan, locker operations
+SKILLS AND PROFICIENCY
+Statutory audit (advanced)
+MFRS (advanced)
+AutoCount (intermediate)
+SQL Accounting (intermediate)
+Excel pivot tables (advanced)
 
-EDUCATIONAL QUALIFICATIONS
+LANGUAGES
+English, Mandarin, Bahasa Malaysia, Hokkien (spoken)
 
-Degree        Institution                          Passed in   Class
-B.Com. (CA)   Kaveri Arts College, Kumbakonam      April 2012  First
-JAIIB         Indian banking institute             2015        -
-
-SKILLS
-Credit appraisal, Gold loan, KYC / AML, Finacle, Tamil typing (Higher)
-
-ACHIEVEMENT
-Recovered 62 written-off accounts in 2023 without a single legal notice.
-Organised Lakshmi puja and staff day for the branch every year.
-
-PERSONAL INFORMATION
-Name as per records : {{NAME|S. Lakshmi Narayanan}}
-{{GENDER|Father's}} Name       : {{OTHER_NAME|V. Subramaniam}} (Late)
-{{GENDER|Mother's}} Name       : {{GENDER|Smt.}} {{OTHER_NAME|Visalakshi}}
-Age & DOB           : {{AGE|34}}, {{DOB|19.01.1991}}
-Gender              : {{GENDER|Male}}
-Community           : {{NATIONALITY|Brahmin (OC)}}
-Marital Status      : {{MARITAL|Married}}
-Blood Group         : O +ve
-
-Thanking you,
-Yours obediently,
-{{NAME|S.L. Narayanan}}
+Expected salary: RM 6,500. Availability: 2 months' notice.

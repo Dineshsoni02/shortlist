@@ -1,0 +1,37 @@
+Data Analyst resume
+Updated: 12 Oct 2025
+
+Contact
+{{NAME|Ajmer Singh Gill}}
+{{EMAIL|ajmergill@example.in}}
+{{PHONE|+919810000077}}
+{{ADDRESS|Flat 9C, Sunehri Apts, Model Town, Ludhiana 141000}}
+
+Core skills: SQL, Power BI, Python (pandas), Excel, A/B testing, Statistics
+
+Professional background
+
+DATA ANALYST, SUTLEJ RETAIL ANALYTICS (Ludhiana), 04/2021 - Current
+- Built the store ranking used to open outlets in Ajmer, Kota and Bikaner.
+- Forecast winter demand for 180 stores within 6% of actuals.
+- Replaced 23 weekly spreadsheets with one Power BI model.
+
+MIS EXECUTIVE, GILL & GREWAL HOSIERY (Ludhiana), 07/2018 - 03/2021
+- Daily production and dispatch reports. No relation to the owners, despite the surname.
+- Automated attendance summaries; saved about 35 man-hours a month.
+
+Education
+MSc Statistics | Doaba University | 2018
+BSc Mathematics | Satluj Valley College | 2016
+
+Selected project
+Footfall at the Ajmer dargah fair: modelled bus arrivals against crowd counts using open data. Published on a blog, read by 12,000 people.
+
+Certificates
+Power BI Data Analyst (2022). Google analytics course (2020).
+
+Personal
+{{AGE|31 yrs}}, {{MARITAL|married}}, {{NATIONALITY|Jat Sikh}}. Can join in 30 days. Open to Jaipur, Ajmer or Gurugram.
+
+Recommendation from last appraisal
+"{{NAME|Ajmer}} explains a p-value to a shopkeeper without using the word." - {{OTHER_NAME|Navneet Malhotra}}, Head of Insights

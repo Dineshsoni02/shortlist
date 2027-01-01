@@ -1,38 +1,41 @@
 {
  "roles": [
   {
-   "title": "QA Lead",
-   "company": "Susegad Travel Tech",
-   "start": "2021-09",
-   "end": "now"
+   "title": "Team Leader Transmission Design",
+   "company": "Hartmann & Söhne Getriebebau GmbH",
+   "start": "09/2014",
+   "end": "today"
   },
   {
-   "title": "Automation Tester",
-   "company": "Kombdi Games",
-   "start": "2018-02",
-   "end": "2021-08"
+   "title": "Design Engineer",
+   "company": "Kessler Antriebstechnik AG",
+   "start": "04/2008",
+   "end": "08/2014"
   },
   {
-   "title": "Manual Tester",
-   "company": "Kombdi Games",
-   "start": "2017-05",
-   "end": "2018-01"
+   "title": "Calculation Engineer",
+   "company": "Ingenieurbüro Brandt + Partner",
+   "start": "10/2005",
+   "end": "03/2008"
   }
  ],
  "education": [
   {
-   "degree": "BCA",
-   "institution": "Zuari College of Arts and Science",
-   "year": "2017"
+   "degree": "Diplom in Mechanical Engineering",
+   "institution": "Technische Hochschule Neckartal",
+   "year": "09/2005"
+  },
+  {
+   "degree": "Abitur",
+   "institution": "Albrecht-Gymnasium Ulm",
+   "year": "1998"
   }
  ],
  "skills": [
-  "Ruby",
-  "Capybara",
-  "RSpec",
-  "Appium",
-  "Postman",
-  "JMeter",
-  "Git"
+  "CATIA V5",
+  "Siemens NX",
+  "ANSYS",
+  "FMEA",
+  "SAP PLM"
  ]
 }

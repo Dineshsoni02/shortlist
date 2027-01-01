@@ -1,0 +1,61 @@
+CURRICULUM VITAE
+
+{{NAME|JISHAMOL KUTTAPPAN}}
+Registered Nurse (ICU)
+{{ADDRESS|Plavila Veedu, Near St. Jude Chapel,}}
+{{ADDRESS|Kumbanad P.O., Pathanamthitta Dist.,}}
+{{ADDRESS|Kerala - 689000}}
+Mob: {{PHONE|0091 98000 00231}}, Whatsapp {{PHONE|98000 00232}}
+Mail: {{EMAIL|jishamol.rn@example.in}}
+
+CAREER OBJECTIVE
+To serve in a critical care unit where patient safety comes first and where I can keep learning.
+
+PROFESSIONAL EXPERIENCE
+
+1. Staff Nurse, Medical ICU
+   St. Alphonsa Lakeside Hospital, Kottayam
+   From 03/06/2020 till date
+   - Care of ventilated patients, 12 bedded unit, ratio 1:2
+   - Handover, drug chart and crash cart checks every shift
+   - Appreciated by the {{GENDER|chairman}} of the hospital during the flood duty of 2021
+
+2. Staff Nurse, {{GENDER|Female}} Medical Ward
+   Karunya Mission Hospital, Salem
+   From 10/07/2017 to 30/04/2020
+   - 30 bedded ward; IV cannulation, catheterisation, wound dressing
+   - Trained two batches of probationers
+
+EDUCATIONAL QUALIFICATION
+Course | Institution | Year
+B.Sc Nursing | Bethel Hill College of Nursing, Salem | 2017
+Plus Two | Mar Ivanos Higher Secondary School | 2012
+
+REGISTRATION
+Kerala Nurses and Midwives Council, valid up to 2028. BLS and ACLS current.
+
+CLINICAL SKILLS
+Ventilator care
+Arterial blood gas sampling
+Central line dressing
+Triage
+Infusion pumps
+
+PERSONAL PROFILE
+Name              : {{NAME|Jishamol Kuttappan}}
+{{GENDER|Husband's}} Name    : {{OTHER_NAME|Biju Varghese}}
+Date of Birth     : {{DOB|14/02/1995}}
+Sex               : {{GENDER|Female}}
+Religion          : {{NATIONALITY|Christian}}
+Nationality       : {{NATIONALITY|Indian}}
+Marital Status    : {{MARITAL|Married, one daughter}}
+Languages         : Malayalam, English, Tamil
+
+REFERENCE
+{{GENDER|Sr.}} {{OTHER_NAME|Annamma Philipose}}, Nursing Superintendent, St. Alphonsa Lakeside Hospital. Ph {{PHONE|0481-0000123}}
+
+DECLARATION
+I hereby declare that the above details are true to my knowledge.
+
+Place: {{ADDRESS|Kumbanad}}
+Date: 02/11/2025                                            {{NAME|Jishamol K.}}

@@ -1,34 +1,41 @@
 {
  "roles": [
   {
-   "title": "Deputy Manager - Design",
-   "company": "KRISHNA DELTA PUMPS LTD",
-   "start": "DEC'19",
-   "end": null
+   "title": "Consultant (part-time)",
+   "company": "Hope Springs Trust",
+   "start": "October 2022",
+   "end": "to date"
   },
   {
-   "title": "Engineer - Mechanical Maintenance",
-   "company": "GODAVARI HEAVY ENGINEERING LTD",
-   "start": "JUL'14",
-   "end": "NOV'19"
+   "title": "Programme Officer",
+   "company": "Green Furrow Initiative",
+   "start": "January 2020",
+   "end": "to date"
+  },
+  {
+   "title": "Field Coordinator",
+   "company": "Maji Safi Community Network",
+   "start": "March 2013",
+   "end": "December 2017"
   }
  ],
  "education": [
   {
-   "degree": "B.Tech (Mechanical)",
-   "institution": "Sri Venkata Kondala Engineering College",
-   "year": "2014"
+   "degree": "Master of Development Studies",
+   "institution": "Menengai University",
+   "year": "2019"
   },
   {
-   "degree": "Intermediate (MPC)",
-   "institution": "Vikas Ratna Junior College",
-   "year": "2010"
+   "degree": "Bachelor of Science in Agriculture",
+   "institution": "Lake Elementaita University College",
+   "year": "2012"
   }
  ],
  "skills": [
-  "SolidWorks",
-  "AutoCAD",
-  "ANSYS (Static Structural)",
-  "SAP PM"
+  "Grant writing",
+  "Monitoring and evaluation",
+  "KoboToolbox",
+  "Community mobilisation",
+  "Budget tracking"
  ]
 }

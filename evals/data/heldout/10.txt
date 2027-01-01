@@ -1,37 +1,49 @@
-Data Analyst resume
-Updated: 12 Oct 2025
+{{NAME|Mark Osei-Tremblay}}
+{{ADDRESS|Ottawa, ON}}
+{{PHONE|613-555-0172}}
+{{EMAIL|mark.oseitremblay@example.com}}
+{{URL|www.markosei.example}}
 
-Contact
-{{NAME|Ajmer Singh Gill}}
-{{EMAIL|ajmergill@example.in}}
-{{PHONE|+919810000077}}
-{{ADDRESS|Flat 9C, Sunehri Apts, Model Town, Ludhiana 141000}}
+SUMMARY
+Marketing manager with 12 years of experience in consumer goods and non-profit campaigns.
+Strong record of building small teams that leave a mark on the market without large budgets.
 
-Core skills: SQL, Power BI, Python (pandas), Excel, A/B testing, Statistics
+PROFESSIONAL EXPERIENCE
 
-Professional background
+Marketing Manager
+Maple Crown Foods Inc., Ottawa, ON
+May 2018 to Present
+- Manage a budget of $1.2M and a team of five
+- Launched three snack brands, reaching a 6% market share in Ontario
+- Reduced cost per lead by 31% through better audience targeting
 
-DATA ANALYST, SUTLEJ RETAIL ANALYTICS (Ludhiana), 04/2021 - Current
-- Built the store ranking used to open outlets in Ajmer, Kota and Bikaner.
-- Forecast winter demand for 180 stores within 6% of actuals.
-- Replaced 23 weekly spreadsheets with one Power BI model.
+Digital Marketing Specialist
+Capital Hearts Foundation, Ottawa, ON
+October 2014 to April 2018
+- Ran the annual giving campaign, which passed the $2M mark in 2017
+- Rebuilt the email program and raised open rates from 14% to 27%
 
-MIS EXECUTIVE, GILL & GREWAL HOSIERY (Ludhiana), 07/2018 - 03/2021
-- Daily production and dispatch reports. No relation to the owners, despite the surname.
-- Automated attendance summaries; saved about 35 man-hours a month.
+Marketing Coordinator
+Benchmark Sporting Goods, Kingston, ON
+June 2012 to September 2014
+- Coordinated flyers, trade shows and dealer events
 
-Education
-MSc Statistics | Doaba University | 2018
-BSc Mathematics | Satluj Valley College | 2016
+EDUCATION
 
-Selected project
-Footfall at the Ajmer dargah fair: modelled bus arrivals against crowd counts using open data. Published on a blog, read by 12,000 people.
+Bachelor of Commerce, Marketing
+Rideau Falls University, Ottawa, ON
+Graduated 2012
 
-Certificates
-Power BI Data Analyst (2022). Google analytics course (2020).
+CORE SKILLS
+- Campaign planning
+- Google Analytics
+- HubSpot
+- Copywriting
+- Budget management
+- Market research
 
-Personal
-{{AGE|31 yrs}}, {{MARITAL|married}}, {{NATIONALITY|Jat Sikh}}. Can join in 30 days. Open to Jaipur, Ajmer or Gurugram.
+VOLUNTEERING
+Board member, Lowertown Food Bank, 2019 to 2023
 
-Recommendation from last appraisal
-"{{NAME|Ajmer}} explains a p-value to a shopkeeper without using the word." - {{OTHER_NAME|Navneet Malhotra}}, Head of Insights
+LANGUAGES
+English, French

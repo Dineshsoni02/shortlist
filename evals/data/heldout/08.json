@@ -1,41 +1,41 @@
 {
  "roles": [
   {
-   "title": "Front Office Supervisor",
-   "company": "Hotel Norling Heights",
-   "start": "November 2022",
-   "end": "onwards"
+   "title": "Third Grade Teacher",
+   "company": "COLEGIO MONTE AZUL",
+   "start": "August 2018",
+   "end": "present"
   },
   {
-   "title": "Guest Service Associate",
-   "company": "The Deodar Court",
-   "start": "Oct. 2020",
-   "end": "Oct. 2022"
+   "title": "English Teacher",
+   "company": "INSTITUTO NUEVO AMANECER",
+   "start": "August 2015",
+   "end": "July 2018"
   },
   {
-   "title": "Industrial Trainee",
-   "company": "The Deodar Court",
-   "start": "Jan. 2020",
-   "end": "June 2020"
+   "title": "Volunteer Reading Tutor",
+   "company": "CASA HOGAR LUZ DE MAYO",
+   "start": "January 2014",
+   "end": "June 2015"
   }
  ],
  "education": [
   {
-   "degree": "Diploma in Hotel Management",
-   "institution": "Himgiri Institute of Hospitality",
-   "year": "2020"
+   "degree": "Licenciatura en Educación Primaria",
+   "institution": "Escuela Normal del Bajío",
+   "year": "2015"
   },
   {
-   "degree": "Class XII",
-   "institution": "Tibetan Hills School",
-   "year": "2017"
+   "degree": "Diplomado en Enseñanza Bilingüe",
+   "institution": "Universidad Cerro Alto",
+   "year": "2019"
   }
  ],
  "skills": [
-  "Opera PMS",
-  "Night audit",
-  "Upselling",
-  "Complaint handling",
-  "Tibetan, Hindi and English"
+  "Lesson planning",
+  "Classroom management",
+  "Google Classroom",
+  "Canva",
+  "Montessori materials"
  ]
 }

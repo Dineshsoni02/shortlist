@@ -1,38 +1,56 @@
-Application for the post of TGT (English)
+{{NAME|MARIA LOURDES "BABY" D. SANTIAGO}}
+Live-in Caregiver / Elderly Care
 
-{{NAME|Grace Lalrinpuii}}
-{{ADDRESS|House No. B/47, Chanmari West, Aizawl, Mizoram 796000}}
-Phone {{PHONE|(0389) 000 4471}} / {{PHONE|87000 00909}}
-{{EMAIL|grace.teaches@example.in}}
+{{ADDRESS|Blk 9 Lot 22, Sampaguita St., Brgy. San Roque, Antipolo City, Rizal}}
+Mobile No.: {{PHONE|+63 900 000 0318}}
+Email: {{EMAIL|babysantiago_care@example.com}}
+Facebook: {{URL|facebook.example/baby.santiago.care}}
 
-Teaching Philosophy
-Children read when the room is safe enough to read badly in. I plan for the quiet ones first.
+PERSONAL INFORMATION
+Nickname         {{NAME|Baby}}
+Age              {{AGE|41}} years old
+Birthday         {{DOB|September 8, 1984}}
+Civil Status     {{MARITAL|Single Parent, 2 children}}
+Citizenship      {{NATIONALITY|Filipino}}
+Religion         {{NATIONALITY|Roman Catholic}}
+Height/Weight    5'2" / 54 kg
 
-Teaching Appointments
+EMPLOYMENT RECORD
 
-English Teacher (Classes VI to X), Durtlang Hills School, Aizawl
-July 2018 - present
-Class teacher of IX B. Runs the reading hour and the school magazine.
-Board results in English: no failures in six years. Students passing with grace marks fell from 11 to 2.
+Employer: Evergreen Jade Home Care Ltd. (Hong Kong)
+Position: Caregiver
+Inclusive dates: August 2019 - July 2024
+Cared for an 86 years old lady with dementia. Prepared low-salt meals, gave medicines on time and
+recorded blood pressure every day.
 
-Assistant Teacher, Little Cedars Primary School, Lunglei
-February 2015 - June 2018
-Taught all subjects to Class III. Wrote a phonics workbook in Mizo and English.
+Employer: Al Noor Rest Home (Kuwait)
+Position: Nursing Aide
+Inclusive dates: February 2014 - January 2018
+Bathing, feeding and transfer of bedridden residents.
 
-Academic Record
-B.Ed., Zoram Teacher Training College, 2014
-M.A. (English), Sakawrhmuit University, 2013
-B.A. (Hons.) English, Sakawrhmuit University, 2011
+Employer: Little Stars Day Nursery, Pasig City
+Position: Baby Sitter and Nursery Helper
+Inclusive dates: June 2008 - December 2013
+Looked after 10 babies and toddlers, baby bottle sterilizing and light cleaning.
 
-Skills
-Lesson planning; phonics; classroom management; Google Classroom; choir direction
+Note: no work from 2018 to 2019 because I took care of my mother, {{OTHER_NAME|Teresita Santiago}}.
 
-Service
-Secretary, Young Readers' Circle. Warden of the {{GENDER|girls'}} hostel (2019), where the residents called me {{GENDER|Miss}} {{NAME|Puii}}.
+EDUCATIONAL ATTAINMENT
+Vocational     Caregiving NC II, San Isidro Skills Training Center, 2013
+College        2 years in Midwifery (undergraduate), Rizal Hills College, 2004
 
-About me
-Born {{DOB|3rd March 1990}}. {{MARITAL|Single}}. {{NATIONALITY|Mizo, Presbyterian}}. Speaks Mizo, English and some Hindi.
+TRAININGS
+First Aid and CPR, 2023
+Dementia Care Workshop, 2021
 
-Two people who know my work
-The Principal, Rev. {{OTHER_NAME|Lalthanmawia Sailo}}, Durtlang Hills School: {{PHONE|87000 00910}}
-{{GENDER|Mrs.}} {{OTHER_NAME|Esther Zothanpari}}, retired headteacher, Little Cedars. {{GENDER|She}} supervised my first three years.
+SKILLS
+* Elderly care
+* Baby care
+* Vital signs taking
+* Cooking Chinese and Filipino food
+* Simple Cantonese
+
+I hereby certify that the above information is true and correct.
+
+{{NAME|Maria Lourdes D. Santiago}}
+Applicant

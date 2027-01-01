@@ -1,0 +1,36 @@
+BIODATA FOR ELECTRICIAN POST
+
+{{NAME|Ramlal Meghwal}} {{GENDER|S/o}} {{GENDER|Sh.}} {{OTHER_NAME|Bhanwar Lal Meghwal}}
+{{ADDRESS|Ward No 4, Near Bus Stand, Nokha, Bikaner (Raj) 334000}}
+Mob.No. {{PHONE|07000000456}}
+
+Educational & Technical:
+S.No.  Exam            Board/Institute                     Year    Div.
+1.     10th            RBSE Ajmer                          2009    II
+2.     ITI Electrician Marudhar Private ITI, Bikaner       2012    I
+3.     Wireman Permit  State Licensing Board               2014    -
+
+Service Particulars:
+a) Worked as Electrician Helper in Thar Solar EPC Co. from Feb 2013 to Aug 2016.
+b) Worked as Electrician in Karni Mata Cement Works from Sep 2016 to Dec 2021.
+c) Working as Maintenance Electrician in Desert Rose Hotel from Jan 2022 to present.
+
+Work I can do:
+House wiring, motor winding, panel fitting, DG set operation, solar panel cleaning and fitting
+
+Personal:
+Birth date           {{DOB|05/05/1993}}
+Category             {{NATIONALITY|SC}}
+Religion             {{NATIONALITY|Hindu}}
+Health               Good, no colour blindness
+Marital              {{MARITAL|Married}}
+Identification mark  Cut on left hand
+Languages            Marwari, Hindi
+
+At the cement works there was no accident in my shift in five years. The {{GENDER|foreman}}, {{OTHER_NAME|Jagdish Prasad Suthar}}, gave me a letter for this, copy attached.
+
+I certify that all above is true.
+
+Date 11.09.2025
+{{ADDRESS|Nokha}}
+Signature / thumb: {{NAME|Ramlal}}

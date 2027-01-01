@@ -1,45 +1,40 @@
-{{NAME|AMAN RAJ}}
-B.Tech (ECE), 2025 passout
-{{PHONE|+91-6200000039}} | {{EMAIL|aman.raj.ece25@example.com}} | {{URL|LinkedIn: amanraj-ece-example}} | {{URL|HackerRank: aman_raj_0039}}
+{{GENDER|Mme}} {{NAME|Rose Delacourt-Benali}}
+Pastry Chef
+{{ADDRESS|12 rue des Tanneurs, 69005 Lyon, France}}
+{{PHONE|+33 6 00 00 01 92}}
+{{EMAIL|rose.db@example.com}} / Instagram {{URL|@rose.patisse}}
+{{AGE|29}} years old, {{NATIONALITY|French}} and {{NATIONALITY|Algerian}}, {{MARITAL|PACS, no children}}
 
-CAREER OBJECTIVE
-Fresher seeking an entry-level role in embedded systems or software testing where I can apply classroom learning to real boards.
+PROFILE
+Pastry chef trained in Lyon, at ease with both restaurant plating and shop production. Signature
+dessert: rose and raspberry vacherin with rosé jelly.
 
-ACADEMIC DETAILS
-+------------------+--------------------------------------+------+--------+
-| Qualification    | Institute                            | Year | Marks  |
-+------------------+--------------------------------------+------+--------+
-| B.Tech ECE       | Magadh Institute of Engineering      | 2025 | 7.64   |
-| Class 12 (BSEB)  | Gandhi Maidan Inter College          | 2020 | 74.6%  |
-| Class 10 (CBSE)  | Gyan Jyoti Residential School        | 2018 | 88.2%  |
-+------------------+--------------------------------------+------+--------+
+EXPERIENCE
 
-INTERNSHIP
-Embedded Systems Trainee at Sonbhadra Microsystems, Patna (10 June 2024 - 26 July 2024)
-- Wrote UART and I2C drivers for an STM32 board
-- Tested 50 boards, logged faults on motherboard revisions B and C
+2022 - today / Head Pastry Chef / Maison Verdier, Lyon
+Team of four, 180 covers a day, menu changed each season
+Food cost held at 24 percent
 
-PROJECTS
-Smart Dustbin: ultrasonic sensor, servo and GSM alert. Team of 4.
-Flood level alarm for a Kosi embankment village, working prototype shown at college fest.
+2019 - 2022 / Pastry Chef de Partie / Hôtel du Vieux Pont, Annecy
+Sales of afternoon tea rose by a third after the new menu
 
-TECHNICAL SKILLS
-Programming : C, Embedded C, Python
-Hardware : STM32, Arduino, 8051
-Tools : Keil uVision, Proteus, Git
+2017 - 2019 / Commis Pastry Chef / Boulangerie Petit & Fils, Lyon
+Viennoiserie, tarts and wedding cakes
 
-EXTRA CURRICULAR
-1st prize, robo race, 2023. Member of the Aman Committee, a campus peace and anti-ragging group.
-Volunteer, Raj Nagar blood donation camp.
+Summer 2016 / Apprentice / Glacier Blanche Neige, Chambéry
 
-PERSONAL DETAILS
-{{GENDER|Father's}} Name : {{GENDER|Mr.}} {{OTHER_NAME|Sanjay Kumar Sinha}}
-{{GENDER|Mother's}} Name : {{GENDER|Mrs.}} {{OTHER_NAME|Anju Devi}}
-DOB : {{DOB|28/12/2002}}
-Address : {{ADDRESS|Qr. No. 118, Road 3, Kankarbagh, Patna-800000, Bihar}}
-Gender : {{GENDER|M}}
+TRAINING
+2017 / Brevet Technique des Métiers Pâtissier / École des Métiers du Rhône
+2015 / CAP Pâtissier / Lycée Professionnel Les Cerisiers
 
-DECLARATION
-Everything stated here is correct as far as I know.
-Date :                                    Signature
-Place : {{ADDRESS|Patna}}                             {{NAME|Aman Raj}}
+KNOW-HOW
+Chocolate tempering, sugar work, plated desserts, viennoiserie, stock ordering, HACCP
+
+LANGUAGES
+French, Arabic (spoken), English (B1)
+
+AWARDS
+Finalist, Young Pastry Talents of the Alps, 2021
+
+OTHER
+Driving licence B. Rock climbing. I grow eleven kinds of rose on my balcony.

@@ -1,0 +1,36 @@
+{
+ "roles": [
+  {
+   "title": "Shift Incharge",
+   "company": "Kaveri Quick Logistics",
+   "start": "2022",
+   "end": "now"
+  },
+  {
+   "title": "Packer",
+   "company": "Kaveri Quick Logistics",
+   "start": "2019",
+   "end": "2021"
+  },
+  {
+   "title": "Helper cum Cleaner",
+   "company": "Om Sai Transport",
+   "start": "2016",
+   "end": "2019"
+  }
+ ],
+ "education": [
+  {
+   "degree": "10th pass",
+   "institution": "Zilla Parishad High School",
+   "year": "2015"
+  }
+ ],
+ "skills": [
+  "Forklift driving",
+  "Barcode scanner",
+  "Stock counting",
+  "WhatsApp and Excel entry",
+  "Marathi, Hindi, little English"
+ ]
+}

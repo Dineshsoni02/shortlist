@@ -1,44 +1,46 @@
 {
  "roles": [
   {
-   "title": "Site Engineer",
-   "company": "M/s Kalindi Infrabuild Pvt. Ltd.",
-   "start": "15.01.2019",
-   "end": "Till now"
-  },
-  {
-   "title": "Junior Engineer",
-   "company": "M/s R. S. Chauhan & Sons",
-   "start": "05.08.2014",
-   "end": "31.12.2018"
-  },
-  {
-   "title": "Site Supervisor",
-   "company": "M/s Tomar Contractors",
+   "title": "Electrician Apprentice",
+   "company": "Satluj Cycle Industries",
    "start": "2011",
-   "end": "2014"
+   "end": "2013"
+  },
+  {
+   "title": "Electrician",
+   "company": "Bharat Loom & Textile Mill",
+   "start": "2013",
+   "end": "2018"
+  },
+  {
+   "title": "Maintenance Incharge",
+   "company": "Trishul Cold Storage",
+   "start": "2018",
+   "end": "Presently"
   }
  ],
  "education": [
   {
-   "degree": "Diploma in Civil Engineering",
-   "institution": "Rohilkhand Institute of Polytechnic",
-   "year": "2011"
+   "degree": "10th",
+   "institution": "Govt. Sen. Sec. School Jagraon",
+   "year": "2007"
   },
   {
    "degree": "12th",
-   "institution": "U.P. Board",
-   "year": "2008"
+   "institution": "Govt. Sen. Sec. School Jagraon",
+   "year": "2009"
   },
   {
-   "degree": "10th",
-   "institution": "U.P. Board",
-   "year": "2006"
+   "degree": "ITI Electrician",
+   "institution": "Malwa Industrial Training Institute",
+   "year": "2011"
   }
  ],
  "skills": [
-  "AutoCAD 2D",
-  "MS Excel",
-  "STAAD Pro (basic)"
+  "Panel wiring",
+  "Motor winding",
+  "DG set operation",
+  "PLC fault finding (basic)",
+  "House wiring"
  ]
 }

@@ -1,0 +1,40 @@
+{
+ "roles": [
+  {
+   "title": "Senior Backend Engineer",
+   "company": "Neerodai Software Pvt Ltd",
+   "start": "Aug 2022",
+   "end": "Present"
+  },
+  {
+   "title": "Backend Engineer",
+   "company": "Pazhamudir Labs",
+   "start": "Jun 2019",
+   "end": "Jul 2022"
+  },
+  {
+   "title": "Engineering Intern",
+   "company": "Pazhamudir Labs",
+   "start": "Jan 2019",
+   "end": "May 2019"
+  }
+ ],
+ "education": [
+  {
+   "degree": "B.E. Computer Science and Engineering",
+   "institution": "Kollidam College of Engineering",
+   "year": "2019"
+  }
+ ],
+ "skills": [
+  "Python",
+  "Go",
+  "SQL",
+  "PostgreSQL",
+  "Redis",
+  "Kafka",
+  "Docker",
+  "Terraform",
+  "Airflow"
+ ]
+}

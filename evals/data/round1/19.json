@@ -1,0 +1,34 @@
+{
+ "roles": [
+  {
+   "title": "Deputy Manager - Design",
+   "company": "KRISHNA DELTA PUMPS LTD",
+   "start": "DEC'19",
+   "end": null
+  },
+  {
+   "title": "Engineer - Mechanical Maintenance",
+   "company": "GODAVARI HEAVY ENGINEERING LTD",
+   "start": "JUL'14",
+   "end": "NOV'19"
+  }
+ ],
+ "education": [
+  {
+   "degree": "B.Tech (Mechanical)",
+   "institution": "Sri Venkata Kondala Engineering College",
+   "year": "2014"
+  },
+  {
+   "degree": "Intermediate (MPC)",
+   "institution": "Vikas Ratna Junior College",
+   "year": "2010"
+  }
+ ],
+ "skills": [
+  "SolidWorks",
+  "AutoCAD",
+  "ANSYS (Static Structural)",
+  "SAP PM"
+ ]
+}

@@ -1,47 +1,38 @@
-Brand & Content Marketer
-{{NAME|Mark Lyngdoh}}
+{{NAME|Jasmine Rao}}
+Frontend Developer
+{{ADDRESS|Bengaluru, Karnataka}} | {{PHONE|+91-90000-00563}} | {{EMAIL|jasmine.rao@example.in}}
+LinkedIn: {{URL|linkedin.example/in/jasminerao}} | GitHub: {{URL|github.example/jasmine-rao}}
 
-{{EMAIL|mark.lyngdoh@example.com}}   {{PHONE|+91.69000.00092}}   {{URL|marklyngdoh.example.com/work}}
+SUMMARY
+Frontend developer with 4+ years of experience building web applications in Angular and TypeScript.
+Focused on accessibility, test coverage and fast page loads.
 
-Mark of good marketing: nobody notices it. Mine has sold coffee, scooters and a music festival.
+TECHNICAL SKILLS
+Languages: TypeScript, JavaScript, HTML5, CSS3
+Frameworks: Angular, RxJS, NgRx
+Testing: Jasmine, Karma, Cypress
+Tools: Git, Jenkins, Jira
 
-EXPERIENCE
+PROFESSIONAL EXPERIENCE
 
-Brand Manager
-Sohra Coffee Roasters
-Shillong, Meghalaya
-Feb 2023 to Today
-+ Rebrand, packaging and the "Made in Clouds" campaign
-+ Online sales up 2.4x in a year on a flat budget
-+ Filed trade mark applications with counsel
+Software Engineer II | Kaveri Cloudworks Pvt. Ltd., Bengaluru | Jul 2023 – Present
+• Built a claims dashboard used daily by 3,000 insurance agents
+• Wrote Jasmine and Karma tests that raised unit coverage from 41% to 86%
+• Reduced the initial bundle size by 38% with lazy loading
 
-Content Lead
-Zippa Electric Scooters
-Bengaluru, Karnataka
-Nov 2019 to Jan 2023
-+ Team of four writers and a videographer
-+ Crossed the 1 million view mark on a series about charging at home
+Software Engineer | Bluepeak Infosystems, Hyderabad | Aug 2021 – Jun 2023
+• Developed reusable form components in Angular for five client projects
+• Migrated two applications from Angular 9 to Angular 14
 
-Copywriter
-Tin Drum Advertising
-Bengaluru, Karnataka
-Jul 2017 to Oct 2019
-+ Radio, print and a great many brochures
+PROJECTS
+SplitEasy: a bill sharing web app with offline support, built with Angular and Firebase
+Color Contrast Checker: browser extension with 2,000 users
 
 EDUCATION
-PG Diploma in Advertising, Cauvery School of Communication, 2017
-B.A. Mass Media, Wah Umkhrah College, 2016
+B.E. in Information Science, Nandi Hills Institute of Technology, Bengaluru, 2021
+CGPA: 8.1 / 10
+Pre-University (PCMC), Vidya Jyothi PU College, Mysuru, 2017
 
-SKILLS AND TOOLS
-Copywriting
-SEO
-Google Ads
-Figma
-Brand strategy
-Mark-up languages (HTML, Markdown)
-
-AWARDS
-Silver, Regional Ad Awards 2021. Jury note: "{{NAME|Lyngdoh}} writes as if {{GENDER|he}} were paid to delete words."
-
-OTHER
-Drummer. {{AGE|Thirty}}. {{NATIONALITY|Khasi}}. {{MARITAL|Married}} to {{GENDER|his}} job, {{MARITAL|otherwise single}}. People still spell {{NAME|Mark}} with a c.
+CERTIFICATIONS
+Web Accessibility Fundamentals, 2022
+Angular Advanced Patterns, 2023

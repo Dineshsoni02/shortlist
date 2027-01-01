@@ -1,41 +1,39 @@
 {
  "roles": [
   {
-   "title": "Area Sales Manager",
-   "company": "Hilsa Foods Ltd",
-   "start": "2020",
-   "end": "present"
+   "title": "Heavy Duty Driver",
+   "company": "Zenithgate Haulage Nigeria Limited",
+   "start": "2017",
+   "end": "till date"
   },
   {
-   "title": "Territory Sales Officer",
-   "company": "Hilsa Foods Ltd",
-   "start": "2016",
-   "end": "2020"
-  },
-  {
-   "title": "Sales Representative",
-   "company": "Padma Biscuit Company",
-   "start": "2013",
+   "title": "School Bus Driver",
+   "company": "Golden Mercy Schools",
+   "start": "2012",
    "end": "2016"
+  },
+  {
+   "title": "Dispatch Rider",
+   "company": "Mama Blessing Bakery",
+   "start": "2009",
+   "end": "2011"
   }
  ],
  "education": [
   {
-   "degree": "B.A. Economics",
-   "institution": "Damodar Valley College",
-   "year": "2013"
+   "degree": "SSCE",
+   "institution": "Community Secondary School",
+   "year": "2003"
   },
   {
-   "degree": "Higher Secondary",
-   "institution": "Asansol Ramkrishna Vidyamandir",
-   "year": "2010"
+   "degree": "First School Leaving Certificate",
+   "institution": "Hilltop Primary School",
+   "year": "1997"
   }
  ],
  "skills": [
-  "Distributor appointment",
-  "Beat planning",
-  "Trade schemes",
-  "Excel",
-  "Bengali, Hindi and Santali negotiation"
+  "Defensive driving",
+  "Basic vehicle repair",
+  "Route planning"
  ]
 }

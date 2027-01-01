@@ -1,40 +1,41 @@
 {
  "roles": [
   {
-   "title": "English Teacher (Classes VI to X)",
-   "company": "Durtlang Hills School",
-   "start": "July 2018",
-   "end": "present"
+   "title": "Caregiver",
+   "company": "Evergreen Jade Home Care Ltd.",
+   "start": "August 2019",
+   "end": "July 2024"
   },
   {
-   "title": "Assistant Teacher",
-   "company": "Little Cedars Primary School",
-   "start": "February 2015",
-   "end": "June 2018"
+   "title": "Nursing Aide",
+   "company": "Al Noor Rest Home",
+   "start": "February 2014",
+   "end": "January 2018"
+  },
+  {
+   "title": "Baby Sitter and Nursery Helper",
+   "company": "Little Stars Day Nursery",
+   "start": "June 2008",
+   "end": "December 2013"
   }
  ],
  "education": [
   {
-   "degree": "B.Ed.",
-   "institution": "Zoram Teacher Training College",
-   "year": "2014"
-  },
-  {
-   "degree": "M.A. (English)",
-   "institution": "Sakawrhmuit University",
+   "degree": "Caregiving NC II",
+   "institution": "San Isidro Skills Training Center",
    "year": "2013"
   },
   {
-   "degree": "B.A. (Hons.) English",
-   "institution": "Sakawrhmuit University",
-   "year": "2011"
+   "degree": "Midwifery (undergraduate)",
+   "institution": "Rizal Hills College",
+   "year": "2004"
   }
  ],
  "skills": [
-  "Lesson planning",
-  "phonics",
-  "classroom management",
-  "Google Classroom",
-  "choir direction"
+  "Elderly care",
+  "Baby care",
+  "Vital signs taking",
+  "Cooking Chinese and Filipino food",
+  "Simple Cantonese"
  ]
 }

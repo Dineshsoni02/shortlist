@@ -1,0 +1,51 @@
+To,
+The Branch Head
+
+Sub: Resume for the post of Credit Officer
+
+Respected {{GENDER|Sir}}/{{GENDER|Madam}},
+Please find my particulars.
+
+{{NAME|LAKSHMI NARAYANAN SUBRAMANIAM}}
+{{ADDRESS|Old No. 22, New No. 9, Agraharam Street, Kumbakonam - 612 000, Tamil Nadu}}
+Landline {{PHONE|0435 - 0000 118}}    Handphone {{PHONE|9 4 4 0 0 0 0 1 1 8}}
+{{EMAIL|lns.credit@example.in}}
+
+EXPERIENCE DETAILS
+
+Name of the Employer : Lakshmi Sagar Small Finance Ltd, Thanjavur
+Position Held        : Credit Officer
+Tenure               : 01-Jul-2019 to Present
+Nature of Work       : Appraisal of MSME loans up to 25 lakhs; field verification; NPA follow up. Portfolio of 18 crore with 1.2% overdue.
+
+Name of the Employer : Cholan Cooperative Urban Bank, Kumbakonam
+Position Held        : Clerk cum Cashier
+Tenure               : 14-Nov-2012 to 28-Jun-2019
+Nature of Work       : Cash, gold loan, locker operations
+
+EDUCATIONAL QUALIFICATIONS
+
+Degree        Institution                          Passed in   Class
+B.Com. (CA)   Kaveri Arts College, Kumbakonam      April 2012  First
+JAIIB         Indian banking institute             2015        -
+
+SKILLS
+Credit appraisal, Gold loan, KYC / AML, Finacle, Tamil typing (Higher)
+
+ACHIEVEMENT
+Recovered 62 written-off accounts in 2023 without a single legal notice.
+Organised Lakshmi puja and staff day for the branch every year.
+
+PERSONAL INFORMATION
+Name as per records : {{NAME|S. Lakshmi Narayanan}}
+{{GENDER|Father's}} Name       : {{OTHER_NAME|V. Subramaniam}} (Late)
+{{GENDER|Mother's}} Name       : {{GENDER|Smt.}} {{OTHER_NAME|Visalakshi}}
+Age & DOB           : {{AGE|34}}, {{DOB|19.01.1991}}
+Gender              : {{GENDER|Male}}
+Community           : {{NATIONALITY|Brahmin (OC)}}
+Marital Status      : {{MARITAL|Married}}
+Blood Group         : O +ve
+
+Thanking you,
+Yours obediently,
+{{NAME|S.L. Narayanan}}

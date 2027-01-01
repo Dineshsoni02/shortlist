@@ -1,36 +1,48 @@
 {
  "roles": [
   {
-   "title": "Manager - Human Resources",
-   "company": "Simsang Healthcare Trust",
-   "start": "1 April 2021",
-   "end": null
+   "title": "studio lead",
+   "company": "pequena forma",
+   "start": "2021",
+   "end": "now"
   },
   {
-   "title": "HR Executive",
-   "company": "Brahmaputra Leaf Estates",
-   "start": "12 Sept 2017",
-   "end": "20 March 2021"
+   "title": "designer",
+   "company": "agência maré alta",
+   "start": "2018",
+   "end": "2021"
+  },
+  {
+   "title": "freelance illustrator",
+   "company": "self-employed",
+   "start": "2016",
+   "end": "now"
+  },
+  {
+   "title": "intern",
+   "company": "gráfica são bento",
+   "start": "2015",
+   "end": null
   }
  ],
  "education": [
   {
-   "degree": "MSW (Human Resource Management)",
-   "institution": "Umiam Institute of Social Work",
+   "degree": "ba graphic design",
+   "institution": "faculdade do capibaribe",
    "year": "2017"
   },
   {
-   "degree": "BSW",
-   "institution": "Ganol Valley College",
-   "year": "2015"
+   "degree": "type design short course",
+   "institution": "oficina tipo & co",
+   "year": "2019"
   }
  ],
  "skills": [
-  "Payroll",
-  "Labour law",
-  "Recruitment",
-  "Grievance handling",
-  "greytHR",
-  "Canva"
+  "illustrator",
+  "indesign",
+  "glyphs",
+  "figma",
+  "risograph",
+  "python"
  ]
 }

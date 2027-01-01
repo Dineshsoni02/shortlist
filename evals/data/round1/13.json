@@ -1,0 +1,36 @@
+{
+ "roles": [
+  {
+   "title": "Manager - Human Resources",
+   "company": "Simsang Healthcare Trust",
+   "start": "1 April 2021",
+   "end": null
+  },
+  {
+   "title": "HR Executive",
+   "company": "Brahmaputra Leaf Estates",
+   "start": "12 Sept 2017",
+   "end": "20 March 2021"
+  }
+ ],
+ "education": [
+  {
+   "degree": "MSW (Human Resource Management)",
+   "institution": "Umiam Institute of Social Work",
+   "year": "2017"
+  },
+  {
+   "degree": "BSW",
+   "institution": "Ganol Valley College",
+   "year": "2015"
+  }
+ ],
+ "skills": [
+  "Payroll",
+  "Labour law",
+  "Recruitment",
+  "Grievance handling",
+  "greytHR",
+  "Canva"
+ ]
+}

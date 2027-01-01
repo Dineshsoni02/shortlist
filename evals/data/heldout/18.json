@@ -1,42 +1,43 @@
 {
  "roles": [
   {
-   "title": "Brand Manager",
-   "company": "Sohra Coffee Roasters",
-   "start": "Feb 2023",
-   "end": "Today"
+   "title": "Software Engineer II",
+   "company": "Kaveri Cloudworks Pvt. Ltd.",
+   "start": "Jul 2023",
+   "end": "Present"
   },
   {
-   "title": "Content Lead",
-   "company": "Zippa Electric Scooters",
-   "start": "Nov 2019",
-   "end": "Jan 2023"
-  },
-  {
-   "title": "Copywriter",
-   "company": "Tin Drum Advertising",
-   "start": "Jul 2017",
-   "end": "Oct 2019"
+   "title": "Software Engineer",
+   "company": "Bluepeak Infosystems",
+   "start": "Aug 2021",
+   "end": "Jun 2023"
   }
  ],
  "education": [
   {
-   "degree": "PG Diploma in Advertising",
-   "institution": "Cauvery School of Communication",
-   "year": "2017"
+   "degree": "B.E. in Information Science",
+   "institution": "Nandi Hills Institute of Technology",
+   "year": "2021"
   },
   {
-   "degree": "B.A. Mass Media",
-   "institution": "Wah Umkhrah College",
-   "year": "2016"
+   "degree": "Pre-University (PCMC)",
+   "institution": "Vidya Jyothi PU College",
+   "year": "2017"
   }
  ],
  "skills": [
-  "Copywriting",
-  "SEO",
-  "Google Ads",
-  "Figma",
-  "Brand strategy",
-  "Mark-up languages (HTML, Markdown)"
+  "TypeScript",
+  "JavaScript",
+  "HTML5",
+  "CSS3",
+  "Angular",
+  "RxJS",
+  "NgRx",
+  "Jasmine",
+  "Karma",
+  "Cypress",
+  "Git",
+  "Jenkins",
+  "Jira"
  ]
 }

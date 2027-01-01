@@ -1,0 +1,57 @@
+BIO - DATA
+
+Name                    : {{NAME|MOHD. ARIF QURESHI}}
+{{GENDER|Father}} Name             : {{GENDER|Shri}} {{OTHER_NAME|ABDUL RASHID QURESHI}}
+Permanent Address       : {{ADDRESS|Vill. Bhojpur Kalan, Post Dharampur,}}
+                          {{ADDRESS|Tehsil Bilari, Distt. Moradabad (U.P.)}}
+                          {{ADDRESS|Pin Code 202000}}
+Present Address         : {{ADDRESS|C/o Anwar Tent House, Gali No. 6, Seelampur, Delhi-53}}
+Contact No.             : {{PHONE|9310000044, 9310000045}}
+Email ID                : {{EMAIL|arifcivil_1991@example.com}}
+D.O.B.                  : {{DOB|01.07.1991}}
+{{GENDER|Male}}/{{GENDER|Female}}             : {{GENDER|Male}}
+Nationality/Religion    : {{NATIONALITY|Indian / Islam}}
+Marital Status          : {{MARITAL|Married}}
+
+OBJECTIVE
+Seeking site position in building or road project with reputed contractor.
+
+TECHNICAL QUALIFICATION
+Diploma in Civil Engineering from Rohilkhand Institute of Polytechnic in 2011 with 71%.
+
+ACADEMIC QUALIFICATION
+* 12th from U.P. Board in 2008
+* 10th from U.P. Board in 2006
+
+EXPERIENCE : 13 YEARS
+
+1) Company     : M/s Kalindi Infrabuild Pvt. Ltd.
+   Designation : Site Engineer
+   Project     : 4 lane flyover at Sector 62, Noida
+   Duration    : 15.01.2019 to Till now
+   Duties      : Layout with total station, BBS checking, RA bill, DPR, manpower of 120
+
+2) Company     : M/s R. S. Chauhan & Sons
+   Designation : Junior Engineer
+   Project     : G+14 residential towers, Ghaziabad
+   Duration    : 05.08.2014 to 31.12.2018
+   Duties      : Slab casting, shuttering checking, cube test register
+
+3) Company     : M/s Tomar Contractors
+   Designation : Site Supervisor
+   Duration    : 2011 to 2014
+   Duties      : Brick work, plaster, measurement book
+
+SOFTWARE KNOWN
+AutoCAD 2D
+MS Excel
+STAAD Pro (basic)
+
+STRENGTH
+Hard working, punctual, can stay at remote site. Mosque, temple and school building work all done with equal care.
+
+DECLARATION
+I do hereby solemnly affirm that the information furnished is correct.
+
+DATE: ____________
+PLACE: {{ADDRESS|DELHI}}                                         ({{NAME|ARIF QURESHI}})

@@ -1,49 +1,32 @@
-RESUME
-{{NAME|PARMAR HITESHKUMAR BHIKHABHAI}}
-{{ADDRESS|B/H Jalaram Dairy, 14-B Ambika Society,}}
-{{ADDRESS|Nana Bazar, Anand 388 000 (Guj.)}}
-(M) {{PHONE|99000 00 618}}        E-mail :- {{EMAIL|hb.parmar@example.com}}
+{{NAME|Ruby Marsh}}
+Software Engineer
+{{ADDRESS|Leeds, West Yorkshire}} | {{PHONE|07700 900184}} | {{EMAIL|ruby@marsh.example}} | {{URL|github.example/rubymarsh}}
 
-JOB PROFILE
-Accounts executive having 9+ yrs. exp. in Tally, GST return and bank work of trading and manufacturing firms.
+Profile
+Backend engineer with six years' experience building payment and booking systems in Ruby and Go.
+Comfortable owning a service from design to on-call support.
 
-WORK EXPERIENCE
+Skills
+Languages: Ruby, Go, SQL, JavaScript
+Frameworks: Ruby on Rails, Sinatra, React
+Tools: PostgreSQL, Redis, Docker, Terraform, GitHub Actions
 
-(A) Shreeji Polyplast Industries, Vitthal Udyognagar
-    Post : Sr. Accountant
-    Period : April-2018 to Till Date
-    Work :
-      > Purchase / sales entry, debit note, credit note
-      > GSTR-1, GSTR-3B, TDS return 26Q
-      > Stock statement to bank every month before 10th
-      > Coordination with C.A. {{OTHER_NAME|Dipak Trambaklal Vora}} for tax audit
+Employment
 
-(B) Maruti Nandan Agro Centre, Borsad
-    Post : Account Assistant
-    Period : Sept-2015 to March-2018
-    Work :
-      > Cash book, party ledger, outstanding follow up
-      > Handled counter collection up to Rs. 4,50,000 per day
+Senior Software Engineer, Tidewell Travel, Leeds                     Jan 2022 – Present
+- Split a Ruby monolith into four services and cut deploy time from 40 to 9 minutes
+- Introduced a three-day grace period for failed payments, recovering £210k a year
+- Mentor two junior engineers
 
-EDUCATION
-M.Com   Charotar Commerce College      2015    58.40%
-B.Com   Charotar Commerce College      2013    61.12%
-H.S.C.  Shri V. K. Vidyalaya            2010    67.00%
+Software Engineer, Oak & Penny Ltd, Manchester                       Sep 2018 – Dec 2021
+- Built the merchant onboarding API used by 1,400 small shops
+- Upgraded the main application from Ruby 2.3 to Ruby 3.0
 
-COMPUTER KNOWLEDGE
-Tally Prime, Tally ERP 9, MS Excel (VLOOKUP, Pivot), Winman GST, Gujarati typing
+Education
 
-PERSONAL DETAIL
-Full Name      :- {{NAME|Hiteshkumar Bhikhabhai Parmar}}
-{{GENDER|Father's}} name  :- {{OTHER_NAME|Bhikhabhai Somabhai Parmar}}
-Birth Date     :- {{DOB|07-08-1992}}
-Caste          :- {{NATIONALITY|Hindu Vankar (SC)}}
-Status         :- {{MARITAL|Married}}
-Hobbies        :- Cricket, reading newspaper
-Mother tongue  :- Gujarati
-Expected salary:- Negotiable
+BSc (Hons) Computer Science, University of Calderbrook               2015 – 2018
+First class
 
-I assure you that if given a chance I will work sincerely.
-
-Yours faithfully,
-({{NAME|H. B. Parmar}})
+Interests
+Fell running, pottery, and organising the Leeds Ruby meetup.
+Winner, {{GENDER|Women}} in Backend Award 2023.

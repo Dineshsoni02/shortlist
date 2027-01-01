@@ -1,36 +1,44 @@
-{{NAME|María José Ibáñez Cruz}}
-Postdoctoral researcher in plant ecology
+{{NAME|Pranjal Borthakur}}
+Human Resources Executive
+{{ADDRESS|Zoo Road, Guwahati, Assam - 781024}}
+Phone: {{PHONE|+91 90000 00745}}
+Email: {{EMAIL|pranjal.borthakur@example.in}}
 
-Office: Western Ghats Field Institute, Sirsi, Karnataka
-Home: {{ADDRESS|Calle Olmo 5, 2º B, 37000 Salamanca, Spain}}
-{{EMAIL|mjibanez@example.org}} · {{PHONE|+34 600 000 052}} · {{URL|mjibanezcruz.example.org}}
+PROFILE SUMMARY
+HR professional with 5 years of experience in recruitment, payroll and employee relations for
+manufacturing and hospital employers.
 
-RESEARCH INTERESTS
-Seed dispersal, sacred groves, long-term forest plots, {{GENDER|women's}} ecological knowledge
+WORK EXPERIENCE
 
-POSITIONS
-Postdoctoral Fellow, Western Ghats Field Institute (October 2021–present)
-   Runs 24 one-hectare plots. Supervises three doctoral students.
-Research Assistant, Estación Biológica del Tormes (2016–2021)
-   Hornbill and thrush dispersal, GIS, seed traps.
+HR Executive
+Brahmaputra Multispeciality Hospital, Guwahati
+September 2022 - Present
+- Handle end-to-end hiring for nursing and support roles, about 120 positions a year
+- Process monthly payroll for 640 employees
+- Set up a grievance committee and a monthly open house
+
+HR Assistant
+Dihing Tea Packers Limited, Dibrugarh
+June 2020 - August 2022
+- Maintained attendance, leave and PF records
+- Conducted induction for factory staff
 
 EDUCATION
-PhD, Ecology. Universidad de la Meseta, 2021. Thesis: "Who carries the forest?"
-Licenciatura, Biology. Universidad de la Meseta, 2015.
 
-PUBLICATIONS
-1. {{NAME|Ibáñez Cruz, M. J.}}, {{OTHER_NAME|Hegde, S.}} & {{OTHER_NAME|Bhat, V. N.}} (2024). Groves as seed banks. Invented Journal of Ecology, 12, 101–118.
-2. {{OTHER_NAME|Hegde, S.}} & {{NAME|Ibáñez, M. J.}} (2022). Counting what falls. Notes in Field Botany, 3, 9–15.
+Master of Business Administration (Human Resources)
+Luit Valley University, Guwahati
+2020
 
-GRANTS
-Small grant for field gear, 2022 (EUR 9,500). Santa Cruz Foundation fellowship, 2017.
+Bachelor of Arts (Economics)
+Jorhat Union College, Jorhat
+2018
 
-SKILLS
-R; QGIS; species distribution models; tree climbing; Kannada (conversational)
+KEY SKILLS
+Recruitment, Payroll processing, Labour law compliance, Employee engagement, MS Excel, Zoho People
 
-TEACHING
-Guest lectures on statistics to Master's students, 2022 and 2023.
+LANGUAGES
+Assamese, English, Hindi, Bengali
 
-REFEREES
-Dr {{OTHER_NAME|Sudhanva Hegde}}, Western Ghats Field Institute ({{EMAIL|s.hegde@example.org}})
-Prof. {{OTHER_NAME|Inés Valbuena}}, Universidad de la Meseta. {{GENDER|She}} directed the thesis and calls me {{NAME|Pepa}}, which I have stopped resisting.
+ADDITIONAL INFORMATION
+Willing to relocate to Kolkata or Delhi.
+Joining time: 30 days.

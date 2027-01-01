@@ -1,43 +1,46 @@
 {
  "roles": [
   {
-   "title": "Lead Data Scientist",
-   "company": "Mangrove Insurance Tech",
-   "start": "2022/03",
+   "title": "Postdoctoral Researcher",
+   "company": "Institute of Inland Waters",
+   "start": "2022",
    "end": "present"
   },
   {
-   "title": "Data Scientist",
-   "company": "Ribeira Analytics",
-   "start": "2018/10",
-   "end": "2022/02"
+   "title": "Research Fellow",
+   "company": "Lake Vättra Field Station",
+   "start": "2020",
+   "end": "2022"
   },
   {
-   "title": "Research Intern",
-   "company": "Ribeira Analytics",
-   "start": "2017/06",
-   "end": "2017/09"
+   "title": "Teaching Assistant",
+   "company": "Vistula University of Life Sciences",
+   "start": "2015",
+   "end": "2020"
   }
  ],
  "education": [
   {
-   "degree": "PhD in Statistics",
-   "institution": "Universidade do Douro Norte",
-   "year": "2018"
+   "degree": "PhD in Ecology",
+   "institution": "Vistula University of Life Sciences",
+   "year": "2020"
   },
   {
-   "degree": "MSc in Applied Mathematics",
-   "institution": "Universidade do Douro Norte",
-   "year": "2014"
+   "degree": "MSc in Biology",
+   "institution": "Vistula University of Life Sciences",
+   "year": "2015"
+  },
+  {
+   "degree": "BSc in Biology",
+   "institution": "University of Nowa Dolina",
+   "year": "2013"
   }
  ],
  "skills": [
-  "Julia",
   "R",
-  "Python",
   "Stan",
-  "Turing.jl",
-  "dbt",
-  "Snowflake"
+  "QGIS",
+  "eDNA metabarcoding",
+  "Light microscopy"
  ]
 }

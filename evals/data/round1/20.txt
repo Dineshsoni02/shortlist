@@ -1,0 +1,39 @@
+{{NAME|Nguyễn Thị Hồng Vân}}
+(English name: {{NAME|Vanessa Nguyen}})
+Financial Accountant, ACCA
+
+Contact details
+Tel: {{PHONE|(+84) 90 000 0071}}
+Email: {{EMAIL|hongvan.nguyen@example.com}}
+Address: {{ADDRESS|18 Ngõ 62, Phố Bông Lau, Quận Ba Đình, Hà Nội}}
+Year of birth: {{DOB|1991}}
+Nationality: {{NATIONALITY|Vietnamese}}
+
+Overview
+Accountant with a decade in shared service centres serving India, Singapore and Vietnam. IFRS, month-end close in four working days, patient with auditors.
+
+Experience
+01/2020 – Present: Senior Financial Accountant, Sông Xanh Electronics JSC, Hanoi
+• Consolidates seven entities in three currencies
+• Led SAP S/4HANA cutover for finance
+• Trains new joiners in the Noida centre by video
+
+05/2015 – 12/2019: General Ledger Accountant, Lotus Bridge Shared Services, Ho Chi Minh City
+• Reconciled 300+ balance sheet accounts a month
+• Prepared audit schedules for the external auditors
+
+09/2013 – 04/2015: Junior Accountant, Minh Phát Trading Co., Da Nang
+• Invoices, VAT returns and petty cash
+
+Education
+Bachelor of Accounting, Hanoi Academy of Trade and Finance, 2013
+ACCA member since 2018
+
+Skills
+IFRS, SAP S/4HANA, Hyperion, Advanced Excel, Vietnamese GAAP
+
+Languages
+Vietnamese (native), English (fluent), Japanese (N3)
+
+Referee
+{{GENDER|Mr}} {{OTHER_NAME|Trần Quốc Bảo}}, CFO, Sông Xanh Electronics JSC. {{GENDER|He}} writes: "{{NAME|Vân}} closes the books before I have finished my coffee. {{GENDER|Ms}} {{NAME|Nguyen}} has my full recommendation."

@@ -1,0 +1,40 @@
+{
+ "roles": [
+  {
+   "title": "English Teacher (Classes VI to X)",
+   "company": "Durtlang Hills School",
+   "start": "July 2018",
+   "end": "present"
+  },
+  {
+   "title": "Assistant Teacher",
+   "company": "Little Cedars Primary School",
+   "start": "February 2015",
+   "end": "June 2018"
+  }
+ ],
+ "education": [
+  {
+   "degree": "B.Ed.",
+   "institution": "Zoram Teacher Training College",
+   "year": "2014"
+  },
+  {
+   "degree": "M.A. (English)",
+   "institution": "Sakawrhmuit University",
+   "year": "2013"
+  },
+  {
+   "degree": "B.A. (Hons.) English",
+   "institution": "Sakawrhmuit University",
+   "year": "2011"
+  }
+ ],
+ "skills": [
+  "Lesson planning",
+  "phonics",
+  "classroom management",
+  "Google Classroom",
+  "choir direction"
+ ]
+}

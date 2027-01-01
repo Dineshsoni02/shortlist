@@ -1,0 +1,43 @@
+{
+ "roles": [
+  {
+   "title": "Lead Data Scientist",
+   "company": "Mangrove Insurance Tech",
+   "start": "2022/03",
+   "end": "present"
+  },
+  {
+   "title": "Data Scientist",
+   "company": "Ribeira Analytics",
+   "start": "2018/10",
+   "end": "2022/02"
+  },
+  {
+   "title": "Research Intern",
+   "company": "Ribeira Analytics",
+   "start": "2017/06",
+   "end": "2017/09"
+  }
+ ],
+ "education": [
+  {
+   "degree": "PhD in Statistics",
+   "institution": "Universidade do Douro Norte",
+   "year": "2018"
+  },
+  {
+   "degree": "MSc in Applied Mathematics",
+   "institution": "Universidade do Douro Norte",
+   "year": "2014"
+  }
+ ],
+ "skills": [
+  "Julia",
+  "R",
+  "Python",
+  "Stan",
+  "Turing.jl",
+  "dbt",
+  "Snowflake"
+ ]
+}

@@ -1,44 +1,47 @@
-{{NAME|PULIPATI V S R KRISHNA CHAITANYA}}
-Email : {{EMAIL|pvsrkc@example.com}}                         Cell : {{PHONE|+91 - 91000 00673}}
+{{NAME|Faith Wanjiru Kamau}}
+{{ADDRESS|P.O. Box 00000-20100, Nakuru, Kenya}}
+{{PHONE|+254 700 000 381}}
+{{EMAIL|faith.kamau@example.org}}
 
-CAREER SUMMARY
-> 11 years 4 months in design and maintenance of pumps, valves and pressure vessels
-> Presently associated with Krishna Delta Pumps Ltd as Deputy Manager - Design
-> Worked with clients in Oman, Kuwait and Vizag steel zone
+Who I am
+I am a programme officer who has spent eleven years in food security and water projects in the Rift
+Valley. I work with faith groups, county offices and farmer cooperatives. My friends call me {{NAME|Shiru}};
+my donors call me when the report is late, which is rare.
 
-ORGANISATIONAL SCAN
+Where I have worked
 
-KRISHNA DELTA PUMPS LTD, VIJAYAWADA                          SINCE DEC'19
-Deputy Manager - Design
-Accountabilities:
-  Lead 8 design engineers; approve GA drawings and hydro test reports
-  Redesigned an impeller that saves 9% power at 1450 rpm
-  Vendor development at Coimbatore and Rajkot
+Consultant (part-time), Hope Springs Trust
+October 2022 to date
+Evaluation of a borehole project in Baringo. I do this alongside my main job.
 
-GODAVARI HEAVY ENGINEERING LTD, VISAKHAPATNAM                JUL'14 - NOV'19
-Engineer - Mechanical Maintenance
-Accountabilities:
-  Planned shutdowns for two rolling lines
-  Root cause analysis of bearing failures
+Programme Officer, Green Furrow Initiative
+January 2020 to date
+I manage a grant of KES 48 million covering 3,200 households. I wrote the proposal that renewed the
+grant in 2023 and I supervise four field officers.
 
-ACADEMIA
-2014   B.Tech (Mechanical) from Sri Venkata Kondala Engineering College, Guntur; 74.2%
-2010   Intermediate (MPC) from Vikas Ratna Junior College; 93.1%
+Career break
+2018 to 2019
+I stayed home to raise my {{MARITAL|twins}} and finished my master's degree.
 
-IT SKILLS
-SolidWorks, AutoCAD, ANSYS (Static Structural), SAP PM
+Field Coordinator, Maji Safi Community Network
+March 2013 to December 2017
+I trained 90 water committees and negotiated land access with village elders.
 
-PROJECT AT COLLEGE
-Low cost drip irrigation head for farms along the Krishna river, guided by Prof. {{OTHER_NAME|B. Koteswara Rao}}.
+What I studied
+Master of Development Studies, Menengai University, 2019
+Bachelor of Science in Agriculture, Lake Elementaita University College, 2012
 
-PERSONAL DOSSIER
-Date of Birth    : {{DOB|12th June 1992}}
-Present Address  : {{ADDRESS|D.No. 40-1-52/3, Benz Circle, Vijayawada - 520 000}}
-Permanent Address: {{ADDRESS|Chebrolu (V&M), Guntur Dt., A.P.}}
-Marital Status   : {{MARITAL|Married}}
-Passport         : Valid till 2031
-Linguistic       : Telugu, English, Hindi
+What I am good at
+Grant writing
+Monitoring and evaluation
+KoboToolbox
+Community mobilisation
+Budget tracking
 
-Yours truly,
-{{NAME|P.V.S.R. Krishna Chaitanya}}
-(friends and payslips: {{NAME|Chaitanya}})
+Other things
+{{MARITAL|Widowed}}. {{NATIONALITY|Kenyan}}, {{NATIONALITY|Kikuyu}}. Fluent in English, Kiswahili and Gikuyu.
+Treasurer of the Nakuru {{GENDER|Women}} Farmers Savings Group.
+
+People who will speak for me
+{{OTHER_NAME|Daniel Kiprotich}}, Country Director, Green Furrow Initiative, {{EMAIL|d.kiprotich@greenfurrow.example}}
+Sr. {{OTHER_NAME|Immaculate Atieno}}, Hope Springs Trust

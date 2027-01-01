@@ -1,28 +1,45 @@
-Dr {{NAME|Julia Pereira da Costa}}
-Data Scientist (Bayesian modelling)
+{{NAME|Agnieszka Wróbel-Nowicka}}, PhD
+Postdoctoral Researcher, Freshwater Ecology
 
-Porto-born, now in {{ADDRESS|Indiranagar, Bengaluru}}. {{NATIONALITY|Portuguese}} passport, {{NATIONALITY|OCI}} {{MARITAL|by marriage}}.
-{{EMAIL|julia@pereiradacosta.example.com}} / {{PHONE|+351 900 000 018}} / {{PHONE|+91 80000 00018}}
-Code: {{URL|gitlab.com/juliapdc-example}}   Papers: {{URL|orcid.org/0000-0000-0000-0018}}
+Contact: {{EMAIL|a.wrobel@limnolab.example}} | ORCID: {{URL|orcid.example/0000-0000-0000-0471}}
+Home: {{ADDRESS|ul. Jesionowa 8/14, 31-315 Kraków}} | Tel. {{PHONE|+48 500 000 214}}
 
-Technical
-Julia, R, Python, Stan, Turing.jl, dbt, Snowflake
+RESEARCH INTERESTS
+Plankton communities, lake warming, environmental DNA, Bayesian models
 
-Industry roles
-[2022/03 - present] Lead Data Scientist, Mangrove Insurance Tech, Bengaluru
-    Pricing models in Julia, 40x faster than the R code they replaced.
-    Manages six people and one very stubborn Snowflake bill.
-[2018/10 - 2022/02] Data Scientist, Ribeira Analytics, Porto
-    Churn, credit risk, survival models.
-[2017/06 - 2017/09] Research Intern, Ribeira Analytics, Porto
+ACADEMIC APPOINTMENTS
+2022-present  Postdoctoral Researcher, Institute of Inland Waters, Kraków
+2020-2022     Research Fellow, Lake Vättra Field Station, Sweden
+2015-2020     Teaching Assistant, Vistula University of Life Sciences
 
-Academic training
-PhD in Statistics, Universidade do Douro Norte, 2018
-MSc in Applied Mathematics, Universidade do Douro Norte, 2014
+Career break: April 2021 to December 2021 ({{MARITAL|maternity leave}})
 
-Papers
-{{NAME|Pereira da Costa, J.}}, and {{OTHER_NAME|Lindqvist, A.}} (2020). Priors for sparse claims. Journal of Imagined Statistics 4(2).
-{{OTHER_NAME|Okafor, N.}}, {{NAME|da Costa, J. P.}} (2019). When shrinkage hurts. Proceedings of a Workshop, pp. 11-29.
+DEGREES
+2020  PhD in Ecology, Vistula University of Life Sciences
+      Supervisor: Prof. {{OTHER_NAME|Tadeusz Gajda}}
+2015  MSc in Biology, Vistula University of Life Sciences
+2013  BSc in Biology, University of Nowa Dolina
 
-Community
-Co-runs the Bengaluru Julia user group (JuliaCon 2023 local host). Mentor for a coding scheme for {{GENDER|mothers}} returning to work, of whom {{NAME|Julia}} is one: {{MARITAL|two children}}, no regrets.
+SELECTED PUBLICATIONS
+1. {{NAME|Wróbel-Nowicka A.}}, {{OTHER_NAME|Lindgren P.}}, {{OTHER_NAME|Gajda T.}} (2023). Warming shifts spring plankton
+   in shallow lakes. Journal of Lake Studies, 41, 112-129.
+2. {{OTHER_NAME|Lindgren P.}}, {{NAME|Wróbel A.}} (2021). Sampling eDNA under ice. Nordic Water Notes, 9, 4-17.
+3. {{NAME|Wróbel A.}} (2018). The Daphnia of the Dunajec basin. Carpathian Zoology, 22, 51-60.
+
+GRANTS
+Young Scientist Grant, Polish Lakes Fund, 180,000 PLN (2022)
+Travel award, Baltic Ecology Society (2019)
+
+TEACHING
+Introduction to Statistics (R), 2016-2020, 30 students per year
+Field course in limnology, summer 2018
+
+METHODS AND SOFTWARE
+R, Stan, QGIS, eDNA metabarcoding, Light microscopy
+
+LANGUAGES
+Polish (native), English (C1), Swedish (A2)
+
+REFEREES
+Prof. {{OTHER_NAME|Tadeusz Gajda}}, {{EMAIL|t.gajda@vuls.example}}
+Dr {{OTHER_NAME|Petra Lindgren}}, {{EMAIL|petra.lindgren@vattra.example}}

@@ -1,36 +1,50 @@
-{{NAME|R U B Y   F E R N A N D E S}}
-QA automation engineer
+LEBENSLAUF / CURRICULUM VITAE
 
-{{EMAIL|hello@rubytests.example.com}}
-{{URL|https://rubytests.example.com}}
-{{PHONE|+91 (832) 000-7719}}
-{{ADDRESS|Margao, Goa}}
+Personal details
+Name: Dipl.-Ing. {{NAME|Jörg Weißenfels}}
+Address: {{ADDRESS|Lindenallee 27, 70599 Stuttgart}}
+Telephone: {{PHONE|+49 1555 0000 238}}
+E-mail: {{EMAIL|j.weissenfels@example.org}}
+Born: {{DOB|11.02.1979}} in Ulm
+Nationality: {{NATIONALITY|German}}
+Family status: {{MARITAL|married, one daughter}}
 
-/ profile
-Tester who codes. Seven years of breaking web and mobile apps politely. Yes, {{NAME|Ruby}} writes Ruby; the jokes have all been made.
+Professional experience
 
-/ experience
-QA Lead @ Susegad Travel Tech ........ 2021-09 → now
-  – Owns release quality for a booking platform with 40 engineers
-  – Ruby + Capybara suite, 1,900 checks, 11 minutes end to end
-  – Hired and mentored five testers
+09/2014 – today      Team Leader Transmission Design
+                     Hartmann & Söhne Getriebebau GmbH, Stuttgart
+                     Responsible for eight design engineers
+                     Development of a two-speed gearbox for electric vans
+                     Cost reduction of 12 % by using standard bearings
 
-Automation Tester @ Kombdi Games ........ 2018-02 → 2021-08
-  – Appium farm with 26 real devices
-  – Found the save-file bug that had cost 2% of weekly players
+04/2008 – 08/2014    Design Engineer
+                     Kessler Antriebstechnik AG, Esslingen
+                     Shaft and housing design, tolerance analysis
+                     Support of prototype tests at the Ford Lane test track
 
-Manual Tester @ Kombdi Games ........ 2017-05 → 2018-01
-  – Test cases, bug triage, device lab housekeeping
+10/2005 – 03/2008    Calculation Engineer
+                     Ingenieurbüro Brandt + Partner, Ulm
+                     FEM calculation of welded structures
 
-/ education
-BCA — Zuari College of Arts and Science — 2017
+Education
 
-/ toolbox
-Ruby · Capybara · RSpec · Appium · Postman · JMeter · Git
+10/1999 – 09/2005    Diplom in Mechanical Engineering
+                     Technische Hochschule Neckartal
+                     Thesis: Noise behaviour of helical gears, grade 1.7
+1998                 Abitur, Albrecht-Gymnasium Ulm
 
-/ side things
-Organises Ruby Tuesday, a monthly coding evening in Panjim.
-Judge, Ms. Code Goa hackathon for {{GENDER|women}} in tech, 2022.
+Military service
+11/1998 – 08/1999    Basic service, mountain infantry
 
-/ said about me
-"{{NAME|Ruby}} files the kind of bug report that fixes itself. I would hire {{GENDER|her}} again tomorrow." {{OTHER_NAME|Savio Gracias}}, CTO, Susegad Travel Tech
+Further knowledge
+CATIA V5: very good
+Siemens NX: good
+ANSYS: good
+FMEA: certified moderator 2016
+SAP PLM: basic knowledge
+
+Languages
+German (mother tongue), English (fluent), French (basic)
+
+Stuttgart, 05.01.2026
+{{NAME|Jörg Weißenfels}}

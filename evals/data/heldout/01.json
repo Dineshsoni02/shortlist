@@ -1,40 +1,37 @@
 {
  "roles": [
   {
-   "title": "Senior Backend Engineer",
-   "company": "Neerodai Software Pvt Ltd",
-   "start": "Aug 2022",
+   "title": "Registered Nurse, Cardiac Telemetry",
+   "company": "Northshore Lakes Medical Center",
+   "start": "March 2019",
    "end": "Present"
   },
   {
-   "title": "Backend Engineer",
-   "company": "Pazhamudir Labs",
-   "start": "Jun 2019",
-   "end": "Jul 2022"
+   "title": "Registered Nurse, Medical-Surgical",
+   "company": "Grace Valley Hospital",
+   "start": "June 2015",
+   "end": "February 2019"
   },
   {
-   "title": "Engineering Intern",
-   "company": "Pazhamudir Labs",
-   "start": "Jan 2019",
-   "end": "May 2019"
+   "title": "Certified Nursing Assistant",
+   "company": "Pine Harbor Senior Living",
+   "start": "May 2013",
+   "end": "May 2015"
   }
  ],
  "education": [
   {
-   "degree": "B.E. Computer Science and Engineering",
-   "institution": "Kollidam College of Engineering",
-   "year": "2019"
+   "degree": "Bachelor of Science in Nursing",
+   "institution": "Lake Country State College",
+   "year": "2015"
   }
  ],
  "skills": [
-  "Python",
-  "Go",
-  "SQL",
-  "PostgreSQL",
-  "Redis",
-  "Kafka",
-  "Docker",
-  "Terraform",
-  "Airflow"
+  "Telemetry monitoring",
+  "IV therapy",
+  "Wound care",
+  "Patient education",
+  "Epic charting",
+  "Triage"
  ]
 }

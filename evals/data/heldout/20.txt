@@ -1,39 +1,41 @@
-{{NAME|Nguyễn Thị Hồng Vân}}
-(English name: {{NAME|Vanessa Nguyen}})
-Financial Accountant, ACCA
+{{NAME|Cyrus Framroze Batliwalla}}
+{{ADDRESS|3, Marigold Court, Dadar Parsi Colony, Mumbai 400014}}
+Residence: {{PHONE|022-0000 0147}}   Mobile: {{PHONE|+91 90000 00671}}
+{{EMAIL|cyrus.batliwalla@example.com}}
 
-Contact details
-Tel: {{PHONE|(+84) 90 000 0071}}
-Email: {{EMAIL|hongvan.nguyen@example.com}}
-Address: {{ADDRESS|18 Ngõ 62, Phố Bông Lau, Quận Ba Đình, Hà Nội}}
-Year of birth: {{DOB|1991}}
-Nationality: {{NATIONALITY|Vietnamese}}
+I am a manufacturing executive, aged {{AGE|63}}, with four decades in paints, chemicals and heavy
+engineering. I retired from full-time work in 2023 and now seek independent directorships.
 
-Overview
-Accountant with a decade in shared service centres serving India, Singapore and Vietnam. IFRS, month-end close in four working days, patient with auditors.
+BOARD AND ADVISORY POSITIONS
+Non-Executive {{GENDER|Chairman}}, Sahyadri Coatings Limited (2023 onwards)
+Independent Director, Konkan Marine Engineers Limited (2021 onwards)
 
-Experience
-01/2020 – Present: Senior Financial Accountant, Sông Xanh Electronics JSC, Hanoi
-• Consolidates seven entities in three currencies
-• Led SAP S/4HANA cutover for finance
-• Trains new joiners in the Noida centre by video
+EXECUTIVE CAREER
+Managing Director, Sahyadri Coatings Limited, 2011-2023
+I took the company from a turnover of Rs. 340 crore to Rs. 1,900 crore. I opened plants at Hosur and
+Baddi, and I handed over to my successor, {{OTHER_NAME|Meenal Gokhale}}, after a two-year transition.
 
-05/2015 – 12/2019: General Ledger Accountant, Lotus Bridge Shared Services, Ho Chi Minh City
-• Reconciled 300+ balance sheet accounts a month
-• Prepared audit schedules for the external auditors
+Director (Operations), Trident Dyes & Chemicals Ltd., 2001-2011
+I closed two loss-making units without a single day of strike.
 
-09/2013 – 04/2015: Junior Accountant, Minh Phát Trading Co., Da Nang
-• Invoices, VAT returns and petty cash
+Works Manager, Trident Dyes & Chemicals Ltd., 1994-2001
 
-Education
-Bachelor of Accounting, Hanoi Academy of Trade and Finance, 2013
-ACCA member since 2018
+Graduate Engineer Trainee, later Shift Engineer, Victoria Forge Company, 1985-1994
 
-Skills
-IFRS, SAP S/4HANA, Hyperion, Advanced Excel, Vietnamese GAAP
+EDUCATION
+B.Tech. (Chemical), Deccan Institute of Technology, 1985
+Post Graduate Diploma in Management, Sahar Institute of Management, 1993
 
-Languages
-Vietnamese (native), English (fluent), Japanese (N3)
+HONOURS
+Plant Safety Shield, Western India Chemical Council, 2009
+{{GENDER|Businessman}} of the Year, Thane Industries Forum, 2017
 
-Referee
-{{GENDER|Mr}} {{OTHER_NAME|Trần Quốc Bảo}}, CFO, Sông Xanh Electronics JSC. {{GENDER|He}} writes: "{{NAME|Vân}} closes the books before I have finished my coffee. {{GENDER|Ms}} {{NAME|Nguyen}} has my full recommendation."
+COMMUNITY
+Trustee of a {{NATIONALITY|Parsi}} charitable dispensary since 2005. I am a practising {{NATIONALITY|Zoroastrian}}.
+
+FAMILY
+{{MARITAL|Married}} to Dr. {{OTHER_NAME|Roshan Batliwalla}}; {{MARITAL|two grown sons}}.
+
+Referee: {{GENDER|Mr.}} {{OTHER_NAME|Arvind Deshmukh}}, former {{GENDER|Chairman}}, Trident Dyes & Chemicals Ltd.
+
+{{NAME|C. F. Batliwalla}}

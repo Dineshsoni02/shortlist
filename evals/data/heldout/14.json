@@ -1,36 +1,37 @@
 {
  "roles": [
   {
-   "title": "Shift Incharge",
-   "company": "Kaveri Quick Logistics",
-   "start": "2022",
-   "end": "now"
+   "title": "Store Manager",
+   "company": "Hunter & Lane Outfitters",
+   "start": "08/2019",
+   "end": "Present"
   },
   {
-   "title": "Packer",
-   "company": "Kaveri Quick Logistics",
-   "start": "2019",
-   "end": "2021"
+   "title": "Assistant Store Manager",
+   "company": "Rose & Sons Home Goods",
+   "start": "02/2016",
+   "end": "08/2019"
   },
   {
-   "title": "Helper cum Cleaner",
-   "company": "Om Sai Transport",
-   "start": "2016",
-   "end": "2019"
+   "title": "Sales Associate",
+   "company": "Rose & Sons Home Goods",
+   "start": "06/2013",
+   "end": "02/2016"
   }
  ],
  "education": [
   {
-   "degree": "10th pass",
-   "institution": "Zilla Parishad High School",
-   "year": "2015"
+   "degree": "Associate of Applied Science, Business Management",
+   "institution": "Red Prairie Community College",
+   "year": "2013"
   }
  ],
  "skills": [
-  "Forklift driving",
-  "Barcode scanner",
-  "Stock counting",
-  "WhatsApp and Excel entry",
-  "Marathi, Hindi, little English"
+  "Visual merchandising",
+  "Loss prevention",
+  "Scheduling",
+  "Shopify POS",
+  "Coaching",
+  "Spanish (conversational)"
  ]
 }

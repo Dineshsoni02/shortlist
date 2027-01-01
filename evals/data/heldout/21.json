@@ -1,35 +1,46 @@
 {
  "roles": [
   {
-   "title": "Credit Officer",
-   "company": "Lakshmi Sagar Small Finance Ltd",
-   "start": "01-Jul-2019",
-   "end": "Present"
+   "title": "Audit Senior",
+   "company": "Lim Hock & Partners PLT",
+   "start": "Apr 2022",
+   "end": "Current"
   },
   {
-   "title": "Clerk cum Cashier",
-   "company": "Cholan Cooperative Urban Bank",
-   "start": "14-Nov-2012",
-   "end": "28-Jun-2019"
+   "title": "Audit Associate",
+   "company": "Lim Hock & Partners PLT",
+   "start": "Sep 2019",
+   "end": "Mar 2022"
+  },
+  {
+   "title": "Finance Intern",
+   "company": "Golden Lotus Biscuit Industries Sdn Bhd",
+   "start": "Jan 2019",
+   "end": "Jun 2019"
   }
  ],
  "education": [
   {
-   "degree": "B.Com. (CA)",
-   "institution": "Kaveri Arts College",
-   "year": "April 2012"
+   "degree": "ACCA",
+   "institution": "Association of Chartered Accountants (Example Branch)",
+   "year": "2023"
   },
   {
-   "degree": "JAIIB",
-   "institution": "Indian banking institute",
-   "year": "2015"
+   "degree": "Bachelor of Accounting (Hons)",
+   "institution": "Universiti Lembah Hijau",
+   "year": "2019"
+  },
+  {
+   "degree": "STPM",
+   "institution": "SMK Taman Kenari",
+   "year": "2014"
   }
  ],
  "skills": [
-  "Credit appraisal",
-  "Gold loan",
-  "KYC / AML",
-  "Finacle",
-  "Tamil typing (Higher)"
+  "Statutory audit",
+  "MFRS",
+  "AutoCount",
+  "SQL Accounting",
+  "Excel pivot tables"
  ]
 }

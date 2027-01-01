@@ -1,40 +1,37 @@
 {
  "roles": [
   {
-   "title": "Sr. Accountant",
-   "company": "Shreeji Polyplast Industries",
-   "start": "April-2018",
-   "end": "Till Date"
+   "title": "Senior Software Engineer",
+   "company": "Tidewell Travel",
+   "start": "Jan 2022",
+   "end": "Present"
   },
   {
-   "title": "Account Assistant",
-   "company": "Maruti Nandan Agro Centre",
-   "start": "Sept-2015",
-   "end": "March-2018"
+   "title": "Software Engineer",
+   "company": "Oak & Penny Ltd",
+   "start": "Sep 2018",
+   "end": "Dec 2021"
   }
  ],
  "education": [
   {
-   "degree": "M.Com",
-   "institution": "Charotar Commerce College",
-   "year": "2015"
-  },
-  {
-   "degree": "B.Com",
-   "institution": "Charotar Commerce College",
-   "year": "2013"
-  },
-  {
-   "degree": "H.S.C.",
-   "institution": "Shri V. K. Vidyalaya",
-   "year": "2010"
+   "degree": "BSc (Hons) Computer Science",
+   "institution": "University of Calderbrook",
+   "year": "2018"
   }
  ],
  "skills": [
-  "Tally Prime",
-  "Tally ERP 9",
-  "MS Excel (VLOOKUP, Pivot)",
-  "Winman GST",
-  "Gujarati typing"
+  "Ruby",
+  "Go",
+  "SQL",
+  "JavaScript",
+  "Ruby on Rails",
+  "Sinatra",
+  "React",
+  "PostgreSQL",
+  "Redis",
+  "Docker",
+  "Terraform",
+  "GitHub Actions"
  ]
 }

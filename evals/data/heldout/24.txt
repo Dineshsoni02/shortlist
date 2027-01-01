@@ -1,38 +1,39 @@
-Ar. {{NAME|Zal Daruwalla}}
-architect + interior designer
+{{NAME|Jordan Price}}
+{{ADDRESS|Columbus, Ohio}} | {{PHONE|(614) 555-0186}} | {{EMAIL|jprice.logistics@example.com}}
 
-studio@       {{EMAIL|zal@daruwalla-draws.example.com}}
-call          {{PHONE|022 0000 6150}}
-see           {{URL|behance.net/zaldaruwalla-example}}
-find          {{ADDRESS|4, Rustom Baug Annexe, Byculla, Mumbai 400000}}
+Summary
+Logistics coordinator with seven years of experience in freight, warehousing and aid supply chains,
+including two years based in Amman, Jordan. Skilled at price negotiation with carriers.
 
-STATEMENT
-I repair old buildings and make small new ones behave as if they had always been there.
+Experience
 
-PRACTICE
+Logistics Coordinator
+Buckeye Freight Partners, Columbus, Ohio
+April 2021 – Present
+• Plan 60 to 80 truckloads a week across nine states
+• Renegotiated carrier price lists and saved $430,000 in 2023
+• Track on-time delivery, now at 97.5%
 
-Principal Architect, {{NAME|Daruwalla}} Draws, Mumbai, 2017–ongoing
-Own studio of five. Restoration of a 130 years old library at Navsari. Eleven homes, two cafés, one fire temple compound wall.
+Supply Chain Assistant
+Open Harbor Relief, Amman, Jordan
+January 2019 – March 2021
+• Managed a 2,000 square meter warehouse for winter aid
+• Arranged customs papers for shipments between Jordan and Iraq
 
-Project Architect, Studio Kamaan, Ahmedabad, 2012–2017
-Campus housing for 600 students. Site coordination, tender drawings, samples and mock-ups.
+Warehouse Associate
+Christian Brothers Plumbing Supply, Dayton, Ohio
+June 2017 – December 2018
+• Picked and packed 150 orders a day
+• Operated sit-down and reach forklifts
 
-Junior Architect, Patwardhan Associates, Pune, 2010–2012
-Working drawings and municipal submissions.
+Education
+Bachelor of Science in Supply Chain Management
+Miami Valley State University, Dayton, Ohio
+2018
 
-LEARNING
-B.Arch, Sabarmati School of Architecture, 2010
-Certificate in Building Conservation, Lime Centre Hampi, 2014
+Skills
+Freight planning, Carrier negotiation, Inventory control, SAP, Forklift operation, Customs documents
 
-TOOLS & HANDS
-Rhino, Revit, AutoCAD, SketchUp, lime plaster, hand drafting
-
-RECOGNITION
-Young Architect commendation, 2016
-Lady Jerbai Prize for restoration, 2020
-
-WRITTEN ABOUT
-"{{NAME|Zal}} treats a cracked cornice as a witness." A magazine profile, 2021, in which {{GENDER|he}} also admits to owning nineteen staplers.
-
-PRIVATE
-{{NATIONALITY|Parsi Zoroastrian}}, {{MARITAL|divorced}}, {{AGE|38 years}}. Cycles to site.
+Certifications
+Certified Logistics Associate, 2020
+Forklift Operator Card, 2017

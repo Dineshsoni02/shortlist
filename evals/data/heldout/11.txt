@@ -1,40 +1,42 @@
-{{NAME|Chukwuemeka "Emeka" Obi-Nwosu}}, PMP
-Programme Manager, infrastructure and energy
-{{ADDRESS|7 Palm Grove Close, Surulere, Lagos}} | {{PHONE|+234 800 000 0146}} | {{EMAIL|emeka.obinwosu@example.com}} | {{URL|linkedin.com/in/emeka-obi-nwosu-example}}
+Eng. {{NAME|Mostafa Abdel-Rahman El-Sherbiny}}
+Civil Site Engineer
+Mobile: {{PHONE|+971 50 000 0417}} | Email: {{EMAIL|m.elsherbiny.eng@example.com}}
+Current Location: {{ADDRESS|Al Nahda 2, Dubai, UAE}}
+Visa Status: Employment visa (transferable) | Notice: 30 days
 
-EXECUTIVE SUMMARY
-Programme manager with fifteen years across solar, telecoms towers and water. Has delivered USD 48m of work in Nigeria, Ghana and India. Known for finishing.
+CAREER SUMMARY
+Civil engineer having 11 years experience (7 years GCC) in high rise towers, infrastructure and
+finishing works. Familiar with Dubai Municipality inspections and FIDIC contracts.
 
-CAREER HISTORY
+EMPLOYMENT SUMMARY
+Position | Employer | Project | From | To
+Senior Site Engineer | Burj Al Waha Contracting LLC | 42-storey residential tower, Dubai | Feb-2020 | Till now
+Site Engineer | Gulf Falcon Construction Co. WLL | Metro station package, Doha | Nov-2016 | Jan-2020
+Junior Civil Engineer | Delta Nile for Engineering Works | Housing units, Mansoura | Aug-2013 | Oct-2016
 
-Harmattan Power Holdings, Lagos
-Senior Programme Manager, Q2 2019 – to date
-■ 62 mini-grids in nine states, 14 contractors, one reporting pack
-■ Negotiated with host communities; not one day lost to dispute since 2021
-■ Reports to the board and its {{GENDER|chairwoman}}
+KEY RESPONSIBILITIES
+• Supervise concrete, blockwork and MEP coordination on site
+• Prepare IR and MIR and follow with consultant until approval
+• Review of subcontractor invoices and quantities
+• Conduct tool box talk every morning
 
-Deccan Tower Services, Hyderabad, India
-Project Manager, Q3 2014 – Q1 2019
-■ Rollout of 1,150 telecom towers across Telangana and Odisha
-■ Led a PMO of eleven
+QUALIFICATION
+B.Sc. Civil Engineering | Delta Coast University, Egypt | 2013 | Grade: Very Good
+OSHA 30 Hours | 2018
+PMP preparation course | 2022
 
-Lagoon Waterworks Consortium, Lagos
-Project Engineer, Q1 2010 – Q2 2014
-■ Pipe laying, commissioning and handover
+TECHNICAL SKILLS
+AutoCAD | Primavera P6 | Revit | MS Project | Quantity surveying
 
-EDUCATION AND CREDENTIALS
-MBA, Osun Crest Business School, 2014
-B.Eng. Electrical Engineering, University of Idanre, 2009
-PMP, first certified 2013
+PERSONAL DATA
+Nationality | {{NATIONALITY|Egyptian}}
+Date of Birth | {{DOB|05-Oct-1990}}
+Religion | {{NATIONALITY|Muslim}}
+Marital Status | {{MARITAL|Married, 2 kids}}
+Gender | {{GENDER|Male}}
+Driving License | UAE and Qatar
+Languages | Arabic (native), English (v. good)
 
-SKILLS MATRIX
-Planning: Primavera P6, MS Project
-Commercial: FIDIC contracts, Earned value
-People: Stakeholder engagement, Conflict resolution
-
-FURTHER INFORMATION
-{{NATIONALITY|Nigerian citizen}}; {{MARITAL|married with three children}}. Full driving licence.
-
-REFEREES
-{{OTHER_NAME|Folasade Adeyinka-Bright}}, Chief Operating Officer, Harmattan Power Holdings, {{PHONE|+234 800 000 0999}}
-{{OTHER_NAME|T. Raghuveer Rao}}, Director, Deccan Tower Services. {{GENDER|He}} recruited {{NAME|Emeka}} in 2014 and asked me to quote this line: "Send {{NAME|Obi-Nwosu}} where the map runs out."
+REFERENCES
+Eng. {{OTHER_NAME|Khaled Mansour}}, Project Manager, Burj Al Waha Contracting LLC, {{PHONE|+971 50 000 0418}}
+{{GENDER|Mr.}} {{OTHER_NAME|Suresh Pillai}}, QA/QC Manager, Gulf Falcon Construction

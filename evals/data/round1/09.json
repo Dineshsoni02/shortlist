@@ -1,0 +1,41 @@
+{
+ "roles": [
+  {
+   "title": "Advocate",
+   "company": "Independent Practice",
+   "start": "2019",
+   "end": "till date"
+  },
+  {
+   "title": "Associate Advocate",
+   "company": "Chambers of Gurdial Singh Brar",
+   "start": "2014",
+   "end": "2019"
+  },
+  {
+   "title": "Legal Intern",
+   "company": "Nyaya Setu Foundation",
+   "start": "May 2013",
+   "end": "July 2013"
+  }
+ ],
+ "education": [
+  {
+   "degree": "B.A. LL.B. (Hons.)",
+   "institution": "Shivalik School of Law",
+   "year": "2014"
+  },
+  {
+   "degree": "Senior Secondary (Humanities)",
+   "institution": "Guru Arjan Public School",
+   "year": "2009"
+  }
+ ],
+ "skills": [
+  "Drafting",
+  "Cross-examination",
+  "Mediation",
+  "Legal research",
+  "Client counselling"
+ ]
+}

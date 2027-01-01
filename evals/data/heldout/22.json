@@ -1,35 +1,36 @@
 {
  "roles": [
   {
-   "title": "Postdoctoral Fellow",
-   "company": "Western Ghats Field Institute",
-   "start": "October 2021",
-   "end": "present"
+   "title": "HR Executive",
+   "company": "Brahmaputra Multispeciality Hospital",
+   "start": "September 2022",
+   "end": "Present"
   },
   {
-   "title": "Research Assistant",
-   "company": "Estación Biológica del Tormes",
-   "start": "2016",
-   "end": "2021"
+   "title": "HR Assistant",
+   "company": "Dihing Tea Packers Limited",
+   "start": "June 2020",
+   "end": "August 2022"
   }
  ],
  "education": [
   {
-   "degree": "PhD, Ecology",
-   "institution": "Universidad de la Meseta",
-   "year": "2021"
+   "degree": "Master of Business Administration (Human Resources)",
+   "institution": "Luit Valley University",
+   "year": "2020"
   },
   {
-   "degree": "Licenciatura, Biology",
-   "institution": "Universidad de la Meseta",
-   "year": "2015"
+   "degree": "Bachelor of Arts (Economics)",
+   "institution": "Jorhat Union College",
+   "year": "2018"
   }
  ],
  "skills": [
-  "R",
-  "QGIS",
-  "species distribution models",
-  "tree climbing",
-  "Kannada (conversational)"
+  "Recruitment",
+  "Payroll processing",
+  "Labour law compliance",
+  "Employee engagement",
+  "MS Excel",
+  "Zoho People"
  ]
 }

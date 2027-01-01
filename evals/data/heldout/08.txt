@@ -1,44 +1,42 @@
-{{NAME|Tenzin}}
-Front Office & Guest Relations
+{{NAME|Ximena Guadalupe Ortega Ruelas}}
+Primary School Teacher (bilingual, Spanish and English)
+{{ADDRESS|Calle Jacarandas 118, Col. Las Flores, 76030 Querétaro, Qro.}}
+Cel. {{PHONE|+52 442 000 0156}} · {{EMAIL|ximena.ortega@example.com}}
 
-Reach me: {{PHONE|78000 00363}} or {{EMAIL|tenzin.frontdesk@example.com}}
-Lives in {{ADDRESS|McLeod Ganj, Dharamshala}} (I use one name only, as on my certificate)
+ABOUT ME
+I am a {{AGE|33}}-year-old teacher who believes children learn best by doing. After ten years in the
+classroom I now look for a coordinator position in a bilingual school.
 
-PROFILE
-Calm at the desk at 2 a.m. and at checkout on a long weekend. Five years in boutique and business hotels; comfortable with tour groups, VIP arrivals and complaints.
+WORK HISTORY
 
-EMPLOYMENT HISTORY
+COLEGIO MONTE AZUL, Querétaro
+Third Grade Teacher (August 2018 - present)
+· Plan and teach Spanish, maths and science to groups of 24 pupils
+· Mark and return homework within two days; mark attendance in the school system
+· Organise the yearly science fair with {{OTHER_NAME|Rodrigo Peña}}, head of primary
 
-Hotel Norling Heights, Dharamshala
-Front Office Supervisor (November 2022 onwards)
-Supervises seven associates on three shifts.
-Raised the review score from 4.1 to 4.6 in fourteen months.
-Started a lost-and-found log that returned 87 items last season.
+INSTITUTO NUEVO AMANECER, Celaya
+English Teacher (August 2015 - July 2018)
+· Taught English to children aged 6 to 9
+· Prepared 40 pupils for the young learners exam, with 95% passing
 
-The Deodar Court, Shimla
-Guest Service Associate (Oct. 2020 to Oct. 2022)
-Check-in, billing and night audit for 64 rooms.
+CASA HOGAR LUZ DE MAYO, Celaya
+Volunteer Reading Tutor (January 2014 - June 2015)
+· Saturday reading club for 15 children
 
-The Deodar Court, Shimla
-Industrial Trainee (Jan. 2020 to June 2020)
-Rotated through housekeeping, F&B service and kitchen.
+STUDIES
+Licenciatura en Educación Primaria, Escuela Normal del Bajío, 2015
+Diplomado en Enseñanza Bilingüe, Universidad Cerro Alto, 2019
 
-EDUCATION
-Diploma in Hotel Management, Himgiri Institute of Hospitality, Solan (2020)
-Class XII, Tibetan Hills School (2017)
-
-KEY SKILLS
-Opera PMS
-Night audit
-Upselling
-Complaint handling
-Tibetan, Hindi and English
+ABILITIES
+Lesson planning
+Classroom management
+Google Classroom
+Canva
+Montessori materials
 
 PERSONAL
-Age: {{AGE|26}}
-Nationality: {{NATIONALITY|Tibetan (Registration Certificate holder)}}
-Interests: thangka painting, trekking, momos
+{{NATIONALITY|Mexican}}, {{MARITAL|single}}, driving licence, available from July.
 
-REFERENCES
-{{GENDER|Ms}} {{OTHER_NAME|Pema Lhamo}}, General Manager, Hotel Norling Heights. {{GENDER|She}} can be reached on the hotel landline during office hours.
-{{GENDER|Mr}} {{OTHER_NAME|Rakesh Thakur}}, formerly at The Deodar Court: "In two years {{NAME|Tenzin}} never once left the desk unattended."
+REFERENCE
+Lic. {{OTHER_NAME|Patricia Anaya Solís}}, Director, Colegio Monte Azul, {{EMAIL|p.anaya@monteazul.example}}

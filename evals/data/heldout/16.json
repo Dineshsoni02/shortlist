@@ -1,41 +1,41 @@
 {
  "roles": [
   {
-   "title": "Electrician Helper",
-   "company": "Thar Solar EPC Co.",
-   "start": "Feb 2013",
-   "end": "Aug 2016"
+   "title": "Front Office Supervisor",
+   "company": "Puri Ombak Resort",
+   "start": "Mar 2021",
+   "end": "Present"
   },
   {
-   "title": "Electrician",
-   "company": "Karni Mata Cement Works",
-   "start": "Sep 2016",
-   "end": "Dec 2021"
+   "title": "Receptionist",
+   "company": "Hotel Cempaka Mas",
+   "start": "Jan 2016",
+   "end": "Mar 2020"
   },
   {
-   "title": "Maintenance Electrician",
-   "company": "Desert Rose Hotel",
-   "start": "Jan 2022",
-   "end": "present"
+   "title": "Waiter",
+   "company": "Warung Bu Tini",
+   "start": "2012",
+   "end": "2015"
   }
  ],
  "education": [
   {
-   "degree": "10th",
-   "institution": "RBSE Ajmer",
-   "year": "2009"
+   "degree": "D3 Hospitality Management",
+   "institution": "Politeknik Wisata Arjuna",
+   "year": "2015"
   },
   {
-   "degree": "ITI Electrician",
-   "institution": "Marudhar Private ITI",
-   "year": "2012"
+   "degree": "SMK Tourism",
+   "institution": "SMK Bina Karya Malang",
+   "year": "2010"
   }
  ],
  "skills": [
-  "House wiring",
-  "motor winding",
-  "panel fitting",
-  "DG set operation",
-  "solar panel cleaning and fitting"
+  "Opera PMS",
+  "Night audit",
+  "Complaint handling",
+  "Upselling",
+  "Microsoft Office"
  ]
 }

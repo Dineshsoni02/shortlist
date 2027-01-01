@@ -1,41 +1,34 @@
 {
  "roles": [
   {
-   "title": "Advocate",
-   "company": "Independent Practice",
-   "start": "2019",
-   "end": "till date"
-  },
-  {
-   "title": "Associate Advocate",
-   "company": "Chambers of Gurdial Singh Brar",
-   "start": "2014",
-   "end": "2019"
-  },
-  {
-   "title": "Legal Intern",
-   "company": "Nyaya Setu Foundation",
-   "start": "May 2013",
-   "end": "July 2013"
+   "title": "Accounts Intern",
+   "company": "Meenachil Rubber Producers Society",
+   "start": "April 2024",
+   "end": "May 2024"
   }
  ],
  "education": [
   {
-   "degree": "B.A. LL.B. (Hons.)",
-   "institution": "Shivalik School of Law",
-   "year": "2014"
+   "degree": "B.Com (Finance and Taxation)",
+   "institution": "St. Alban's College",
+   "year": "2025"
   },
   {
-   "degree": "Senior Secondary (Humanities)",
-   "institution": "Guru Arjan Public School",
-   "year": "2009"
+   "degree": "Plus Two (Commerce)",
+   "institution": "Holy Cross Higher Secondary School",
+   "year": "2022"
+  },
+  {
+   "degree": "SSLC",
+   "institution": "Holy Cross Higher Secondary School",
+   "year": "2020"
   }
  ],
  "skills": [
-  "Drafting",
-  "Cross-examination",
-  "Mediation",
-  "Legal research",
-  "Client counselling"
+  "Tally Prime",
+  "MS Excel",
+  "GST basics",
+  "Income tax return filing",
+  "Communication"
  ]
 }

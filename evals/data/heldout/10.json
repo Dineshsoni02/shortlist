@@ -1,36 +1,37 @@
 {
  "roles": [
   {
-   "title": "DATA ANALYST",
-   "company": "SUTLEJ RETAIL ANALYTICS",
-   "start": "04/2021",
-   "end": "Current"
+   "title": "Marketing Manager",
+   "company": "Maple Crown Foods Inc.",
+   "start": "May 2018",
+   "end": "Present"
   },
   {
-   "title": "MIS EXECUTIVE",
-   "company": "GILL & GREWAL HOSIERY",
-   "start": "07/2018",
-   "end": "03/2021"
+   "title": "Digital Marketing Specialist",
+   "company": "Capital Hearts Foundation",
+   "start": "October 2014",
+   "end": "April 2018"
+  },
+  {
+   "title": "Marketing Coordinator",
+   "company": "Benchmark Sporting Goods",
+   "start": "June 2012",
+   "end": "September 2014"
   }
  ],
  "education": [
   {
-   "degree": "MSc Statistics",
-   "institution": "Doaba University",
-   "year": "2018"
-  },
-  {
-   "degree": "BSc Mathematics",
-   "institution": "Satluj Valley College",
-   "year": "2016"
+   "degree": "Bachelor of Commerce, Marketing",
+   "institution": "Rideau Falls University",
+   "year": "2012"
   }
  ],
  "skills": [
-  "SQL",
-  "Power BI",
-  "Python (pandas)",
-  "Excel",
-  "A/B testing",
-  "Statistics"
+  "Campaign planning",
+  "Google Analytics",
+  "HubSpot",
+  "Copywriting",
+  "Budget management",
+  "Market research"
  ]
 }

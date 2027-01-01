@@ -1,36 +1,49 @@
-{{NAME|Joy Banerjee}}
-Area Sales Manager, FMCG
-{{ADDRESS|Behala, Kolkata}} • {{PHONE|+91-97000-00055}} • {{EMAIL|joy.b@example.org}}
+CURRICULUM VITAE
 
-Snapshot
-Joy of selling, discipline of a spreadsheet. Twelve years in general trade across West Bengal, Odisha and Jharkhand, the last five leading teams.
+{{NAME|OKONKWO SUNDAY CHIDIEBERE}}
+{{ADDRESS|Block 14, Flat 3, Unity Estate, Ojodu, Lagos}}
+Tel: {{PHONE|0800 000 0461}}, {{PHONE|0800 000 0462}}
+E-mail: {{EMAIL|sundaychidi@example.com}}
 
-Career
+PERSONAL DATA
+Date of birth: {{DOB|3rd March, 1985}}
+Sex: {{GENDER|Male}}
+State of origin: {{NATIONALITY|Anambra State}}
+Tribe: {{NATIONALITY|Igbo}}
+Nationality: {{NATIONALITY|Nigerian}}
+Marital status: {{MARITAL|Married with three children}}
+Religion: {{NATIONALITY|Christianity}}
 
-Area Sales Manager | Hilsa Foods Ltd | Kolkata
-2020 to present
-Leads 4 sales officers and 31 distributor {{GENDER|salesmen}} across 2,800 outlets.
-Joy Mini Packs, a product line named long before I joined, grew 3x in rural Bardhaman.
-Cut stale returns from 4.1% to 1.6%.
+CAREER OBJECTIVE
+To work as a professional driver in a organisation where safety and time keeping is important.
 
-Territory Sales Officer | Hilsa Foods Ltd | Durgapur
-2016 to 2020
-Added 412 outlets. Best Territory award, East Zone, in FY18.
-{{GENDER|His}} manager's note in the appraisal: "{{NAME|Joy}} does not leave a beat half finished."
+WORKING EXPERIENCE WITH DATES
+2017 till date
+Zenithgate Haulage Nigeria Limited
+Position held: Heavy Duty Driver
+Duties: Driving of 30 ton truck from Apapa port to Kano and Kaduna. I check the tyre, oil and
+brake before any journey. I work Monday to Saturday and Sunday when there is urgent load.
 
-Sales Representative | Padma Biscuit Company | Asansol
-2013 to 2016
-Daily beat of 45 shops, order booking on paper, then on a handheld.
+2012 - 2016
+Golden Mercy Schools, Ikeja
+Position held: School Bus Driver
+Duties: Carry pupils to school and back home. No accident for four years.
 
-Studies
-B.A. Economics, Damodar Valley College, 2013
-Higher Secondary, Asansol Ramkrishna Vidyamandir, 2010
+2009 - 2011
+Mama Blessing Bakery
+Position held: Dispatch Rider
+Duties: Supply of bread to shops every morning.
 
-What I am good at
-Distributor appointment / Beat planning / Trade schemes / Excel / Bengali, Hindi and Santali negotiation
+SCHOOLS ATTENDED WITH DATES
+Community Secondary School, Nnobi      2003 (SSCE)
+Hilltop Primary School, Nnobi          1997 (First School Leaving Certificate)
 
-Beyond work
-Plays the esraj, coaches an under-14 {{GENDER|boys}} football side on Sundays.
+SKILL
+Defensive driving
+Basic vehicle repair
+Route planning
+Speak English, Igbo, Yoruba and Pidgin
 
-Referee
-{{OTHER_NAME|Prosenjit Hazra}}, Zonal Manager, Hilsa Foods Ltd, {{EMAIL|p.hazra@example.org}}
+REFEREES
+Pastor {{OTHER_NAME|Emeka Nwafor}}, {{PHONE|0800 000 0463}}
+{{GENDER|Mrs}} {{OTHER_NAME|Folake Adebanjo}}, Transport Manager, Zenithgate Haulage

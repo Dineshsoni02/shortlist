@@ -1,40 +1,46 @@
-ADV. {{NAME|HARPREET KAUR SANDHU}}
-B.A. LL.B. (Hons.)
-Chamber: {{ADDRESS|No. 212, Lawyers' Block, District Courts, Sector 43, Chandigarh}}
-Residence: {{ADDRESS|#3081, Phase 7, S.A.S. Nagar (Mohali), Punjab}}
-{{PHONE|+91 172 000 0852}} (O)   {{PHONE|+91 94170-00000}} (M)   {{EMAIL|adv.hksandhu@example.org}}
+{{NAME|ANU MARIA THOMAS}}
+{{PHONE|+91 90000 00339}}
+{{EMAIL|anumariathomas@example.in}}
+{{URL|linkedin.example/in/anu-maria-thomas}}
+{{ADDRESS|Puthenpurackal House, Pala P.O., Kottayam, Kerala 686575}}
 
-SUMMARY OF PRACTICE
-Enrolled with the Bar Council in 2014. Civil, matrimonial and consumer litigation before the District Courts and the High Court. Independently argued over 300 matters.
-
-PROFESSIONAL ENGAGEMENTS
-
-Independent Practice, Chandigarh                                      2019 - till date
-Advocate
-i.   Matrimonial: maintenance, custody, divorce by mutual consent.
-ii.  Panel counsel for a cooperative bank in recovery suits.
-iii. Legal aid defence of under-trial {{GENDER|women}} at Burail.
-
-Chambers of {{OTHER_NAME|Gurdial Singh Brar}}, Senior Advocate                    2014 - 2019
-Associate Advocate
-i.   Drafted writ petitions, appeals and written statements.
-ii.  Briefed the {{GENDER|Chairman}} of a state board in a service dispute.
-
-INTERNSHIP
-Legal Intern, Nyaya Setu Foundation, New Delhi, May 2013 - July 2013
+CAREER OBJECTIVE
+Commerce graduate seeking an entry level position in banking or finance where I can apply my
+knowledge of accounting and learn from experienced professionals.
 
 EDUCATION
-B.A. LL.B. (Hons.), Shivalik School of Law, Patiala, 2014
-Senior Secondary (Humanities), Guru Arjan Public School, Mohali, 2009
+Degree / Examination | Institution | Year | Score
+B.Com (Finance and Taxation) | St. Alban's College, Kottayam | 2025 | 8.4 CGPA
+Plus Two (Commerce) | Holy Cross Higher Secondary School, Pala | 2022 | 94%
+SSLC | Holy Cross Higher Secondary School, Pala | 2020 | 97%
 
-NOTABLE REPORTED MATTERS
-Kaur v. Union Territory (invented citation) 2021 PLR 000: reinstatement of a clerk.
-State v. Sandhu Transport Co. 2018: appeared for the insurer.
+INTERNSHIP
+Accounts Intern, Meenachil Rubber Producers Society
+April 2024 - May 2024
+- Entered 300+ purchase bills in Tally
+- Assisted the auditor during the annual stock check
 
-AREAS OF COMPETENCE
-Drafting, Cross-examination, Mediation, Legal research, Client counselling
+PROJECT
+A Study on Digital Payment Habits of Small Shop Owners in Kottayam District
+- Survey of 120 shops, analysed in Excel
 
-LANGUAGES
-Punjabi, Hindi, English, Urdu (reading)
+SKILLS
+Tally Prime, MS Excel, GST basics, Income tax return filing, Communication
 
-Should the committee need it, {{GENDER|Ms.}} {{NAME|Sandhu}} will produce {{GENDER|her}} certificate of practice in original.
+ACHIEVEMENTS
+- Second prize, inter-college commerce quiz, 2024
+- Captain of the college {{GENDER|women's}} throwball team
+- Volunteer, National Service Scheme
+
+PERSONAL DETAILS
+Date of Birth: {{DOB|17 January 2004}}
+Gender: {{GENDER|Female}}
+Religion: {{NATIONALITY|Christian}} ({{NATIONALITY|Syro-Malabar Catholic}})
+{{GENDER|Father's}} Name: {{OTHER_NAME|Thomas Varghese}}
+{{GENDER|Mother's}} Name: {{OTHER_NAME|Lissy Thomas}}
+Languages: Malayalam, English, Hindi
+
+DECLARATION
+I hereby declare that the information given above is true to the best of my knowledge.
+
+{{NAME|Anu Maria Thomas}}

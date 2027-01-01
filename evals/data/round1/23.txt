@@ -1,0 +1,45 @@
+{{NAME|AMAN RAJ}}
+B.Tech (ECE), 2025 passout
+{{PHONE|+91-6200000039}} | {{EMAIL|aman.raj.ece25@example.com}} | {{URL|LinkedIn: amanraj-ece-example}} | {{URL|HackerRank: aman_raj_0039}}
+
+CAREER OBJECTIVE
+Fresher seeking an entry-level role in embedded systems or software testing where I can apply classroom learning to real boards.
+
+ACADEMIC DETAILS
++------------------+--------------------------------------+------+--------+
+| Qualification    | Institute                            | Year | Marks  |
++------------------+--------------------------------------+------+--------+
+| B.Tech ECE       | Magadh Institute of Engineering      | 2025 | 7.64   |
+| Class 12 (BSEB)  | Gandhi Maidan Inter College          | 2020 | 74.6%  |
+| Class 10 (CBSE)  | Gyan Jyoti Residential School        | 2018 | 88.2%  |
++------------------+--------------------------------------+------+--------+
+
+INTERNSHIP
+Embedded Systems Trainee at Sonbhadra Microsystems, Patna (10 June 2024 - 26 July 2024)
+- Wrote UART and I2C drivers for an STM32 board
+- Tested 50 boards, logged faults on motherboard revisions B and C
+
+PROJECTS
+Smart Dustbin: ultrasonic sensor, servo and GSM alert. Team of 4.
+Flood level alarm for a Kosi embankment village, working prototype shown at college fest.
+
+TECHNICAL SKILLS
+Programming : C, Embedded C, Python
+Hardware : STM32, Arduino, 8051
+Tools : Keil uVision, Proteus, Git
+
+EXTRA CURRICULAR
+1st prize, robo race, 2023. Member of the Aman Committee, a campus peace and anti-ragging group.
+Volunteer, Raj Nagar blood donation camp.
+
+PERSONAL DETAILS
+{{GENDER|Father's}} Name : {{GENDER|Mr.}} {{OTHER_NAME|Sanjay Kumar Sinha}}
+{{GENDER|Mother's}} Name : {{GENDER|Mrs.}} {{OTHER_NAME|Anju Devi}}
+DOB : {{DOB|28/12/2002}}
+Address : {{ADDRESS|Qr. No. 118, Road 3, Kankarbagh, Patna-800000, Bihar}}
+Gender : {{GENDER|M}}
+
+DECLARATION
+Everything stated here is correct as far as I know.
+Date :                                    Signature
+Place : {{ADDRESS|Patna}}                             {{NAME|Aman Raj}}

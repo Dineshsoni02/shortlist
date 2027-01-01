@@ -1,0 +1,35 @@
+{
+ "roles": [
+  {
+   "title": "Credit Officer",
+   "company": "Lakshmi Sagar Small Finance Ltd",
+   "start": "01-Jul-2019",
+   "end": "Present"
+  },
+  {
+   "title": "Clerk cum Cashier",
+   "company": "Cholan Cooperative Urban Bank",
+   "start": "14-Nov-2012",
+   "end": "28-Jun-2019"
+  }
+ ],
+ "education": [
+  {
+   "degree": "B.Com. (CA)",
+   "institution": "Kaveri Arts College",
+   "year": "April 2012"
+  },
+  {
+   "degree": "JAIIB",
+   "institution": "Indian banking institute",
+   "year": "2015"
+  }
+ ],
+ "skills": [
+  "Credit appraisal",
+  "Gold loan",
+  "KYC / AML",
+  "Finacle",
+  "Tamil typing (Higher)"
+ ]
+}

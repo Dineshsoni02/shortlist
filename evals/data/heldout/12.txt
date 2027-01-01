@@ -1,45 +1,39 @@
-CHEF DE PARTIE
-{{NAME|Basil Kurian}}
-{{PHONE|Ph: 95000 00 284}}
-{{EMAIL|basil.cooks@example.com}}
-Insta: {{URL|@basil.cooks.example}}
+ADV. {{NAME|NOMVULA PRECIOUS DLAMINI}}
+Attorney and Notary
 
-Kitchens I have stood in
--------------------------
-Chef de Partie, Italian section
-Olio & Iron, Bengaluru
-since Mar '22
-Handmade pasta, 140 covers on a Saturday. Put a holy basil pesto on the menu that outsells the classic one.
+{{NAME|Nomvula Dlamini}} is a commercial attorney with fourteen years in practice. {{GENDER|She}} advises mining
+and transport clients on contracts, labour disputes and regulatory approvals, and {{GENDER|she}} has
+appeared in more than sixty arbitrations. Colleagues describe {{GENDER|her}} as precise and unhurried.
 
-Commis I
-Backwater Grand Resort, Alappuzha
-Jul '19 to Feb '22
-Seafood and breakfast. Basil, curry leaf and pandan grown in a kitchen garden I started.
+Since 2017 {{GENDER|Ms}} {{NAME|Dlamini}} has been a Partner at Van Wyk Mokoena Attorneys in Johannesburg, where
+{{GENDER|she}} leads a team of six. {{GENDER|Her}} work there includes the sale of a R400 million coal
+terminal and a long-running dispute over the Justice Park rail siding.
 
-Commis II
-Backwater Grand Resort, Alappuzha
-Aug '18 to Jun '19
+From 2013 to 2017 {{GENDER|she}} was a Senior Associate at Hlatshwayo Legal Inc., and before that
+{{GENDER|she}} served articles as a Candidate Attorney at Price Fourie & Associates from 2011 to 2013.
 
-Trainee Cook
-MV Kadalamma, coastal cruise
-Nov '17 to Jul '18
-Galley work, 220 passengers, rough seas included.
+{{GENDER|She}} took a six-month break in 2017 after the birth of {{GENDER|her}} {{MARITAL|son}}, {{OTHER_NAME|Thando}}.
 
-Training
--------------------------
-Craft Course in Food Production, Vembanad Food Craft Institute, 2017
-FSSAI food safety supervisor, 2021
+Education
+LLB, University of the Highveld, 2010
+LLM (Commercial Law), Cape Meridian University, 2015
 
-Strong at
--------------------------
-Fresh pasta
-Sauces
-Butchery (fish)
-Menu costing
-HACCP
+Admissions
+Admitted as an attorney of the High Court, 2013
+Admitted as a notary, 2016
 
-Notes
--------------------------
-Left handed. Own knives. Night shifts are fine. Notice period one month.
-Head Chef {{OTHER_NAME|Lorenzo Batti}} will vouch: "{{NAME|Basil}} tastes everything twice."
-Home: {{ADDRESS|Kaduthuruthy, Kottayam Dt.}}   Born: {{DOB|Dec 9, 1997}}
+Publications
+{{NAME|Dlamini, N.P.}} and {{OTHER_NAME|Botha, H.}}, "Good faith in supply contracts", Highveld Law Review, 2019
+
+Memberships
+Black Lawyers' Forum; Johannesburg Chamber of Mediators
+
+Languages
+isiZulu, English, Afrikaans, Sesotho
+
+Personal
+{{NATIONALITY|South African}} citizen, {{NATIONALITY|Zulu}}. Lives in {{ADDRESS|Midrand}} with {{GENDER|her}} {{MARITAL|husband}} {{OTHER_NAME|Sipho}}.
+
+Contact
+{{PHONE|+27 71 000 0295}}
+{{EMAIL|nomvula.dlamini@vwm.example}}

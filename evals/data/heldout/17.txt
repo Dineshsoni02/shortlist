@@ -1,37 +1,45 @@
-{{NAME|Syeda Fatima Zehra Naqvi}}
-M.Pharm | Registered Pharmacist
-{{ADDRESS|Kashmiri Mohalla, Lucknow 226000}} — {{EMAIL|fz.naqvi@example.in}} — {{PHONE|+91 522 000 3310}}
+BIO DATA
 
-PROFESSIONAL SYNOPSIS
-Hospital and retail pharmacist, 7 years. Strong on dispensing accuracy, narcotics records and patient counselling in Urdu, Hindi and English.
+NAME : {{NAME|MOHD. IRFAN QURESHI}}
+{{GENDER|FATHER}} NAME : LATE {{OTHER_NAME|MOHD. YUSUF QURESHI}}
+D.O.B : {{DOB|01.07.1983}}
+AGE : {{AGE|42}} YRS
+RELIGION : {{NATIONALITY|ISLAM}}
+CASTE : {{NATIONALITY|QURESHI (OBC)}}
+NATIONALITY : {{NATIONALITY|INDIAN}}
+MARITAL STATUS : {{MARITAL|MARRIED}}
+CHILDREN : {{MARITAL|4}}
+MOBILE : {{PHONE|9000000452}}
+PERMANENT ADDRESS : {{ADDRESS|H.NO. 112/6, MOHALLA KASSABAN, CHOWK, LUCKNOW}}
+PRESENT ADDRESS : {{ADDRESS|ROOM NO 5, GALI NO 3, ZAKIR NAGAR, NEW DELHI}}
 
-WORK HISTORY
-Chief Pharmacist — Gomti Riverside Hospital — June, 2021 to Present
-   Leads a round-the-clock pharmacy with 16 staff.
-   Dispensing errors fell by half after a two-person check was introduced.
-   Chairs the antibiotic stewardship group.
-Pharmacist — Gomti Riverside Hospital — August, 2018 to May, 2021
-   Unit dose system for 210 beds.
-Trainee Pharmacist — Shifa Medicos — January, 2018 to July, 2018
-   Counter sales, schedule H register, cold chain log.
+POST APPLIED FOR : TANDOOR COOK / MUGHLAI CHEF
 
-EDUCATION
-M.Pharm (Pharmaceutics) — Awadh Institute of Pharmacy — 2017
-B.Pharm — Awadh Institute of Pharmacy — 2015
-Intermediate — Karamat Hussain {{GENDER|Girls}} College — 2011
+QUALIFICATION : 8TH PASS FROM ISLAMIA JUNIOR SCHOOL, YEAR 1997
 
-COMPETENCIES
-Dispensing • Inventory control • Cold chain management • Pharmacovigilance • Marg ERP
+TOTAL EXPERIENCE : 22 YEARS
 
-AWARDS
-Fatima Memorial Gold Medal for the highest marks in pharmaceutics, 2017.
-Zehra Trust travel grant, 2016.
+HOTEL NAME                     POST              YEAR
+SHAHI DASTARKHWAN, LUCKNOW     HELPER            2003 TO 2007
+HOTEL CLARION PEARL, JAIPUR    COMMI 2           2007 TO 2012
+AL BARAKA KITCHEN, RIYADH      TANDOOR COOK      2013 TO 2019
+NAWAB SAHAB CATERERS, DELHI    HEAD COOK         2019 TO TILL NOW
 
-PERSONAL DATA
-{{GENDER|D/o}}: {{OTHER_NAME|Syed Hasan Abbas Naqvi}}
-DOB: {{DOB|30 September, 1994}}
-Faith: {{NATIONALITY|Shia Muslim}}
-Civil status: {{MARITAL|engaged}}
+ITEMS I CAN MAKE
+GALAWATI KEBAB
+BIRYANI
+NIHARI
+RUMALI ROTI
+ALL TYPE TANDOOR BREAD
 
-NOTE FROM THE MEDICAL DIRECTOR
-"{{GENDER|Madam}} {{NAME|Fatima}} runs the quietest and safest counter in the building. Patients ask for {{GENDER|her}} by name." (Dr. {{OTHER_NAME|Pradeep Nigam}})
+OTHER DETAIL
+I have pasport. I can go to gulf country also. I am not take leave without information. In marriage
+season I am cook for 2000 person party with team of 15 boys. Salary as per your hotel rule.
+
+LANGUAGE : HINDI, URDU, LITTLE ARABIC
+
+KNOWN PERSON
+{{OTHER_NAME|ASLAM BHAI}} (NAWAB SAHAB CATERERS) {{PHONE|9000000453}}
+
+DATE :
+SIGNATURE : {{NAME|IRFAN}}

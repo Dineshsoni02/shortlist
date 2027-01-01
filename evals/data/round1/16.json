@@ -1,0 +1,41 @@
+{
+ "roles": [
+  {
+   "title": "Electrician Helper",
+   "company": "Thar Solar EPC Co.",
+   "start": "Feb 2013",
+   "end": "Aug 2016"
+  },
+  {
+   "title": "Electrician",
+   "company": "Karni Mata Cement Works",
+   "start": "Sep 2016",
+   "end": "Dec 2021"
+  },
+  {
+   "title": "Maintenance Electrician",
+   "company": "Desert Rose Hotel",
+   "start": "Jan 2022",
+   "end": "present"
+  }
+ ],
+ "education": [
+  {
+   "degree": "10th",
+   "institution": "RBSE Ajmer",
+   "year": "2009"
+  },
+  {
+   "degree": "ITI Electrician",
+   "institution": "Marudhar Private ITI",
+   "year": "2012"
+  }
+ ],
+ "skills": [
+  "House wiring",
+  "motor winding",
+  "panel fitting",
+  "DG set operation",
+  "solar panel cleaning and fitting"
+ ]
+}

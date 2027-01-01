@@ -1,0 +1,35 @@
+{
+ "roles": [
+  {
+   "title": "Staff Nurse, Medical ICU",
+   "company": "St. Alphonsa Lakeside Hospital",
+   "start": "03/06/2020",
+   "end": "till date"
+  },
+  {
+   "title": "Staff Nurse, Female Medical Ward",
+   "company": "Karunya Mission Hospital",
+   "start": "10/07/2017",
+   "end": "30/04/2020"
+  }
+ ],
+ "education": [
+  {
+   "degree": "B.Sc Nursing",
+   "institution": "Bethel Hill College of Nursing",
+   "year": "2017"
+  },
+  {
+   "degree": "Plus Two",
+   "institution": "Mar Ivanos Higher Secondary School",
+   "year": "2012"
+  }
+ ],
+ "skills": [
+  "Ventilator care",
+  "Arterial blood gas sampling",
+  "Central line dressing",
+  "Triage",
+  "Infusion pumps"
+ ]
+}

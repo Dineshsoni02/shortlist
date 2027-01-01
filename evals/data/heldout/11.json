@@ -1,42 +1,36 @@
 {
  "roles": [
   {
-   "title": "Senior Programme Manager",
-   "company": "Harmattan Power Holdings",
-   "start": "Q2 2019",
-   "end": "to date"
+   "title": "Senior Site Engineer",
+   "company": "Burj Al Waha Contracting LLC",
+   "start": "Feb-2020",
+   "end": "Till now"
   },
   {
-   "title": "Project Manager",
-   "company": "Deccan Tower Services",
-   "start": "Q3 2014",
-   "end": "Q1 2019"
+   "title": "Site Engineer",
+   "company": "Gulf Falcon Construction Co. WLL",
+   "start": "Nov-2016",
+   "end": "Jan-2020"
   },
   {
-   "title": "Project Engineer",
-   "company": "Lagoon Waterworks Consortium",
-   "start": "Q1 2010",
-   "end": "Q2 2014"
+   "title": "Junior Civil Engineer",
+   "company": "Delta Nile for Engineering Works",
+   "start": "Aug-2013",
+   "end": "Oct-2016"
   }
  ],
  "education": [
   {
-   "degree": "MBA",
-   "institution": "Osun Crest Business School",
-   "year": "2014"
-  },
-  {
-   "degree": "B.Eng. Electrical Engineering",
-   "institution": "University of Idanre",
-   "year": "2009"
+   "degree": "B.Sc. Civil Engineering",
+   "institution": "Delta Coast University",
+   "year": "2013"
   }
  ],
  "skills": [
+  "AutoCAD",
   "Primavera P6",
+  "Revit",
   "MS Project",
-  "FIDIC contracts",
-  "Earned value",
-  "Stakeholder engagement",
-  "Conflict resolution"
+  "Quantity surveying"
  ]
 }

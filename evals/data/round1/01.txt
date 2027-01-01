@@ -1,0 +1,37 @@
+{{NAME|K. Senthamarai Selvan}}
+Backend Engineer  |  {{ADDRESS|Tiruchirappalli}}  |  {{PHONE|+91 90000 00417}}  |  {{EMAIL|selvan.k@example.com}}
+{{URL|github.com/selvan-codes-example}}  |  {{URL|linkedin.com/in/ksenthamaraiselvan-example}}
+
+ABOUT
+Engineer with 6 years of building billing and ledger services. Likes boring technology, small pull requests and postmortems without blame.
+
+WHERE I HAVE WORKED
+
+Neerodai Software Pvt Ltd, Chennai
+Senior Backend Engineer                                   Aug 2022 – Present
+• Split a 14 year old billing monolith into five services; nightly close went from 6 hours to 48 minutes.
+• Wrote the idempotency layer now used by every team that touches money.
+• On-call lead for the Madurai and Pune offices.
+
+Pazhamudir Labs
+Backend Engineer                                          Jun 2019 – Jul 2022
+• Built reconciliation jobs in Python that compared 9000000000 ledger rows a quarter.
+• Moved cron scripts into Airflow, with alerts that say what to do next.
+
+Pazhamudir Labs
+Engineering Intern                                        Jan 2019 – May 2019
+• Internal tool for searching invoices, still in use.
+
+EDUCATION
+B.E. Computer Science and Engineering, Kollidam College of Engineering, 2019 (CGPA 8.1)
+
+SKILLS
+Languages: Python, Go, SQL
+Data: PostgreSQL, Redis, Kafka
+Tooling: Docker, Terraform, Airflow
+
+TALKS
+"Money is not a float", Chennai backend meetup, 2023. The organisers introduced {{NAME|Selvan}} as "the person who reads the ledger for fun".
+
+OPEN SOURCE
+Maintainer of paisa-lint. Release notes are signed {{NAME|KSS}}.

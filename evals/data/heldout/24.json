@@ -1,42 +1,37 @@
 {
  "roles": [
   {
-   "title": "Principal Architect",
-   "company": "Daruwalla Draws",
-   "start": "2017",
-   "end": "ongoing"
+   "title": "Logistics Coordinator",
+   "company": "Buckeye Freight Partners",
+   "start": "April 2021",
+   "end": "Present"
   },
   {
-   "title": "Project Architect",
-   "company": "Studio Kamaan",
-   "start": "2012",
-   "end": "2017"
+   "title": "Supply Chain Assistant",
+   "company": "Open Harbor Relief",
+   "start": "January 2019",
+   "end": "March 2021"
   },
   {
-   "title": "Junior Architect",
-   "company": "Patwardhan Associates",
-   "start": "2010",
-   "end": "2012"
+   "title": "Warehouse Associate",
+   "company": "Christian Brothers Plumbing Supply",
+   "start": "June 2017",
+   "end": "December 2018"
   }
  ],
  "education": [
   {
-   "degree": "B.Arch",
-   "institution": "Sabarmati School of Architecture",
-   "year": "2010"
-  },
-  {
-   "degree": "Certificate in Building Conservation",
-   "institution": "Lime Centre Hampi",
-   "year": "2014"
+   "degree": "Bachelor of Science in Supply Chain Management",
+   "institution": "Miami Valley State University",
+   "year": "2018"
   }
  ],
  "skills": [
-  "Rhino",
-  "Revit",
-  "AutoCAD",
-  "SketchUp",
-  "lime plaster",
-  "hand drafting"
+  "Freight planning",
+  "Carrier negotiation",
+  "Inventory control",
+  "SAP",
+  "Forklift operation",
+  "Customs documents"
  ]
 }

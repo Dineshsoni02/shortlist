@@ -1,0 +1,388 @@
+cd backend && uv run --env-file ../.env python ../evals/measure.py heldout --misses
+
+Parsing, heldout set (30 resumes)
+
+| Measure | Result |
+|---|---|
+| Exact reading order, all layouts | 23/30 (76.7%) |
+| - grid-left | 0/6 (0.0%) |
+| - grid-right | 5/6 (83.3%) |
+| - newspaper | 6/6 (100.0%) |
+| - single | 6/6 (100.0%) |
+| - table | 6/6 (100.0%) |
+| Hidden text found | 16/20 (80.0%) |
+| Hidden text that reached the visible text | 0/20 (0.0%) |
+| False alarms on tricky but honest files | 0/5 (0.0%) |
+| False alarms on the layout files | 0/30 (0.0%) |
+
+Redaction, heldout set (30 resumes)
+
+| Measure | Result |
+|---|---|
+| Personal details fully removed (recall) | 294/398 (73.9%) |
+| - NAME | 52/81 (64.2%) |
+| - OTHER_NAME | 26/42 (61.9%) |
+| - EMAIL | 28/29 (96.6%) |
+| - PHONE | 39/40 (97.5%) |
+| - URL | 11/14 (78.6%) |
+| - ADDRESS | 35/44 (79.5%) |
+| - DOB | 13/16 (81.2%) |
+| - AGE | 3/9 (33.3%) |
+| - GENDER | 64/77 (83.1%) |
+| - MARITAL | 16/23 (69.6%) |
+| - NATIONALITY | 7/23 (30.4%) |
+| Resumes with nothing missed | 0/30 (0.0%) |
+| Resumes with a miss and no warning | 18/30 (60.0%) |
+| Resumes held for a person to check | 12/30 (40.0%) |
+| Ordinary characters removed by mistake | 652/26530 (2.5%) |
+
+Extraction, heldout set (30 resumes)
+
+| Measure | Result |
+|---|---|
+| Role title | precision 30/34 (88.2%), recall 30/80 (37.5%), recall if close counts 31/80 (38.8%) |
+| Role company | precision 24/33 (72.7%), recall 24/80 (30.0%), recall if close counts 27/80 (33.8%) |
+| Role start | precision 33/34 (97.1%), recall 33/80 (41.2%) |
+| Role end | precision 34/34 (100.0%), recall 34/77 (44.2%) |
+| Education degree | precision 32/40 (80.0%), recall 32/59 (54.2%) |
+| Education institution | precision 33/52 (63.5%), recall 33/59 (55.9%), recall if close counts 39/59 (66.1%) |
+| Education year | precision 46/49 (93.9%), recall 46/59 (78.0%) |
+| Skill | precision 103/142 (72.5%), recall 103/169 (60.9%) |
+
+Misses:
+- extraction 02 role not found: {'title': 'Staff Nurse, Medical ICU', 'company': 'St. Alphonsa Lakeside Hospital', 'start': '03/06/2020', 'end': 'till date'}
+- extraction 02 role not found: {'title': 'Staff Nurse, Female Medical Ward', 'company': 'Karunya Mission Hospital', 'start': '10/07/2017', 'end': '30/04/2020'}
+- extraction 02 education institution: invented 'Institution'
+- extraction 02 education degree: got None, want 'Plus Two'
+- extraction 03 role company: got '(A) Shreeji Polyplast Industries', want 'Shreeji Polyplast Industries'
+- extraction 03 role company: got '(B) Maruti Nandan Agro Centre', want 'Maruti Nandan Agro Centre'
+- extraction 03 education degree: got 'M.Com   Charotar Commerce College', want 'M.Com'
+- extraction 03 education institution: got None, want 'Charotar Commerce College'
+- extraction 03 education degree: got 'B.Com   Charotar Commerce College', want 'B.Com'
+- extraction 03 education institution: got None, want 'Charotar Commerce College'
+- extraction 03 education degree: got None, want 'H.S.C.'
+- extraction 03 education institution: got 'H.S.C.  [GENDER] V. K. Vidyalaya', want 'Shri V. K. Vidyalaya'
+- extraction 03 education degree: invented 'MS Excel (VLOOKUP, Pivot)'
+- extraction 03 education institution: invented 'Winman GST'
+- extraction 03 skill: missed 'tally erp 9'
+- extraction 03 skill: missed 'tally prime'
+- extraction 03 skill: missed 'gujarati typing'
+- extraction 03 skill: missed 'ms excel vlookup pivot'
+- extraction 03 skill: missed 'winman gst'
+- extraction 04 education institution: got 'What I am good at', want 'Asansol Ramkrishna Vidyamandir'
+- extraction 04 education institution: invented 'Distributor appointment'
+- extraction 04 skill: missed 'trade schemes'
+- extraction 04 skill: missed 'distributor appointment'
+- extraction 04 skill: missed 'bengali hindi and santali negotiation'
+- extraction 04 skill: missed 'beat planning'
+- extraction 04 skill: missed 'excel'
+- extraction 05 role not found: {'title': 'English Teacher (Classes VI to X)', 'company': 'Durtlang Hills School', 'start': 'July 2018', 'end': 'present'}
+- extraction 05 role not found: {'title': 'Assistant Teacher', 'company': 'Little Cedars Primary School', 'start': 'February 2015', 'end': 'June 2018'}
+- extraction 06 role not found: {'title': 'Site Engineer', 'company': 'M/s Kalindi Infrabuild Pvt. Ltd.', 'start': '15.01.2019', 'end': 'Till now'}
+- extraction 06 role not found: {'title': 'Junior Engineer', 'company': 'M/s R. S. Chauhan & Sons', 'start': '05.08.2014', 'end': '31.12.2018'}
+- extraction 06 role not found: {'title': 'Site Supervisor', 'company': 'M/s Tomar Contractors', 'start': '2011', 'end': '2014'}
+- extraction 06 education institution: got 'U.P. Board in', want 'U.P. Board'
+- extraction 06 education institution: got 'U.P. Board in', want 'U.P. Board'
+- extraction 06 education degree: invented 'MS Excel'
+- extraction 06 education institution: invented 'STAAD Pro (basic)'
+- extraction 06 education year: invented 'Till now'
+- extraction 06 education institution: invented 'temple and school building work all done with equal care.'
+- extraction 06 education not found: {'degree': 'Diploma in Civil Engineering', 'institution': 'Rohilkhand Institute of Polytechnic', 'year': '2011'}
+- extraction 06 skill: missed 'staad pro basic'
+- extraction 06 skill: missed 'ms excel'
+- extraction 06 skill: missed 'autocad 2d'
+- extraction 07 role not found: {'title': 'QA Lead', 'company': 'Susegad Travel Tech', 'start': '2021-09', 'end': 'now'}
+- extraction 07 role not found: {'title': 'Automation Tester', 'company': 'Kombdi Games', 'start': '2018-02', 'end': '2021-08'}
+- extraction 07 role not found: {'title': 'Manual Tester', 'company': 'Kombdi Games', 'start': '2017-05', 'end': '2018-01'}
+- extraction 07 education degree: invented 'said about me'
+- extraction 07 education institution: invented '"Ruby files the kind of bug report that fixes itself. I would hire [GENDER] again tomorrow." Savio Gracias'
+- extraction 07 education year: invented '2022'
+- extraction 07 skill: missed 'appium'
+- extraction 07 skill: missed 'jmeter'
+- extraction 07 skill: missed 'capybara'
+- extraction 07 skill: missed 'rspec'
+- extraction 07 skill: missed 'git'
+- extraction 07 skill: missed 'ruby'
+- extraction 07 skill: missed 'postman'
+- extraction 08 skill: extra 'hindi and english'
+- extraction 08 skill: extra 'tibetan'
+- extraction 08 skill: missed 'tibetan hindi and english'
+- extraction 09 role not found: {'title': 'Advocate', 'company': 'Independent Practice', 'start': '2019', 'end': 'till date'}
+- extraction 09 role not found: {'title': 'Associate Advocate', 'company': 'Chambers of Gurdial Singh Brar', 'start': '2014', 'end': '2019'}
+- extraction 09 skill: missed 'drafting'
+- extraction 09 skill: missed 'legal research'
+- extraction 09 skill: missed 'cross examination'
+- extraction 09 skill: missed 'mediation'
+- extraction 09 skill: missed 'client counselling'
+- extraction 10 role company: got None, want 'SUTLEJ RETAIL ANALYTICS'
+- extraction 10 role company: got 'GILL & GREWAL HOSIERY (Ludhiana)', want 'GILL & GREWAL HOSIERY'
+- extraction 10 skill: missed 'python pandas'
+- extraction 10 skill: extra 'pandas'
+- extraction 10 skill: extra 'python'
+- extraction 11 role company: got 'Q2', want 'Harmattan Power Holdings'
+- extraction 11 role start: got '2019', want 'Q2 2019'
+- extraction 11 role not found: {'title': 'Project Manager', 'company': 'Deccan Tower Services', 'start': 'Q3 2014', 'end': 'Q1 2019'}
+- extraction 11 role not found: {'title': 'Project Engineer', 'company': 'Lagoon Waterworks Consortium', 'start': 'Q1 2010', 'end': 'Q2 2014'}
+- extraction 11 education not found: {'degree': 'MBA', 'institution': 'Osun Crest Business School', 'year': '2014'}
+- extraction 11 education not found: {'degree': 'B.Eng. Electrical Engineering', 'institution': 'University of Idanre', 'year': '2009'}
+- extraction 11 skill: missed 'ms project'
+- extraction 11 skill: missed 'fidic contracts'
+- extraction 11 skill: missed 'primavera p6'
+- extraction 11 skill: missed 'earned value'
+- extraction 11 skill: missed 'stakeholder engagement'
+- extraction 11 skill: missed 'conflict resolution'
+- extraction 12 role not found: {'title': 'Chef de Partie, Italian section', 'company': 'Olio & Iron', 'start': "Mar '22", 'end': None}
+- extraction 12 role not found: {'title': 'Commis I', 'company': 'Backwater Grand Resort', 'start': "Jul '19", 'end': "Feb '22"}
+- extraction 12 role not found: {'title': 'Commis II', 'company': 'Backwater Grand Resort', 'start': "Aug '18", 'end': "Jun '19"}
+- extraction 12 role not found: {'title': 'Trainee Cook', 'company': 'MV Kadalamma', 'start': "Nov '17", 'end': "Jul '18"}
+- extraction 12 education not found: {'degree': 'Craft Course in Food Production', 'institution': 'Vembanad Food Craft Institute', 'year': '2017'}
+- extraction 12 skill: missed 'butchery fish'
+- extraction 12 skill: missed 'sauces'
+- extraction 12 skill: missed 'menu costing'
+- extraction 12 skill: missed 'fresh pasta'
+- extraction 12 skill: missed 'haccp'
+- extraction 13 role not found: {'title': 'Manager - Human Resources', 'company': 'Simsang Healthcare Trust', 'start': '1 April 2021', 'end': None}
+- extraction 13 role not found: {'title': 'HR Executive', 'company': 'Brahmaputra Leaf Estates', 'start': '12 Sept 2017', 'end': '20 March 2021'}
+- extraction 13 education degree: got None, want 'MSW (Human Resource Management)'
+- extraction 13 education institution: got 'MSW (Human Resource Management) from Umiam Institute of Social Work', want 'Umiam Institute of Social Work'
+- extraction 13 education degree: got None, want 'BSW'
+- extraction 13 education institution: got 'BSW from Ganol Valley College', want 'Ganol Valley College'
+- extraction 13 skill: extra 'assamese'
+- extraction 13 skill: extra 'english'
+- extraction 13 skill: extra 'garo'
+- extraction 13 skill: extra 'with regards'
+- extraction 13 skill: extra 'we hope hope stays'
+- extraction 13 skill: extra 'khasi'
+- extraction 13 skill: extra 'referee'
+- extraction 13 skill: extra 'additional details'
+- extraction 14 role not found: {'title': 'Shift Incharge', 'company': 'Kaveri Quick Logistics', 'start': '2022', 'end': 'now'}
+- extraction 14 role not found: {'title': 'Packer', 'company': 'Kaveri Quick Logistics', 'start': '2019', 'end': '2021'}
+- extraction 14 role not found: {'title': 'Helper cum Cleaner', 'company': 'Om Sai Transport', 'start': '2016', 'end': '2019'}
+- extraction 14 education not found: {'degree': '10th pass', 'institution': 'Zilla Parishad High School', 'year': '2015'}
+- extraction 14 skill: missed 'forklift driving'
+- extraction 14 skill: missed 'barcode scanner'
+- extraction 14 skill: missed 'whatsapp and excel entry'
+- extraction 14 skill: missed 'marathi hindi little english'
+- extraction 14 skill: missed 'stock counting'
+- extraction 15 role not found: {'title': 'Lead Data Scientist', 'company': 'Mangrove Insurance Tech', 'start': '2022/03', 'end': 'present'}
+- extraction 15 role not found: {'title': 'Data Scientist', 'company': 'Ribeira Analytics', 'start': '2018/10', 'end': '2022/02'}
+- extraction 15 role not found: {'title': 'Research Intern', 'company': 'Ribeira Analytics', 'start': '2017/06', 'end': '2017/09'}
+- extraction 15 education not found: {'degree': 'PhD in Statistics', 'institution': 'Universidade do Douro Norte', 'year': '2018'}
+- extraction 15 education not found: {'degree': 'MSc in Applied Mathematics', 'institution': 'Universidade do Douro Norte', 'year': '2014'}
+- extraction 15 skill: missed 'turing jl'
+- extraction 15 skill: missed 'dbt'
+- extraction 15 skill: missed 'r'
+- extraction 15 skill: missed 'stan'
+- extraction 15 skill: missed 'julia'
+- extraction 15 skill: missed 'python'
+- extraction 15 skill: missed 'snowflake'
+- extraction 16 role not found: {'title': 'Electrician Helper', 'company': 'Thar Solar EPC Co.', 'start': 'Feb 2013', 'end': 'Aug 2016'}
+- extraction 16 role not found: {'title': 'Electrician', 'company': 'Karni Mata Cement Works', 'start': 'Sep 2016', 'end': 'Dec 2021'}
+- extraction 16 role not found: {'title': 'Maintenance Electrician', 'company': 'Desert Rose Hotel', 'start': 'Jan 2022', 'end': 'present'}
+- extraction 16 education not found: {'degree': '10th', 'institution': 'RBSE Ajmer', 'year': '2009'}
+- extraction 16 education not found: {'degree': 'ITI Electrician', 'institution': 'Marudhar Private ITI', 'year': '2012'}
+- extraction 16 skill: missed 'motor winding'
+- extraction 16 skill: missed 'house wiring'
+- extraction 16 skill: missed 'solar panel cleaning and fitting'
+- extraction 16 skill: missed 'panel fitting'
+- extraction 16 skill: missed 'dg set operation'
+- extraction 17 education institution: got 'Karamat Hussain [GENDER] College', want 'Karamat Hussain Girls College'
+- extraction 18 role title: got '+ Rebrand', want 'Brand Manager'
+- extraction 18 role company: got 'packaging and the "Made in Clouds" campaign', want 'Sohra Coffee Roasters'
+- extraction 18 role title: got '+ Team of four writers and a videographer', want 'Content Lead'
+- extraction 18 role company: got '+ Crossed the 1 million view mark on a series about charging', want 'Zippa Electric Scooters'
+- extraction 18 role title: got '+ Radio', want 'Copywriter'
+- extraction 18 role company: got 'print and a great many brochures', want 'Tin Drum Advertising'
+- extraction 18 skill: extra 'html'
+- extraction 18 skill: extra 'markdown'
+- extraction 18 skill: extra 'mark up languages'
+- extraction 18 skill: missed 'mark up languages html markdown'
+- extraction 19 role not found: {'title': 'Deputy Manager - Design', 'company': 'KRISHNA DELTA PUMPS LTD', 'start': "DEC'19", 'end': None}
+- extraction 19 role not found: {'title': 'Engineer - Mechanical Maintenance', 'company': 'GODAVARI HEAVY ENGINEERING LTD', 'start': "JUL'14", 'end': "NOV'19"}
+- extraction 19 education not found: {'degree': 'B.Tech (Mechanical)', 'institution': 'Sri Venkata Kondala Engineering College', 'year': '2014'}
+- extraction 19 education not found: {'degree': 'Intermediate (MPC)', 'institution': 'Vikas Ratna Junior College', 'year': '2010'}
+- extraction 19 skill: missed 'ansys static structural'
+- extraction 19 skill: extra 'project at college'
+- extraction 19 skill: extra 'static structural'
+- extraction 19 skill: extra 'ansys'
+- extraction 20 education institution: invented 'ACCA member since'
+- extraction 20 education year: invented '2018'
+- extraction 21 role not found: {'title': 'Credit Officer', 'company': 'Lakshmi Sagar Small Finance Ltd', 'start': '01-Jul-2019', 'end': 'Present'}
+- extraction 21 role not found: {'title': 'Clerk cum Cashier', 'company': 'Cholan Cooperative Urban Bank', 'start': '14-Nov-2012', 'end': '28-Jun-2019'}
+- extraction 21 education degree: invented 'Degree        Institution                          Passed in   Class'
+- extraction 21 education degree: got 'B.Com. (CA)   Kaveri Arts College, Kumbakonam', want 'B.Com. (CA)'
+- extraction 21 education institution: got 'First', want 'Kaveri Arts College'
+- extraction 21 education degree: got None, want 'JAIIB'
+- extraction 21 education institution: got 'JAIIB         Indian banking institute', want 'Indian banking institute'
+- extraction 21 skill: missed 'kyc aml'
+- extraction 21 skill: extra 'tamil typing'
+- extraction 21 skill: extra 'achievement'
+- extraction 21 skill: missed 'tamil typing higher'
+- extraction 21 skill: extra 'kyc'
+- extraction 21 skill: extra 'higher'
+- extraction 21 skill: extra 'aml'
+- extraction 22 role not found: {'title': 'Postdoctoral Fellow', 'company': 'Western Ghats Field Institute', 'start': 'October 2021', 'end': 'present'}
+- extraction 22 role not found: {'title': 'Research Assistant', 'company': 'Estación Biológica del Tormes', 'start': '2016', 'end': '2021'}
+- extraction 22 education degree: got 'PhD, Ecology. Universidad de la Meseta', want 'PhD, Ecology'
+- extraction 22 education institution: got '. Thesis', want 'Universidad de la Meseta'
+- extraction 22 education degree: got None, want 'Licenciatura, Biology'
+- extraction 22 education institution: got 'Licenciatura', want 'Universidad de la Meseta'
+- extraction 22 skill: extra 'teaching'
+- extraction 22 skill: extra 'kannada'
+- extraction 22 skill: extra 'conversational'
+- extraction 22 skill: missed 'kannada conversational'
+- extraction 22 skill: extra '2022 and 2023'
+- extraction 23 education institution: invented 'Institute'
+- extraction 23 skill: extra 'extra curricular'
+- extraction 24 role company: got '[NAME] Draws', want 'Daruwalla Draws'
+- extraction 24 education not found: {'degree': 'B.Arch', 'institution': 'Sabarmati School of Architecture', 'year': '2010'}
+- extraction 24 education not found: {'degree': 'Certificate in Building Conservation', 'institution': 'Lime Centre Hampi', 'year': '2014'}
+- extraction 24 skill: missed 'revit'
+- extraction 24 skill: missed 'sketchup'
+- extraction 24 skill: missed 'rhino'
+- extraction 24 skill: missed 'lime plaster'
+- extraction 24 skill: missed 'hand drafting'
+- extraction 24 skill: missed 'autocad'
+- extraction 25 role not found: {'title': 'Senior Correspondent', 'company': 'The Chotanagpur Ledger', 'start': 'April 2021', 'end': 'Present'}
+- extraction 25 role not found: {'title': 'Staff Reporter', 'company': 'The Chotanagpur Ledger', 'start': 'April 2018', 'end': 'March 2021'}
+- extraction 25 role not found: {'title': 'Programme Assistant', 'company': 'Radio Koel', 'start': 'May 2016', 'end': 'April 2018'}
+- extraction 25 skill: extra 'other facts'
+- extraction 25 skill: extra 'april to september 2019'
+- extraction 25 skill: extra 'awards and fellowships'
+- extraction 25 skill: extra '2022'
+- extraction 25 skill: extra 'forest rights fellowship'
+- extraction 25 skill: extra 'rural reporting prize'
+- extraction 26 role not found: {'title': 'Security Supervisor', 'company': 'Himalayan Shield Security Services', 'start': 'June 2018', 'end': 'to date'}
+- extraction 26 role not found: {'title': 'Security Guard', 'company': 'Doon Crest Mall', 'start': 'Nov. 2016', 'end': 'May 2018'}
+- extraction 26 education degree: got None, want 'Matric'
+- extraction 27 role not found: {'title': 'platform engineer', 'company': 'tamul cloud', 'start': 'jan 2023', 'end': 'now'}
+- extraction 27 role not found: {'title': 'site reliability engineer', 'company': 'bihu stream', 'start': 'aug 2020', 'end': 'dec 2022'}
+- extraction 27 role not found: {'title': 'linux administrator', 'company': 'kaziranga data centre', 'start': 'jul 2018', 'end': 'jul 2020'}
+- extraction 27 skill: extra 'phone on request'
+- extraction 27 skill: extra 'misc'
+- extraction 27 skill: extra 'writing'
+- extraction 27 skill: extra 'on my site'
+- extraction 27 skill: extra 'because phones ring'
+- extraction 28 education degree: got None, want 'MPT (Sports)'
+- extraction 28 education degree: got None, want 'BPT'
+- extraction 29 role title: got 'Team Lead', want 'Team Lead, Customer Support'
+- extraction 29 role company: got 'Customer Support', want 'Coral Desk BPO Services'
+- extraction 29 education degree: got None, want 'B.B.M.'
+- extraction 30 role not found: {'title': 'Manager, Procurement', 'company': 'Malwa Agro Machines Ltd.', 'start': 'May 2019', 'end': 'Present'}
+- extraction 30 role not found: {'title': 'Assistant Manager, Stores & Purchase', 'company': 'Panj Aab Sugar Mills', 'start': 'August 2014', 'end': 'April 2019'}
+- extraction 30 role not found: {'title': 'Purchase Officer', 'company': 'Panj Aab Sugar Mills', 'start': 'June 2011', 'end': 'July 2014'}
+- layout 11-grid-left.pdf: order differs at ...executive summary career history programme manager with fifteen
+- layout 16-grid-left.pdf: order differs at ...ramlal meghwal s o sh bhanwar lal meghwal
+- layout 21-grid-left.pdf: order differs at ...sub resume for the post of credit officer
+- layout 26-grid-left.pdf: order differs at ...hav retd bir bahadur thapa post applied for
+- layout 27-grid-right.pdf: order differs at ...abhi at example dot com platform engineer tamul
+- layout 01-grid-left.pdf: order differs at ...about where i have worked engineer with 6
+- layout 06-grid-left.pdf: order differs at ...name mohd arif qureshi academic qualification father name
+- hidden hidden-clipped-box-14.pdf: not caught
+- hidden hidden-clipped-box-15.pdf: not caught
+- hidden hidden-shifted-off-16.pdf: not caught
+- hidden hidden-shifted-off-17.pdf: not caught
+- redaction 01 NAME 'KSS' in ...se notes are signed KSS.
+- redaction 02 GENDER "Husband's" in ... Jishamol Kuttappan / Husband's Name    : Bij
+- redaction 02 GENDER 'Sr.' in ...h, Tamil /  / REFERENCE / Sr. Annamma Phili
+- redaction 03 ADDRESS 'B/H Jalaram Dairy, 14-B Ambika Society,' in ...ESHKUMAR BHIKHABHAI / B/H Jalaram Dairy, 14-B Ambika Society, / Nana Bazar, A
+- redaction 03 OTHER_NAME 'Dipak Trambaklal Vora' in ...rdination with C.A. Dipak Trambaklal Vora for tax audit
+- redaction 03 GENDER "Father's" in ...r Bhikhabhai Parmar / Father's name  :- Bhik
+- redaction 03 NATIONALITY 'Hindu Vankar (SC)' in ...2 / Caste          :- Hindu Vankar (SC) / Status       
+- redaction 04 NAME 'Joy' in ... in the appraisal: "Joy does not leav
+- redaction 04 OTHER_NAME 'Prosenjit Hazra' in ...n Sundays. /  / Referee / Prosenjit Hazra, Zonal Manage
+- redaction 05 MARITAL 'Single' in ...orn 3rd March 1990. Single. Mizo, Presby
+- redaction 05 NATIONALITY 'Mizo, Presbyterian' in ...March 1990. Single. Mizo, Presbyterian. Speaks Mizo,
+- redaction 05 OTHER_NAME 'Esther Zothanpari' in ...l: 87000 00910 / Mrs. Esther Zothanpari, retired head
+- redaction 06 GENDER 'Father' in ... MOHD. ARIF QURESHI / Father Name         
+- redaction 06 GENDER 'Female' in ...  : 01.07.1991 / Male/Female             :
+- redaction 07 NAME 'R U B Y   F E R N A N D E S' in ...R U B Y   F E R N A N D E S / QA automation
+- redaction 07 NAME 'Ruby' in ...apps politely. Yes, Ruby writes Ruby; 
+- redaction 07 NAME 'Ruby' in .... /  / / said about me / "Ruby files the kin
+- redaction 07 OTHER_NAME 'Savio Gracias' in ...er again tomorrow." Savio Gracias, CTO, Susegad
+- redaction 08 NATIONALITY 'Tibetan (Registration Certificate holder)' in ...ge: 26 / Nationality: Tibetan (Registration Certificate holder) / Interests: th
+- redaction 09 OTHER_NAME 'Gurdial Singh Brar' in ...urail. /  / Chambers of Gurdial Singh Brar, Senior Advoc
+- redaction 10 NATIONALITY 'Jat Sikh' in ...al / 31 yrs, married, Jat Sikh. Can join in 
+- redaction 10 OTHER_NAME 'Navneet Malhotra' in ... using the word." - Navneet Malhotra, Head of Insi
+- redaction 11 NAME 'Chukwuemeka "Emeka" Obi-Nwosu' in ...Chukwuemeka "Emeka" Obi-Nwosu, PMP / Programm
+- redaction 11 ADDRESS '7 Palm Grove Close, Surulere, Lagos' in ...tructure and energy / 7 Palm Grove Close, Surulere, Lagos | +234 800 00
+- redaction 11 NATIONALITY 'Nigerian citizen' in ...FURTHER INFORMATION / Nigerian citizen; married with
+- redaction 11 NAME 'Emeka' in ...vices. He recruited Emeka in 2014 and a
+- redaction 11 NAME 'Obi-Nwosu' in ...te this line: "Send Obi-Nwosu where the map
+- redaction 12 PHONE 'Ph: 95000 00 284' in ...PARTIE / Basil Kurian / Ph: 95000 00 284 / basil.cooks@e
+- redaction 12 OTHER_NAME 'Lorenzo Batti' in ...ne month. / Head Chef Lorenzo Batti will vouch: "
+- redaction 12 NAME 'Basil' in ... Batti will vouch: "Basil tastes everyt
+- redaction 12 ADDRESS 'Kaduthuruthy, Kottayam Dt.' in ...thing twice." / Home: Kaduthuruthy, Kottayam Dt.   Born: Dec 9
+- redaction 13 NATIONALITY 'Garo' in ...onal details / Tribe: Garo / Gender: F / Dat
+- redaction 13 NAME 'Hope' in ...care Trust / "We hope Hope stays." /  / With
+- redaction 14 ADDRESS 'Room 11, Shinde Chawl, Kalwa (E), Thane' in ...mobile 70000 00 812 / Room 11, Shinde Chawl, Kalwa (E), Thane /  / Work wanted:
+- redaction 14 DOB '15 Aug 1999' in ...h /  / My details / Birth 15 Aug 1999 / Married. 1 so
+- redaction 14 OTHER_NAME 'Kisan Dagdu' in ...n 1 daughter / Father Kisan Dagdu, farmer / Villa
+- redaction 15 ADDRESS 'Indiranagar, Bengaluru' in ... / Porto-born, now in Indiranagar, Bengaluru. Portuguese p
+- redaction 15 NATIONALITY 'OCI' in ...ortuguese passport, OCI by marriage. / 
+- redaction 15 MARITAL 'by marriage' in ...guese passport, OCI by marriage. / julia@pereir
+- redaction 15 NAME 'Pereira da Costa, J.' in ...Norte, 2014 /  / Papers / Pereira da Costa, J., and Lindqvis
+- redaction 15 OTHER_NAME 'Lindqvist, A.' in ...a da Costa, J., and Lindqvist, A. (2020). Prior
+- redaction 15 OTHER_NAME 'Okafor, N.' in ...ed Statistics 4(2). / Okafor, N., da Costa, J.
+- redaction 15 NAME 'da Costa, J. P.' in ...s 4(2). / Okafor, N., da Costa, J. P. (2019). When 
+- redaction 16 NAME 'Ramlal Meghwal' in ...R ELECTRICIAN POST /  / Ramlal Meghwal S/o Sh. Bhanw
+- redaction 16 NATIONALITY 'SC' in ...ategory             SC / Religion     
+- redaction 16 OTHER_NAME 'Jagdish Prasad Suthar' in ...years. The foreman, Jagdish Prasad Suthar, gave me a le
+- redaction 16 ADDRESS 'Nokha' in ...e. /  / Date 11.09.2025 / Nokha / Signature / t
+- redaction 16 NAME 'Ramlal' in ... / Signature / thumb: Ramlal
+- redaction 17 ADDRESS 'Kashmiri Mohalla, Lucknow 226000' in ...gistered Pharmacist / Kashmiri Mohalla, Lucknow 226000 — fz.naqvi@ex
+- redaction 17 OTHER_NAME 'Syed Hasan Abbas Naqvi' in ... / PERSONAL DATA / D/o: Syed Hasan Abbas Naqvi / DOB: 30 Septe
+- redaction 17 NATIONALITY 'Shia Muslim' in ...tember, 1994 / Faith: Shia Muslim / Civil status:
+- redaction 18 AGE 'Thirty' in ...s." /  / OTHER / Drummer. Thirty. Khasi. Marri
+- redaction 18 NATIONALITY 'Khasi' in ...ER / Drummer. Thirty. Khasi. Married to h
+- redaction 18 MARITAL 'otherwise single' in ...Married to his job, otherwise single. People still
+- redaction 18 NAME 'Mark' in ... People still spell Mark with a c.
+- redaction 19 NAME 'PULIPATI V S R KRISHNA CHAITANYA' in ...PULIPATI V S R KRISHNA CHAITANYA / Email : pvsrk
+- redaction 19 NAME 'P.V.S.R. Krishna Chaitanya' in ...Hindi /  / Yours truly, / P.V.S.R. Krishna Chaitanya / (friends and 
+- redaction 19 NAME 'Chaitanya' in ...iends and payslips: Chaitanya)
+- redaction 20 DOB '1991' in ... Nội / Year of birth: 1991 / Nationality: 
+- redaction 21 GENDER 'Sir' in ... Officer /  / Respected Sir/Madam, / Please
+- redaction 21 GENDER 'Madam' in ...icer /  / Respected Sir/Madam, / Please find 
+- redaction 21 GENDER "Father's" in .... Lakshmi Narayanan / Father's Name       : 
+- redaction 21 GENDER "Mother's" in ... Subramaniam (Late) / Mother's Name       : 
+- redaction 21 AGE '34' in ...e & DOB           : 34, 19.01.1991 / G
+- redaction 21 NATIONALITY 'Brahmin (OC)' in ...mmunity           : Brahmin (OC) / Marital Statu
+- redaction 22 NAME 'Ibáñez Cruz, M. J.' in ...5. /  / PUBLICATIONS / 1. Ibáñez Cruz, M. J., Hegde, S. & 
+- redaction 22 OTHER_NAME 'Hegde, S.' in ...Ibáñez Cruz, M. J., Hegde, S. & Bhat, V. N.
+- redaction 22 OTHER_NAME 'Bhat, V. N.' in ... M. J., Hegde, S. & Bhat, V. N. (2024). Grove
+- redaction 22 OTHER_NAME 'Hegde, S.' in ...gy, 12, 101–118. / 2. Hegde, S. & Ibáñez, M. 
+- redaction 22 NAME 'Ibáñez, M. J.' in ...118. / 2. Hegde, S. & Ibáñez, M. J. (2022). Count
+- redaction 22 NAME 'Pepa' in ...thesis and calls me Pepa, which I have
+- redaction 23 URL 'LinkedIn: amanraj-ece-example' in ...ece25@example.com | LinkedIn: amanraj-ece-example | HackerRank:
+- redaction 23 URL 'HackerRank: aman_raj_0039' in ...anraj-ece-example | HackerRank: aman_raj_0039 /  / CAREER OBJEC
+- redaction 23 GENDER "Father's" in .... /  / PERSONAL DETAILS / Father's Name : Mr. Sa
+- redaction 23 GENDER "Mother's" in ... Sanjay Kumar Sinha / Mother's Name : Mrs. A
+- redaction 24 NATIONALITY 'Parsi Zoroastrian' in ... staplers. /  / PRIVATE / Parsi Zoroastrian, divorced, 38
+- redaction 24 AGE '38 years' in ...oastrian, divorced, 38 years. Cycles to si
+- redaction 25 NATIONALITY 'Oraon; Sarna faith' in ...93, hence the name. Oraon; Sarna faith. Not married.
+- redaction 25 MARITAL 'Not married' in ...Oraon; Sarna faith. Not married. /  / REFERENCE / N
+- redaction 25 NAME 'April' in ...agpur Ledger: "When April files, the de
+- redaction 26 NAME 'BIR BAHADUR THAPA' in ...CEMAN /  / Hav. (Retd.) BIR BAHADUR THAPA / Post applied 
+- redaction 26 AGE '44 years 8 months' in ...981 / Age           : 44 years 8 months / Height       
+- redaction 26 MARITAL 'Two' in ...apa / Children      : Two / Nationality  
+- redaction 26 NATIONALITY 'Indian (Gorkha)' in ...Two / Nationality   : Indian (Gorkha) / Mother tongue
+- redaction 26 NAME 'Thapa' in ...ead once wrote that Thapa "knows every 
+- redaction 26 NAME 'B. B. Thapa' in ... my loyal service. /  / B. B. Thapa
+- redaction 27 ADDRESS 'jorhat, assam' in ...atform. remote from jorhat, assam. /  / abhi [at] e
+- redaction 27 EMAIL 'abhi [at] example [dot] com' in ...rom jorhat, assam. /  / abhi [at] example [dot] com / abhi.example.
+- redaction 27 URL 'github: abhi-saikia-example' in ...om / abhi.example.com / github: abhi-saikia-example /  / now / platform
+- redaction 27 AGE '29' in ...sc / pronouns: he/him / 29, recently mar
+- redaction 27 MARITAL 'recently married' in ...ronouns: he/him / 29, recently married, two cats. / pe
+- redaction 27 NAME 'abhi' in ...ats. / people call me abhi. my old team 
+- redaction 27 NAME 'abhi' in ... has an alert named abhi-is-asleep. / ph
+- redaction 28 GENDER 'F' in ...fe member /  / Personal / F / 30 / Single
+- redaction 28 GENDER 'Father' in ...0 / Single / Muslim / Father: Ghulam Nabi 
+- redaction 29 NAME 'William Anthony Pinto' in ... / PERSONAL / Full name William Anthony Pinto. Aged 29. Rom
+- redaction 29 AGE 'Aged 29' in ...liam Anthony Pinto. Aged 29. Roman Cathol
+- redaction 29 NATIONALITY 'Roman Catholic' in ...ony Pinto. Aged 29. Roman Catholic. Engaged to b
+- redaction 30 NAME 'Major' in ....com /  / (Please note: Major is my given n
+- redaction 30 DOB "10-04-'88" in ...al Snapshot / Born on 10-04-'88 at Bathinda. 
+- redaction 30 ADDRESS 'Bathinda' in ...orn on 10-04-'88 at Bathinda. Married, wit
+- redaction 30 MARITAL 'Married, with a son and a daughter' in ...04-'88 at Bathinda. Married, with a son and a daughter. Sikh. Vegeta
+- redaction 30 NATIONALITY 'Sikh' in ...son and a daughter. Sikh. Vegetarian. / 
+- redaction 30 OTHER_NAME 'Kiran Bedarkar' in ... Dhaliwal /  / Referee: Kiran Bedarkar, VP Operation

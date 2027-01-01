@@ -1,0 +1,42 @@
+{
+ "roles": [
+  {
+   "title": "Principal Architect",
+   "company": "Daruwalla Draws",
+   "start": "2017",
+   "end": "ongoing"
+  },
+  {
+   "title": "Project Architect",
+   "company": "Studio Kamaan",
+   "start": "2012",
+   "end": "2017"
+  },
+  {
+   "title": "Junior Architect",
+   "company": "Patwardhan Associates",
+   "start": "2010",
+   "end": "2012"
+  }
+ ],
+ "education": [
+  {
+   "degree": "B.Arch",
+   "institution": "Sabarmati School of Architecture",
+   "year": "2010"
+  },
+  {
+   "degree": "Certificate in Building Conservation",
+   "institution": "Lime Centre Hampi",
+   "year": "2014"
+  }
+ ],
+ "skills": [
+  "Rhino",
+  "Revit",
+  "AutoCAD",
+  "SketchUp",
+  "lime plaster",
+  "hand drafting"
+ ]
+}

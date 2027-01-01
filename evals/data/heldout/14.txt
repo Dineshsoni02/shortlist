@@ -1,41 +1,39 @@
-{{NAME|RAJU}}
-mobile {{PHONE|70000 00 812}}
-{{ADDRESS|Room 11, Shinde Chawl, Kalwa (E), Thane}}
+{{NAME|CHASE HOLLOWAY}}
+{{ADDRESS|2207 Cottonwood Drive, Tulsa, OK 74105}}
+{{PHONE|918-555-0119}} • {{EMAIL|chase.holloway@example.com}}
 
-Work wanted: warehouse supervisor, packing incharge or delivery hub
+OBJECTIVE
+Store manager looking for a district-level role with a growing retail company.
 
-What I did till now
+WORK EXPERIENCE
 
-2022 to now
-Kaveri Quick Logistics, Bhiwandi
-Shift Incharge
-I look after 25 loaders and 9 bikes riders. Inward, outward, damage report. Scanner and app both I can use.
+Store Manager                                            08/2019 - Present
+Hunter & Lane Outfitters, Tulsa, OK
+• Run a $4.1M store with 28 employees
+• Raised conversion from 19% to 24% in two years
+• Chase down inventory gaps each week, cutting shrink to 0.9%
 
-2019 to 2021
-Kaveri Quick Logistics, Bhiwandi
-Packer
-Night shift packing, 400 parcel per shift. No wrong label complaint for 8 months.
+Assistant Store Manager                                  02/2016 - 08/2019
+Rose & Sons Home Goods, Broken Arrow, OK
+• Built weekly schedules and handled payroll for 16 associates
+• Trained four shift leads who were later promoted
 
-2016 to 2019
-Om Sai Transport
-Helper cum Cleaner
-Mumbai to Indore and Mumbai to Hubli route.
+Sales Associate                                          06/2013 - 02/2016
+Rose & Sons Home Goods, Broken Arrow, OK
+• Top seller in the furniture department for 2015
+• Opened and closed the register, restocked floor displays
 
-Study
-10th pass, Zilla Parishad High School, Jalna, 2015
-Forklift licence 2023
+EDUCATION
+Associate of Applied Science, Business Management        2013
+Red Prairie Community College, Tulsa, OK
 
-I know
-Forklift driving
-Barcode scanner
-Stock counting
-WhatsApp and Excel entry
-Marathi, Hindi, little English
+SKILLS
+Visual merchandising
+Loss prevention
+Scheduling
+Shopify POS
+Coaching
+Spanish (conversational)
 
-My details
-Birth {{DOB|15 Aug 1999}}
-{{MARITAL|Married. 1 son 1 daughter}}
-{{GENDER|Father}} {{OTHER_NAME|Kisan Dagdu}}, farmer
-Village {{ADDRESS|Ambad, Dist Jalna}}
-
-Supervisor {{OTHER_NAME|Imtiyaz}} {{GENDER|bhai}} ({{PHONE|70000 00 813}}) will tell about my work. In godown everybody is knowing {{NAME|Raju}} by the red cap.
+AWARDS
+Manager of the Year, Southwest Region, 2022

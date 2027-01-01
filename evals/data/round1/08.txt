@@ -1,0 +1,44 @@
+{{NAME|Tenzin}}
+Front Office & Guest Relations
+
+Reach me: {{PHONE|78000 00363}} or {{EMAIL|tenzin.frontdesk@example.com}}
+Lives in {{ADDRESS|McLeod Ganj, Dharamshala}} (I use one name only, as on my certificate)
+
+PROFILE
+Calm at the desk at 2 a.m. and at checkout on a long weekend. Five years in boutique and business hotels; comfortable with tour groups, VIP arrivals and complaints.
+
+EMPLOYMENT HISTORY
+
+Hotel Norling Heights, Dharamshala
+Front Office Supervisor (November 2022 onwards)
+Supervises seven associates on three shifts.
+Raised the review score from 4.1 to 4.6 in fourteen months.
+Started a lost-and-found log that returned 87 items last season.
+
+The Deodar Court, Shimla
+Guest Service Associate (Oct. 2020 to Oct. 2022)
+Check-in, billing and night audit for 64 rooms.
+
+The Deodar Court, Shimla
+Industrial Trainee (Jan. 2020 to June 2020)
+Rotated through housekeeping, F&B service and kitchen.
+
+EDUCATION
+Diploma in Hotel Management, Himgiri Institute of Hospitality, Solan (2020)
+Class XII, Tibetan Hills School (2017)
+
+KEY SKILLS
+Opera PMS
+Night audit
+Upselling
+Complaint handling
+Tibetan, Hindi and English
+
+PERSONAL
+Age: {{AGE|26}}
+Nationality: {{NATIONALITY|Tibetan (Registration Certificate holder)}}
+Interests: thangka painting, trekking, momos
+
+REFERENCES
+{{GENDER|Ms}} {{OTHER_NAME|Pema Lhamo}}, General Manager, Hotel Norling Heights. {{GENDER|She}} can be reached on the hotel landline during office hours.
+{{GENDER|Mr}} {{OTHER_NAME|Rakesh Thakur}}, formerly at The Deodar Court: "In two years {{NAME|Tenzin}} never once left the desk unattended."

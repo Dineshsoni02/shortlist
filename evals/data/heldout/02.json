@@ -1,35 +1,40 @@
 {
  "roles": [
   {
-   "title": "Staff Nurse, Medical ICU",
-   "company": "St. Alphonsa Lakeside Hospital",
-   "start": "03/06/2020",
-   "end": "till date"
+   "title": "Senior Accountant",
+   "company": "Sri Murugan Spinning Mills Pvt Ltd",
+   "start": "04/2016",
+   "end": "Till Date"
   },
   {
-   "title": "Staff Nurse, Female Medical Ward",
-   "company": "Karunya Mission Hospital",
-   "start": "10/07/2017",
-   "end": "30/04/2020"
+   "title": "Accounts Assistant",
+   "company": "Lakshmi & Brothers Traders",
+   "start": "07/2011",
+   "end": "03/2016"
   }
  ],
  "education": [
   {
-   "degree": "B.Sc Nursing",
-   "institution": "Bethel Hill College of Nursing",
-   "year": "2017"
+   "degree": "M.Com",
+   "institution": "Kaveri Arts and Science College",
+   "year": "2011"
   },
   {
-   "degree": "Plus Two",
-   "institution": "Mar Ivanos Higher Secondary School",
-   "year": "2012"
+   "degree": "B.Com",
+   "institution": "Kaveri Arts and Science College",
+   "year": "2009"
+  },
+  {
+   "degree": "HSC",
+   "institution": "Govt. Model Higher Secondary School",
+   "year": "2006"
   }
  ],
  "skills": [
-  "Ventilator care",
-  "Arterial blood gas sampling",
-  "Central line dressing",
-  "Triage",
-  "Infusion pumps"
+  "Tally Prime",
+  "MS Excel",
+  "MS Word",
+  "Busy",
+  "Typewriting (English Lower)"
  ]
 }

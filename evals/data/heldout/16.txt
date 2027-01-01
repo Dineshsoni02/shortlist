@@ -1,36 +1,47 @@
-BIODATA FOR ELECTRICIAN POST
+{{NAME|SURYADI}}
+Front Office Supervisor
 
-{{NAME|Ramlal Meghwal}} {{GENDER|S/o}} {{GENDER|Sh.}} {{OTHER_NAME|Bhanwar Lal Meghwal}}
-{{ADDRESS|Ward No 4, Near Bus Stand, Nokha, Bikaner (Raj) 334000}}
-Mob.No. {{PHONE|07000000456}}
+Alamat / Address: {{ADDRESS|Jl. Kenanga Raya No. 45, Denpasar Utara, Bali 80111}}
+HP / WhatsApp: {{PHONE|+62 812 0000 0359}}
+Email: {{EMAIL|suryadi.hotel@example.com}}
+Place, date of birth: Malang, {{DOB|30 April 1992}}
+Status: {{MARITAL|Married}}
+Religion: {{NATIONALITY|Islam}}
+Height: 170 cm
 
-Educational & Technical:
-S.No.  Exam            Board/Institute                     Year    Div.
-1.     10th            RBSE Ajmer                          2009    II
-2.     ITI Electrician Marudhar Private ITI, Bikaner       2012    I
-3.     Wireman Permit  State Licensing Board               2014    -
+PROFILE
+Hotel professional with experience in 4 and 5 star property. Friendly, good grooming and able to
+handle guest complaint with patience.
 
-Service Particulars:
-a) Worked as Electrician Helper in Thar Solar EPC Co. from Feb 2013 to Aug 2016.
-b) Worked as Electrician in Karni Mata Cement Works from Sep 2016 to Dec 2021.
-c) Working as Maintenance Electrician in Desert Rose Hotel from Jan 2022 to present.
+EXPERIENCE
+Puri Ombak Resort, Sanur
+Front Office Supervisor | Mar 2021 - Present
+~ Supervise 9 receptionist and 4 bellboy in three shifts
+~ Increase the room upgrade sales 15% compare to last year
 
-Work I can do:
-House wiring, motor winding, panel fitting, DG set operation, solar panel cleaning and fitting
+Hotel Cempaka Mas, Surabaya
+Receptionist | Jan 2016 - Mar 2020
+~ Check in and check out, cashier, and night audit
 
-Personal:
-Birth date           {{DOB|05/05/1993}}
-Category             {{NATIONALITY|SC}}
-Religion             {{NATIONALITY|Hindu}}
-Health               Good, no colour blindness
-Marital              {{MARITAL|Married}}
-Identification mark  Cut on left hand
-Languages            Marwari, Hindi
+Warung Bu Tini, Malang
+Waiter | 2012 - 2015
+~ Serve the food and help the kitchen in busy time
 
-At the cement works there was no accident in my shift in five years. The {{GENDER|foreman}}, {{OTHER_NAME|Jagdish Prasad Suthar}}, gave me a letter for this, copy attached.
+* April 2020 until February 2021: not working because hotel closed in pandemic. In this time I sell
+  coffee online and take online English course.
 
-I certify that all above is true.
+EDUCATION
+D3 Hospitality Management, Politeknik Wisata Arjuna, Malang, 2015
+SMK Tourism, SMK Bina Karya Malang, 2010
 
-Date 11.09.2025
-{{ADDRESS|Nokha}}
-Signature / thumb: {{NAME|Ramlal}}
+SKILL
+Opera PMS, Night audit, Complaint handling, Upselling, Microsoft Office
+
+LANGUAGE
+Indonesian, Javanese, English (TOEIC 745), Mandarin basic
+
+REFERENCE
+{{GENDER|Ibu}} {{OTHER_NAME|Ni Made Ratnasari}}, Front Office Manager, Puri Ombak Resort
+
+Regards,
+{{NAME|Suryadi}}

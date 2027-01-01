@@ -1,0 +1,49 @@
+RESUME
+{{NAME|PARMAR HITESHKUMAR BHIKHABHAI}}
+{{ADDRESS|B/H Jalaram Dairy, 14-B Ambika Society,}}
+{{ADDRESS|Nana Bazar, Anand 388 000 (Guj.)}}
+(M) {{PHONE|99000 00 618}}        E-mail :- {{EMAIL|hb.parmar@example.com}}
+
+JOB PROFILE
+Accounts executive having 9+ yrs. exp. in Tally, GST return and bank work of trading and manufacturing firms.
+
+WORK EXPERIENCE
+
+(A) Shreeji Polyplast Industries, Vitthal Udyognagar
+    Post : Sr. Accountant
+    Period : April-2018 to Till Date
+    Work :
+      > Purchase / sales entry, debit note, credit note
+      > GSTR-1, GSTR-3B, TDS return 26Q
+      > Stock statement to bank every month before 10th
+      > Coordination with C.A. {{OTHER_NAME|Dipak Trambaklal Vora}} for tax audit
+
+(B) Maruti Nandan Agro Centre, Borsad
+    Post : Account Assistant
+    Period : Sept-2015 to March-2018
+    Work :
+      > Cash book, party ledger, outstanding follow up
+      > Handled counter collection up to Rs. 4,50,000 per day
+
+EDUCATION
+M.Com   Charotar Commerce College      2015    58.40%
+B.Com   Charotar Commerce College      2013    61.12%
+H.S.C.  Shri V. K. Vidyalaya            2010    67.00%
+
+COMPUTER KNOWLEDGE
+Tally Prime, Tally ERP 9, MS Excel (VLOOKUP, Pivot), Winman GST, Gujarati typing
+
+PERSONAL DETAIL
+Full Name      :- {{NAME|Hiteshkumar Bhikhabhai Parmar}}
+{{GENDER|Father's}} name  :- {{OTHER_NAME|Bhikhabhai Somabhai Parmar}}
+Birth Date     :- {{DOB|07-08-1992}}
+Caste          :- {{NATIONALITY|Hindu Vankar (SC)}}
+Status         :- {{MARITAL|Married}}
+Hobbies        :- Cricket, reading newspaper
+Mother tongue  :- Gujarati
+Expected salary:- Negotiable
+
+I assure you that if given a chance I will work sincerely.
+
+Yours faithfully,
+({{NAME|H. B. Parmar}})

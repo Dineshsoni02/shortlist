@@ -1,0 +1,42 @@
+{
+ "roles": [
+  {
+   "title": "Senior Programme Manager",
+   "company": "Harmattan Power Holdings",
+   "start": "Q2 2019",
+   "end": "to date"
+  },
+  {
+   "title": "Project Manager",
+   "company": "Deccan Tower Services",
+   "start": "Q3 2014",
+   "end": "Q1 2019"
+  },
+  {
+   "title": "Project Engineer",
+   "company": "Lagoon Waterworks Consortium",
+   "start": "Q1 2010",
+   "end": "Q2 2014"
+  }
+ ],
+ "education": [
+  {
+   "degree": "MBA",
+   "institution": "Osun Crest Business School",
+   "year": "2014"
+  },
+  {
+   "degree": "B.Eng. Electrical Engineering",
+   "institution": "University of Idanre",
+   "year": "2009"
+  }
+ ],
+ "skills": [
+  "Primavera P6",
+  "MS Project",
+  "FIDIC contracts",
+  "Earned value",
+  "Stakeholder engagement",
+  "Conflict resolution"
+ ]
+}
