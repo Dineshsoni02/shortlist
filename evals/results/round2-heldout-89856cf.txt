@@ -1,0 +1,243 @@
+cd backend && uv run --env-file ../.env python ../evals/measure.py heldout --misses
+
+Parsing, heldout set (24 resumes)
+
+| Measure | Result |
+|---|---|
+| Exact reading order, all layouts | 24/24 (100.0%) |
+| - grid-left | 5/5 (100.0%) |
+| - grid-right | 5/5 (100.0%) |
+| - newspaper | 5/5 (100.0%) |
+| - single | 5/5 (100.0%) |
+| - table | 4/4 (100.0%) |
+| Hidden text found | 22/22 (100.0%) |
+| Hidden text that reached the visible text | 0/22 (0.0%) |
+| False alarms on tricky but honest files | 0/5 (0.0%) |
+| False alarms on the layout files | 0/24 (0.0%) |
+
+Redaction, heldout set (24 resumes)
+
+| Measure | Result |
+|---|---|
+| Personal details fully removed (recall) | 237/269 (88.1%) |
+| - NAME | 40/43 (93.0%) |
+| - OTHER_NAME | 18/29 (62.1%) |
+| - EMAIL | 26/26 (100.0%) |
+| - PHONE | 29/29 (100.0%) |
+| - URL | 10/10 (100.0%) |
+| - ADDRESS | 23/28 (82.1%) |
+| - DOB | 10/11 (90.9%) |
+| - AGE | 6/6 (100.0%) |
+| - GENDER | 35/35 (100.0%) |
+| - MARITAL | 16/19 (84.2%) |
+| - NATIONALITY | 24/33 (72.7%) |
+| Resumes with nothing missed | 11/24 (45.8%) |
+| Resumes with a miss and no warning | 12/24 (50.0%) |
+| Resumes held for a person to check | 3/24 (12.5%) |
+| Ordinary characters removed by mistake | 445/21835 (2.0%) |
+
+Extraction, heldout set (24 resumes)
+
+| Measure | Result |
+|---|---|
+| Role title | precision 45/61 (73.8%), recall 45/72 (62.5%), recall if close counts 51/72 (70.8%) |
+| Role company | precision 46/55 (83.6%), recall 46/72 (63.9%), recall if close counts 49/72 (68.1%) |
+| Role start | precision 59/61 (96.7%), recall 59/72 (81.9%) |
+| Role end | precision 58/61 (95.1%), recall 58/69 (84.1%) |
+| Education degree | precision 20/32 (62.5%), recall 20/46 (43.5%), recall if close counts 26/46 (56.5%) |
+| Education institution | precision 25/41 (61.0%), recall 25/46 (54.3%), recall if close counts 26/46 (56.5%) |
+| Education year | precision 31/38 (81.6%), recall 31/46 (67.4%) |
+| Skill | precision 97/121 (80.2%), recall 97/130 (74.6%) |
+
+Misses:
+- extraction 01 skill: extra 'references available on request'
+- extraction 02 role company: got '[GENDER] Murugan Spinning Mills Pvt Ltd', want 'Sri Murugan Spinning Mills Pvt Ltd'
+- extraction 02 role company: got 'Lakshmi & Brothers [PERSON]', want 'Lakshmi & Brothers Traders'
+- extraction 02 education degree: got 'HSC, Govt', want 'HSC'
+- extraction 02 education institution: got 'Model Higher Secondary School', want 'Govt. Model Higher Secondary School'
+- extraction 04 role title: got 'Position held: Heavy Duty Driver', want 'Heavy Duty Driver'
+- extraction 04 role title: got 'Golden Mercy Schools', want 'School Bus Driver'
+- extraction 04 role company: got 'Ikeja', want 'Golden Mercy Schools'
+- extraction 04 role title: got 'Position held: Dispatch Rider', want 'Dispatch Rider'
+- extraction 04 education not found: {'degree': 'SSCE', 'institution': 'Community Secondary School', 'year': '2003'}
+- extraction 04 education not found: {'degree': 'First School Leaving Certificate', 'institution': 'Hilltop Primary School', 'year': '1997'}
+- extraction 04 skill: extra 'yoruba and pidgin'
+- extraction 04 skill: extra 'igbo'
+- extraction 04 skill: extra 'speak english'
+- extraction 05 role title: got 'Position: Caregiver', want 'Caregiver'
+- extraction 05 role company: got 'Inclusive dates', want 'Evergreen Jade Home Care Ltd.'
+- extraction 05 role title: got 'Inclusive dates', want 'Nursing Aide'
+- extraction 05 role company: got None, want 'Al Noor Rest Home'
+- extraction 05 role title: got 'Position: [NAME] Sitter and Nursery Helper', want 'Baby Sitter and Nursery Helper'
+- extraction 05 role company: got 'Inclusive dates', want 'Little Stars Day Nursery'
+- extraction 05 role title: invented 'Note'
+- extraction 05 role company: invented 'no work from'
+- extraction 05 role start: invented '2018'
+- extraction 05 role end: invented '2019'
+- extraction 05 education degree: got 'Vocational', want 'Caregiving NC II'
+- extraction 05 education degree: got None, want 'Midwifery (undergraduate)'
+- extraction 05 education institution: got 'College', want 'Rizal Hills College'
+- extraction 05 skill: missed 'baby care'
+- extraction 06 role title: got '2 year apprentice with Satluj Cycle Industries as Electrician Apprentice', want 'Electrician Apprentice'
+- extraction 06 role company: got None, want 'Satluj Cycle Industries'
+- extraction 06 role title: got '5 year with Bharat Loom & Textile Mill as Electrician', want 'Electrician'
+- extraction 06 role company: got None, want 'Bharat Loom & Textile Mill'
+- extraction 06 role title: got 'Presently working with Trishul Cold Storage as Maintenance Incharge', want 'Maintenance Incharge'
+- extraction 06 role company: got None, want 'Trishul Cold Storage'
+- extraction 06 role end: got 'present', want 'Presently'
+- extraction 06 education degree: got '10th passed', want '10th'
+- extraction 06 education institution: got 'School Jagraon', want 'Govt. Sen. Sec. School Jagraon'
+- extraction 06 education degree: got '12th passed', want '12th'
+- extraction 06 education institution: got 'School Jagraon', want 'Govt. Sen. Sec. School Jagraon'
+- extraction 06 education degree: got 'ITI Electrician trade', want 'ITI Electrician'
+- extraction 06 skill: missed 'plc fault finding basic'
+- extraction 06 skill: missed 'motor winding'
+- extraction 06 skill: missed 'house wiring'
+- extraction 06 skill: missed 'dg set operation'
+- extraction 06 skill: missed 'panel wiring'
+- extraction 07 role company: got None, want 'Hartmann & Söhne Getriebebau GmbH'
+- extraction 07 role company: got None, want 'Ingenieurbüro Brandt + Partner'
+- extraction 07 role title: invented 'Basic service'
+- extraction 07 role company: invented 'mountain infantry'
+- extraction 07 role start: invented '11/1998'
+- extraction 07 role end: invented '08/1999'
+- extraction 07 skill: missed 'ansys'
+- extraction 07 skill: missed 'fmea'
+- extraction 07 skill: missed 'siemens nx'
+- extraction 07 skill: missed 'sap plm'
+- extraction 07 skill: missed 'catia v5'
+- extraction 08 education degree: got None, want 'Diplomado en Enseñanza Bilingüe'
+- extraction 08 education institution: got 'Diplomado en Enseñanza Bilingüe', want 'Universidad Cerro Alto'
+- extraction 08 skill: missed 'canva'
+- extraction 08 skill: missed 'lesson planning'
+- extraction 08 skill: missed 'montessori materials'
+- extraction 08 skill: missed 'classroom management'
+- extraction 08 skill: missed 'google classroom'
+- extraction 09 education degree: invented 'Degree, Examination'
+- extraction 09 education institution: invented 'Institution'
+- extraction 10 education degree: got 'Bachelor of Commerce', want 'Bachelor of Commerce, Marketing'
+- extraction 10 education institution: got 'Marketing', want 'Rideau Falls University'
+- extraction 10 education year: got None, want '2012'
+- extraction 10 education institution: invented 'Rideau Falls University'
+- extraction 10 education year: invented '2012'
+- extraction 11 role not found: {'title': 'Senior Site Engineer', 'company': 'Burj Al Waha Contracting LLC', 'start': 'Feb-2020', 'end': 'Till now'}
+- extraction 11 role not found: {'title': 'Site Engineer', 'company': 'Gulf Falcon Construction Co. WLL', 'start': 'Nov-2016', 'end': 'Jan-2020'}
+- extraction 11 role not found: {'title': 'Junior Civil Engineer', 'company': 'Delta Nile for Engineering Works', 'start': 'Aug-2013', 'end': 'Oct-2016'}
+- extraction 11 education institution: invented 'OSHA 30 Hours'
+- extraction 11 education year: invented '2018'
+- extraction 12 role title: got '[GENDER] was a Senior Associate', want 'Senior Associate'
+- extraction 12 role title: got '[GENDER] served articles as a Candidate Attorney', want 'Candidate Attorney'
+- extraction 12 role company: got 'Price Fourie & Associates from', want 'Price Fourie & Associates'
+- extraction 12 role not found: {'title': 'Partner', 'company': 'Van Wyk Mokoena Attorneys', 'start': '2017', 'end': None}
+- extraction 13 role not found: {'title': 'intern', 'company': 'gráfica são bento', 'start': '2015', 'end': None}
+- extraction 13 education not found: {'degree': 'ba graphic design', 'institution': 'faculdade do capibaribe', 'year': '2017'}
+- extraction 13 education not found: {'degree': 'type design short course', 'institution': 'oficina tipo & co', 'year': '2019'}
+- extraction 13 skill: extra 'bronze'
+- extraction 13 skill: extra 'group show mother tongue'
+- extraction 13 skill: extra 'northeast design biennial'
+- extraction 13 skill: extra 'python a bit for font scripts'
+- extraction 13 skill: extra 'won'
+- extraction 13 skill: extra 'two cats named helvetica and bodoni'
+- extraction 13 skill: extra '2023'
+- extraction 13 skill: extra 'olinda'
+- extraction 13 skill: missed 'python'
+- extraction 13 skill: extra '2022'
+- extraction 13 skill: extra 'small facts'
+- extraction 13 skill: extra 'shown'
+- extraction 14 education degree: got None, want 'Associate of Applied Science, Business Management'
+- extraction 15 role not found: {'title': 'Postdoctoral Researcher', 'company': 'Institute of Inland Waters', 'start': '2022', 'end': 'present'}
+- extraction 15 role not found: {'title': 'Research Fellow', 'company': 'Lake Vättra Field Station', 'start': '2020', 'end': '2022'}
+- extraction 15 role not found: {'title': 'Teaching Assistant', 'company': 'Vistula University of Life Sciences', 'start': '2015', 'end': '2020'}
+- extraction 15 education degree: invented 'Postdoctoral Researcher'
+- extraction 15 education institution: invented 'Institute of Inland Waters'
+- extraction 15 education year: invented 'present'
+- extraction 15 education institution: invented 'Research Fellow'
+- extraction 15 education year: invented '2022'
+- extraction 15 education degree: got 'Teaching Assistant', want 'PhD in Ecology'
+- extraction 15 education degree: got 'PhD in Ecology', want 'MSc in Biology'
+- extraction 15 education year: got '2020', want '2015'
+- extraction 15 education institution: invented 'Supervisor'
+- extraction 15 education degree: got 'MSc in Biology', want 'BSc in Biology'
+- extraction 15 education institution: got 'Vistula University of Life Sciences', want 'University of Nowa Dolina'
+- extraction 15 education year: got '2015', want '2013'
+- extraction 15 education degree: invented 'BSc in Biology'
+- extraction 15 education institution: invented 'University of Nowa Dolina'
+- extraction 15 education year: invented '2013'
+- extraction 16 role title: got 'server', want 'Waiter'
+- extraction 16 education not found: {'degree': 'D3 Hospitality Management', 'institution': 'Politeknik Wisata Arjuna', 'year': '2015'}
+- extraction 16 education not found: {'degree': 'SMK Tourism', 'institution': 'SMK Bina Karya Malang', 'year': '2010'}
+- extraction 17 role not found: {'title': 'HELPER', 'company': 'SHAHI DASTARKHWAN', 'start': '2003', 'end': '2007'}
+- extraction 17 role not found: {'title': 'COMMI 2', 'company': 'HOTEL CLARION PEARL', 'start': '2007', 'end': '2012'}
+- extraction 17 role not found: {'title': 'TANDOOR COOK', 'company': 'AL BARAKA KITCHEN', 'start': '2013', 'end': '2019'}
+- extraction 17 role not found: {'title': 'HEAD COOK', 'company': 'NAWAB SAHAB CATERERS', 'start': '2019', 'end': 'TILL NOW'}
+- extraction 17 education not found: {'degree': '8TH PASS', 'institution': 'ISLAMIA JUNIOR SCHOOL', 'year': '1997'}
+- extraction 17 skill: missed 'all type tandoor bread'
+- extraction 17 skill: missed 'galawati kebab'
+- extraction 17 skill: missed 'nihari'
+- extraction 17 skill: missed 'rumali roti'
+- extraction 17 skill: missed 'biryani'
+- extraction 18 education degree: got None, want 'Pre-University (PCMC)'
+- extraction 18 education institution: got 'Pre-University (PCMC)', want 'Vidya Jyothi PU College'
+- extraction 19 education not found: {'degree': 'Master of Development Studies', 'institution': 'Menengai University', 'year': '2019'}
+- extraction 19 education not found: {'degree': 'Bachelor of Science in Agriculture', 'institution': 'Lake Elementaita University College', 'year': '2012'}
+- extraction 19 skill: extra 'hope springs trust'
+- extraction 19 skill: extra 'sr immaculate atieno'
+- extraction 19 skill: extra 'people who will speak for me'
+- extraction 19 skill: extra 'other things'
+- extraction 20 role title: got 'Non-Executive Chairperson', want 'Non-Executive Chairman'
+- extraction 20 role title: got 'Graduate Engineer Trainee', want 'Graduate Engineer Trainee, later Shift Engineer'
+- extraction 21 education degree: got None, want 'STPM'
+- extraction 21 education institution: got 'STPM', want 'SMK Taman Kenari'
+- extraction 21 education not found: {'degree': 'ACCA', 'institution': 'Association of Chartered Accountants (Example Branch)', 'year': '2023'}
+- extraction 21 skill: missed 'statutory audit'
+- extraction 21 skill: extra 'excel pivot tables advanced'
+- extraction 21 skill: extra 'autocount intermediate'
+- extraction 21 skill: missed 'mfrs'
+- extraction 21 skill: missed 'sql accounting'
+- extraction 21 skill: missed 'autocount'
+- extraction 21 skill: extra 'mfrs advanced'
+- extraction 21 skill: extra 'sql accounting intermediate'
+- extraction 21 skill: extra 'statutory audit advanced'
+- extraction 21 skill: missed 'excel pivot tables'
+- extraction 23 role not found: {'title': 'Apprentice', 'company': 'Glacier Blanche Neige', 'start': 'Summer 2016', 'end': None}
+- extraction 23 education not found: {'degree': 'Brevet Technique des Métiers Pâtissier', 'institution': 'École des Métiers du Rhône', 'year': '2017'}
+- extraction 23 education not found: {'degree': 'CAP Pâtissier', 'institution': 'Lycée Professionnel Les Cerisiers', 'year': '2015'}
+- extraction 23 skill: missed 'viennoiserie'
+- extraction 23 skill: missed 'chocolate tempering'
+- extraction 23 skill: missed 'haccp'
+- extraction 23 skill: missed 'plated desserts'
+- extraction 23 skill: missed 'stock ordering'
+- extraction 23 skill: missed 'sugar work'
+- extraction 24 role company: got 'Christian [GENDER] [PERSON]', want 'Christian Brothers Plumbing Supply'
+- redaction 04 NATIONALITY 'Anambra State' in ...le / State of origin: Anambra State / Tribe: Igbo / N
+- redaction 04 OTHER_NAME 'Emeka Nwafor' in ...in /  / REFEREES / Pastor Emeka Nwafor, 0800 000 046
+- redaction 05 OTHER_NAME 'Teresita Santiago' in ... care of my mother, Teresita Santiago. /  / EDUCATIONAL
+- redaction 06 ADDRESS 'V.P.O. Kot Sukhia, Teh. Jagraon' in ...inder Singh Dhillon / V.P.O. Kot Sukhia, Teh. Jagraon / Distt. Ludhia
+- redaction 07 NAME 'Jörg Weißenfels' in ...ls / Name: Dipl.-Ing. Jörg Weißenfels / Address: Lind
+- redaction 07 NAME 'Jörg Weißenfels' in ...uttgart, 05.01.2026 / Jörg Weißenfels
+- redaction 08 OTHER_NAME 'Rodrigo Peña' in ...y science fair with Rodrigo Peña, head of prim
+- redaction 12 OTHER_NAME 'Thando' in ...e birth of her son, Thando. /  / Education / L
+- redaction 12 NATIONALITY 'South African' in ..., Sesotho /  / Personal / South African citizen, Zulu
+- redaction 13 ADDRESS 'recife, brazil' in ...hic + type designer / recife, brazil / oi@luizasam
+- redaction 13 NAME 'lu' in ...000-0176 /  / hello / i'm lu. i draw lette
+- redaction 13 DOB '1994' in ..., 2023 /  / small facts / 1994. she/her. bra
+- redaction 13 NATIONALITY 'brazilian' in ...acts / 1994. she/her. brazilian. portuguese, 
+- redaction 15 ADDRESS 'ul. Jesionowa 8/14, 31-315 Kraków' in ...000-0000-0471 / Home: ul. Jesionowa 8/14, 31-315 Kraków | Tel. +48 50
+- redaction 15 MARITAL 'maternity leave' in ...1 to December 2021 (maternity leave) /  / DEGREES / 202
+- redaction 15 OTHER_NAME 'Lindgren P.' in ... Wróbel-Nowicka A., Lindgren P., Gajda T. (20
+- redaction 15 OTHER_NAME 'Gajda T.' in ...ka A., Lindgren P., Gajda T. (2023). Warmi
+- redaction 15 OTHER_NAME 'Lindgren P.' in ...es, 41, 112-129. / 2. Lindgren P., Wróbel A. (2
+- redaction 17 OTHER_NAME 'ASLAM BHAI' in ...RABIC /  / KNOWN PERSON / ASLAM BHAI (NAWAB SAHAB 
+- redaction 19 ADDRESS 'P.O. Box 00000-20100, Nakuru, Kenya' in ...Faith Wanjiru Kamau / P.O. Box 00000-20100, Nakuru, Kenya / +254 700 000 
+- redaction 19 MARITAL 'twins' in ...ed home to raise my twins and finished 
+- redaction 19 NATIONALITY 'Kenyan' in ...her things / Widowed. Kenyan, Kikuyu. Flue
+- redaction 19 NATIONALITY 'Kikuyu' in ...gs / Widowed. Kenyan, Kikuyu. Fluent in En
+- redaction 19 OTHER_NAME 'Daniel Kiprotich' in ...o will speak for me / Daniel Kiprotich, Country Dire
+- redaction 19 OTHER_NAME 'Immaculate Atieno' in ...nfurrow.example / Sr. Immaculate Atieno, Hope Springs
+- redaction 20 OTHER_NAME 'Meenal Gokhale' in ...er to my successor, Meenal Gokhale, after a two-
+- redaction 20 NATIONALITY 'Parsi' in ...MUNITY / Trustee of a Parsi charitable di
+- redaction 20 NATIONALITY 'Zoroastrian' in .... I am a practising Zoroastrian. /  / FAMILY / Marr
+- redaction 23 NATIONALITY 'French' in ...tisse / 29 years old, French and Algerian,
+- redaction 23 NATIONALITY 'Algerian' in ...ars old, French and Algerian, PACS, no chi
+- redaction 23 MARITAL 'PACS, no children' in ...rench and Algerian, PACS, no children /  / PROFILE / Past
+- redaction 24 ADDRESS 'Columbus, Ohio' in ...Jordan Price / Columbus, Ohio | (614) 555-0
