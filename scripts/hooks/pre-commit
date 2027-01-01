@@ -1,0 +1,6 @@
+#!/bin/sh
+# Refuse a commit that contains a secret.
+if command -v gitleaks >/dev/null; then
+  exec gitleaks git --staged --no-banner --redact
+fi
+echo "gitleaks is not installed; CI will scan instead" >&2

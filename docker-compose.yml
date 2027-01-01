@@ -1,0 +1,19 @@
+# Only Postgres runs in Docker for now (stage 0). The apps run natively.
+name: shortlist
+services:
+  db:
+    image: pgvector/pgvector:pg17@sha256:5b07d56d9dff59b4dcfa6bb385f1870c9c4a2f30389bab4444e8d361e0739061
+    environment:
+      POSTGRES_USER: app_owner
+      POSTGRES_PASSWORD: ${DB_OWNER_PASSWORD:?run make setup first}
+      POSTGRES_DB: shortlist
+    # 127.0.0.1 keeps the database off the local network.
+    ports: ["127.0.0.1:${DB_PORT:-5442}:5432"]
+    volumes: ["dbdata:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U app_owner -d shortlist"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+volumes:
+  dbdata:

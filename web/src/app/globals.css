@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+/* Tokens. Components use these names only, so a theme is one block of values. */
+@theme {
+  --color-*: initial;
+  --color-paper: #f7f5ef;
+  --color-sheet: #fffefb;
+  --color-ink: #1c211f;
+  --color-muted: #5a625e;
+  --color-line: #d9d5c9;
+  --color-control: #85897f;
+  --color-brand: #1d4a40;
+  --color-on-brand: #ffffff;
+  --color-tint: #e3ebe5;
+  --color-good: #1f6042;
+  --color-warn: #7d4e00;
+  --color-warn-tint: #fbefd5;
+  --color-bad: #a02c1f;
+  --color-bad-tint: #fbe9e4;
+
+  --font-sans: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
+  --text-display: 2.25rem;
+  --text-display--line-height: 1.08;
+  --text-title: 1.375rem;
+  --text-title--line-height: 1.25;
+  --radius-card: 0.625rem;
+  --radius-control: 0.4375rem;
+  --shadow-card: 0 1px 2px rgb(28 33 31 / 0.05), 0 6px 20px -12px rgb(28 33 31 / 0.18);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --color-paper: #141816;
+  --color-sheet: #1c211f;
+  --color-ink: #edebe4;
+  --color-muted: #a7afa9;
+  --color-line: #343b38;
+  --color-control: #747d78;
+  --color-brand: #9fd3c0;
+  --color-on-brand: #10201b;
+  --color-tint: #24332e;
+  --color-good: #8fd0ad;
+  --color-warn: #f0c271;
+  --color-warn-tint: #39301c;
+  --color-bad: #f2a191;
+  --color-bad-tint: #3d2521;
+  --shadow-card: none;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+  h1,
+  h2 {
+    font-stretch: 88%;
+    font-weight: 620;
+    letter-spacing: -0.012em;
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 2.5px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+  dialog::backdrop {
+    background: rgb(10 14 12 / 0.45);
+  }
+}
+
+@layer components {
+  .button {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-control px-4 font-semibold transition-opacity duration-150 disabled:opacity-55;
+  }
+  .button-main {
+    @apply bg-brand text-on-brand hover:opacity-90;
+  }
+  .button-quiet {
+    @apply border border-control bg-sheet hover:bg-tint;
+  }
+  .field {
+    @apply w-full rounded-control border border-control bg-sheet px-3 py-2.5 placeholder:text-muted;
+  }
+  .card {
+    @apply rounded-card border border-line bg-sheet shadow-card;
+  }
+}
+
+@keyframes working {
+  from {
+    opacity: 0.45;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.working {
+  animation: working 900ms ease-in-out infinite alternate;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
