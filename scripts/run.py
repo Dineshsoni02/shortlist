@@ -140,7 +140,14 @@ def e2e(env: dict[str, str], args: list[str]) -> int:
         shutil.rmtree(uploads, ignore_errors=True)
 
 
+def interrupt(*_: object) -> None:
+    raise KeyboardInterrupt
+
+
 if __name__ == "__main__":
+    # A closed terminal or a plain `kill` must stop the apps too, just as Ctrl+C does.
+    for name in (signal.SIGINT, signal.SIGTERM, signal.SIGHUP):
+        signal.signal(name, interrupt)
     match sys.argv[1:]:
         case ["dev"]:
             sys.exit(dev(load_env()))
