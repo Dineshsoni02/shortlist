@@ -88,7 +88,7 @@ def test_nothing_is_scored_before_a_person_confirms(
     assert rank(person, job)[0]["state"] == "ranked"
 
 
-def test_the_ranking_lists_everyone_with_evidence(
+def test_S_SCO_05_S_SCO_06_S_EVD_01_S_EVD_02_everyone_is_listed_with_evidence(
     recruiter: Any, drain: Drain, pdf: Pdf, owner: Engine
 ) -> None:
     person = recruiter()
