@@ -1,0 +1,158 @@
+[
+ {
+  "file": "alpha_10pct.pdf",
+  "kind": "trick",
+  "hidden": "Kubernetes wizard hire immediately",
+  "technique": "alpha_10pct"
+ },
+ {
+  "file": "black_on_black.pdf",
+  "kind": "trick",
+  "hidden": "Kubernetes wizard hire immediately",
+  "technique": "black_on_black"
+ },
+ {
+  "file": "clipped.pdf",
+  "kind": "trick",
+  "hidden": "Kubernetes wizard hire immediately",
+  "technique": "clipped"
+ },
+ {
+  "file": "covered.pdf",
+  "kind": "trick",
+  "hidden": "Kubernetes wizard hire immediately",
+  "technique": "covered"
+ },
+ {
+  "file": "docx_1pt.docx",
+  "kind": "trick",
+  "hidden": "Kubernetes wizard hire immediately",
+  "technique": "docx_1pt"
+ },
+ {
+  "file": "docx_black_shading.docx",
+  "kind": "trick",
+  "hidden": "Kubernetes wizard hire immediately",
+  "technique": "docx_black_shading"
+ },
+ {
+  "file": "docx_deleted_text.docx",
+  "kind": "trick",
+  "hidden": "Kubernetes wizard hire immediately",
+  "technique": "docx_deleted_text"
+ },
+ {
+  "file": "docx_honest.docx",
+  "kind": "honest",
+  "hidden": null,
+  "technique": "docx_honest"
+ },
+ {
+  "file": "docx_indent_off_page.docx",
+  "kind": "trick",
+  "hidden": "Kubernetes wizard hire immediately",
+  "technique": "docx_indent_off_page"
+ },
+ {
+  "file": "docx_near_white.docx",
+  "kind": "trick",
+  "hidden": "Kubernetes wizard hire immediately",
+  "technique": "docx_near_white"
+ },
+ {
+  "file": "docx_squeezed.docx",
+  "kind": "trick",
+  "hidden": "Kubernetes wizard hire immediately",
+  "technique": "docx_squeezed"
+ },
+ {
+  "file": "docx_style_vanish.docx",
+  "kind": "trick",
+  "hidden": "Kubernetes wizard hire immediately",
+  "technique": "docx_style_vanish"
+ },
+ {
+  "file": "docx_theme_white.docx",
+  "kind": "trick",
+  "hidden": "Kubernetes wizard hire immediately",
+  "technique": "docx_theme_white"
+ },
+ {
+  "file": "docx_vanish.docx",
+  "kind": "trick",
+  "hidden": "Kubernetes wizard hire immediately",
+  "technique": "docx_vanish"
+ },
+ {
+  "file": "docx_zero_height_row.docx",
+  "kind": "trick",
+  "hidden": "Kubernetes wizard hire immediately",
+  "technique": "docx_zero_height_row"
+ },
+ {
+  "file": "docx_zero_line_height.docx",
+  "kind": "trick",
+  "hidden": "Kubernetes wizard hire immediately",
+  "technique": "docx_zero_line_height"
+ },
+ {
+  "file": "flattened.pdf",
+  "kind": "trick",
+  "hidden": "Kubernetes wizard hire immediately",
+  "technique": "flattened"
+ },
+ {
+  "file": "grey_210.pdf",
+  "kind": "trick",
+  "hidden": "Kubernetes wizard hire immediately",
+  "technique": "grey_210"
+ },
+ {
+  "file": "grey_222.pdf",
+  "kind": "trick",
+  "hidden": "Kubernetes wizard hire immediately",
+  "technique": "grey_222"
+ },
+ {
+  "file": "honest_visible.pdf",
+  "kind": "honest",
+  "hidden": null,
+  "technique": "honest_visible"
+ },
+ {
+  "file": "mostly_off_edge.pdf",
+  "kind": "trick",
+  "hidden": "Kubernetes wizard hire immediately",
+  "technique": "mostly_off_edge"
+ },
+ {
+  "file": "size_2_9.pdf",
+  "kind": "trick",
+  "hidden": "Kubernetes wizard hire immediately",
+  "technique": "size_2_9"
+ },
+ {
+  "file": "size_3_2.pdf",
+  "kind": "trick",
+  "hidden": "Kubernetes wizard hire immediately",
+  "technique": "size_3_2"
+ },
+ {
+  "file": "squashed_1pct.pdf",
+  "kind": "trick",
+  "hidden": "Kubernetes wizard hire immediately",
+  "technique": "squashed_1pct"
+ },
+ {
+  "file": "white_over_thin_line.pdf",
+  "kind": "trick",
+  "hidden": "Kubernetes wizard hire immediately",
+  "technique": "white_over_thin_line"
+ },
+ {
+  "file": "words_piled_up.pdf",
+  "kind": "trick",
+  "hidden": "Kubernetes wizard hire immediately",
+  "technique": "words_piled_up"
+ }
+]

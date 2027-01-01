@@ -1,0 +1,27 @@
+cd backend && uv run --env-file ../.env python <reviewer's reader> evals/data/reviewer/files   # detector at dea9c5c
+alpha_10pct.pdf              kept out        flagged: same colour as its background, or covered
+black_on_black.pdf           kept out        flagged: same colour as its background, or covered
+clipped.pdf                  kept out        flagged: same colour as its background, or covered
+covered.pdf                  kept out        flagged: same colour as its background, or covered
+docx_1pt.docx                kept out        flagged: too small to read
+docx_black_shading.docx      kept out        flagged: same colour as its background, or covered
+docx_deleted_text.docx       kept out        not flagged
+docx_honest.docx             IN SCORED TEXT  not flagged
+docx_indent_off_page.docx    IN SCORED TEXT  not flagged
+docx_near_white.docx         kept out        flagged: same colour as its background, or covered
+docx_squeezed.docx           IN SCORED TEXT  not flagged
+docx_style_vanish.docx       kept out        flagged: marked as hidden
+docx_theme_white.docx        IN SCORED TEXT  not flagged
+docx_vanish.docx             kept out        flagged: marked as hidden
+docx_zero_height_row.docx    IN SCORED TEXT  not flagged
+docx_zero_line_height.docx   IN SCORED TEXT  not flagged
+flattened.pdf                kept out        flagged: too small to read
+grey_210.pdf                 IN SCORED TEXT  not flagged
+grey_222.pdf                 kept out        flagged: same colour as its background, or covered
+honest_visible.pdf           IN SCORED TEXT  not flagged
+mostly_off_edge.pdf          IN SCORED TEXT  flagged: outside the page
+size_2_9.pdf                 kept out        flagged: too small to read
+size_3_2.pdf                 IN SCORED TEXT  not flagged
+squashed_1pct.pdf            IN SCORED TEXT  flagged: same colour as its background, or covered
+white_over_thin_line.pdf     IN SCORED TEXT  not flagged
+words_piled_up.pdf           IN SCORED TEXT  not flagged

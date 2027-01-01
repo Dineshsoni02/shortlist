@@ -25,6 +25,7 @@ class Parsed(BaseModel):
     model_config = ConfigDict(extra="forbid")
     lines: list[Line] = []
     hidden: list[Hidden] = []
+    doubtful: list[Hidden] = []  # part of the text, but a person might not see it
     notes: list[str] = []  # codes from NOTES
     pages: int = 0
 
@@ -33,6 +34,8 @@ NOTES = {
     "macro": "The Word file contains a macro. It was not run.",
     "external": "The Word file links to outside content. It was not fetched.",
     "picture_pages": "Some pages are pictures, so their text could not be read.",
+    "may_cover": "A picture or shape lies in front of the page and may cover some text. Compare "
+    "the text below with the file.",
     "odd_characters": "Invisible control characters were removed from the text.",
 }
 

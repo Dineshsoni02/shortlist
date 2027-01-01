@@ -26,7 +26,7 @@ def _limit(cpu_seconds: int, memory_mb: int) -> None:
 def _clean(parsed: Parsed) -> None:
     """Drop characters nobody can see. They can split a word to dodge a check."""
     removed = 0
-    items: list[Line | Hidden] = [*parsed.lines, *parsed.hidden]
+    items: list[Line | Hidden] = [*parsed.lines, *parsed.hidden, *parsed.doubtful]
     for item in items:
         text = unicodedata.normalize("NFC", item.text)
         kept = "".join(c for c in text if c in "\n\t" or unicodedata.category(c)[0] != "C")

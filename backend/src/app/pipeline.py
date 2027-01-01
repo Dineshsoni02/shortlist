@@ -29,6 +29,8 @@ PARSER_VERSION = "1"
 FLAGS = {
     **NOTES,
     "hidden_text": "Hidden text was found. It is not part of the resume text and is not used.",
+    "hard_to_see": "Some text may be hard or impossible to see in the file. It is kept in the "
+    "resume text. Compare it with the file.",
     "model_unavailable": "The language model could not be used. Simpler rules read this resume.",
     "model_budget": "Today's language model budget is used up. Simpler rules read this resume.",
     "model_unusable": "The language model gave no usable answer. Check the details below.",
@@ -37,7 +39,14 @@ FLAGS = {
     **redact.UNSURE,
 }
 # These say that a person should look here first.
-REVIEW = {*redact.UNSURE, "hidden_text", "model_unusable", "nothing_extracted"}
+REVIEW = {
+    *redact.UNSURE,
+    "hidden_text",
+    "hard_to_see",
+    "may_cover",
+    "model_unusable",
+    "nothing_extracted",
+}
 
 
 @dataclass(frozen=True)
@@ -69,9 +78,10 @@ def analyse(parsed: Parsed, today: date, model: Extractor | None, method: str) -
     blind = redact.Blind(text, found.spans)
     blind_sections = blind.sections(sections)
     flags: list[tuple[str, int | None, str | None]] = [(n, None, None) for n in parsed.notes]
-    for run in parsed.hidden:
-        hidden = redact.apply(run.text, redact.redact(run.text, []).spans)
-        flags.append(("hidden_text", run.page, f"{hidden[:300]} ({run.why})"))
+    for code, runs in (("hidden_text", parsed.hidden), ("hard_to_see", parsed.doubtful)):
+        for run in runs[:20]:
+            shown = redact.apply(run.text, redact.redact(run.text, []).spans)
+            flags.append((code, run.page, f"{shown[:300]} ({run.why})"))
     flags += [(code, None, None) for code in found.unsure]
 
     items: list[Item] | None = None

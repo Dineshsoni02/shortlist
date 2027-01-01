@@ -258,3 +258,36 @@ def test_stream_bomb_really_is_a_bomb() -> None:
     start = data.index(b"stream\n", data.index(b"/Filter")) + 7
     size = len(zlib.decompressobj().decompress(data[start:]))
     assert size > 19_000_000 and len(data) < 200_000
+
+
+def test_S_PAR_06_reviewer_tricks_never_pass_silently() -> None:
+    """Written by a reviewer who knew the PDF detector. 9 of 24 were silent before the fix."""
+    from evals.hidden import measure
+
+    results = measure("reviewer")
+    assert [r for r in results["trick"] if r[0] in ("SILENT", "refused")] == []
+    assert [r[0] for r in results["honest"]] == ["clean", "clean"]
+
+
+@pytest.mark.parametrize(
+    ("xml", "state"),
+    [
+        ('<w:color w:val="FFFFFF" w:themeColor="text1"/>', ""),  # the theme wins: black
+        ('<w:color w:val="000000" w:themeColor="background1"/>', "hidden"),
+        ('<w:color w:val="000000" w:themeColor="accent9"/>', "doubt"),  # no such theme colour
+        ('<w:fitText w:val="5"/>', "doubt"),
+        ('<w:brandNewSetting w:val="1"/>', "doubt"),  # not understood, so not trusted
+        ('<w:rFonts w:ascii="Wingdings"/>', "doubt"),
+        ('<w:spacing w:val="-200"/>', "hidden"),
+        ('<w:color w:val="FFFFFF"/><w:shd w:val="clear" w:fill="1F3864"/>', ""),
+        ("<w:i/><w:u/><w:lang/><w:kern/>", ""),
+    ],
+)
+def test_word_looks_are_resolved_or_flagged(xml: str, state: str) -> None:
+    from lxml import etree
+
+    from app.parsing.docx_look import WHITE, Theme, W, judge_run, run_look
+
+    root = etree.fromstring(f'<w:rPr xmlns:w="{W[1:-1]}">{xml}</w:rPr>')
+    hidden, doubt = judge_run(run_look(root, Theme(None), frozenset()), WHITE)
+    assert (bool(hidden), bool(doubt)) == (state == "hidden", state == "doubt")

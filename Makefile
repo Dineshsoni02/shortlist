@@ -1,4 +1,4 @@
-.PHONY: setup db dev show-login lint types unit e2e test audit licenses stop evals evals-model
+.PHONY: setup db dev show-login lint types unit e2e test audit licenses stop evals evals-hidden evals-model
 PY = cd backend && uv run --env-file ../.env
 
 setup:            ## install everything and write .env
@@ -42,6 +42,9 @@ stop:             ## stop the database container (data is kept)
 
 evals:            ## measure on the labelled sets; SET=dev for one, with its misses
 	$(PY) python ../evals/measure.py $(if $(SET),$(SET) --misses)
+
+evals-hidden:     ## hidden-text tricks written by others
+	$(PY) python ../evals/hidden.py
 
 evals-model:      ## the same extraction measures with the paid model; needs ANTHROPIC_API_KEY
 	$(PY) python ../evals/measure.py --model
