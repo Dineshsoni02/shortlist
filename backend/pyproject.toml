@@ -30,7 +30,7 @@ packages = ["src/app"]
 [tool.ruff]
 line-length = 100
 src = ["src", "tests"]
-extend-exclude = ["migrations/versions", "reviewer_tricks.py"]  # the latter is kept as received
+extend-exclude = ["migrations/versions", "reviewer_tricks.py", "blind_tricks.py"]  # the last two are kept as received
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "S", "SIM", "RUF", "PTH"]
@@ -50,7 +50,7 @@ ignore = ["RUF001", "RUF002", "RUF003"]
 [tool.mypy]
 strict = true
 files = ["src", "tests", "../evals"]
-exclude = ["reviewer_tricks"]
+exclude = ["reviewer_tricks", "blind_tricks"]
 mypy_path = ["src", "tests", ".."]
 explicit_package_bases = true
 namespace_packages = true
