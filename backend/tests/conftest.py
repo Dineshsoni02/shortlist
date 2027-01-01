@@ -41,6 +41,7 @@ os.environ.update(
     LLM_EXTRACTION="false",
     RETRY_BASE_SECONDS="0",
 )
+os.environ.pop("DEMO_ENABLED", None)  # .env switches it on; the tests check the real default
 
 from app.auth import hasher  # noqa: E402
 from app.cli import bootstrap, migrate  # noqa: E402
