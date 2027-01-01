@@ -27,13 +27,15 @@ types:
 unit: db          ## backend unit, integration and security tests; PART= runs one part, as CI does
 	$(PY) pytest $(PARTS_$(or $(PART),all))
 
-# Every test file belongs to exactly one part: what "model" and "files" name, "rest" leaves out.
-MODEL_TESTS = tests/test_evaluate.py
+# Every test file belongs to exactly one part: "rest" has all that the others do not name.
+TABLE_TESTS = tests/test_evaluate.py
+TUNED_TESTS = tests/test_evaluate_tuned.py
 FILE_TESTS = tests/test_queue.py tests/test_parsing.py tests/test_pipeline.py
 PARTS_all =
-PARTS_model = $(MODEL_TESTS)
+PARTS_table = $(TABLE_TESTS)
+PARTS_tuned = $(TUNED_TESTS)
 PARTS_files = $(FILE_TESTS)
-PARTS_rest = $(addprefix --ignore=,$(MODEL_TESTS) $(FILE_TESTS))
+PARTS_rest = $(addprefix --ignore=,$(TABLE_TESTS) $(TUNED_TESTS) $(FILE_TESTS))
 
 e2e: db           ## browser tests against a production build
 	backend/.venv/bin/python scripts/run.py e2e

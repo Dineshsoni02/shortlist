@@ -11,10 +11,10 @@ Made by `make evaluate`.
 |---|---|---|---|---|
 | Random order | 0.440 [0.429, 0.452] | 0.468 [0.446, 0.491] | 0.668 [0.666, 0.670] | |
 | BM25 keywords | 0.791 [0.734, 0.849] | 0.889 [0.767, 1.000] | 0.928 [0.844, 1.000] | 0 |
-| Bi-encoder, not trained by us | 0.874 [0.840, 0.908] | 1.000 [1.000, 1.000] | 0.983 [0.950, 1.000] | 87 |
-| Pretrained cross-encoder, scores 0 to 1 | 0.856 [0.824, 0.888] | 0.967 [0.900, 1.000] | 0.983 [0.950, 1.000] | 294 |
-| Pretrained cross-encoder, raw scores | 0.873 [0.840, 0.904] | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | 294 |
-| Fine-tuned cross-encoder | 0.747 [0.669, 0.827] | 0.728 [0.572, 0.878] | 0.967 [0.900, 1.000] | 323 |
+| Bi-encoder, not trained by us | 0.874 [0.840, 0.908] | 1.000 [1.000, 1.000] | 0.983 [0.950, 1.000] | 83 |
+| Pretrained cross-encoder, scores 0 to 1 | 0.856 [0.824, 0.888] | 0.967 [0.900, 1.000] | 0.983 [0.950, 1.000] | 414 |
+| Pretrained cross-encoder, raw scores | 0.873 [0.840, 0.904] | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | 414 |
+| Fine-tuned cross-encoder | 0.747 [0.669, 0.827] | 0.728 [0.572, 0.878] | 0.967 [0.900, 1.000] | 406 |
 | Large LLM as the ranker | NOT MEASURED | NOT MEASURED | NOT MEASURED | NOT MEASURED |
 
 Label status of every row: PROVISIONAL: labelled by AI, not by people.
@@ -62,10 +62,10 @@ PROVISIONAL: labelled by AI, not by people.
 - requirements: weighted kappa 0.97, same grade in 337 of 360, two or more grades apart in 1
 - overall: weighted kappa 1.00, same grade in 60 of 60, two or more grades apart in 0
 
-## Speed on this machine
+## Speed on this machine, Pretrained cross-encoder, scores 0 to 1
 
-- one resume: median 220 ms, slowest of 30 641 ms
-- 100 resumes, one after another: 65.1 s, 31.5 CPU seconds
+- one resume: median 100 ms, slowest of 30 132 ms
+- 100 resumes, one after another: 9.4 s, 21.5 CPU seconds
 - 3432 pairs; arm64 CPU, 8 threads, no GPU
 
 The local models have no price per use. The CPU seconds above, at your machine's price, are the cost per 100 resumes.

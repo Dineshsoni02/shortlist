@@ -268,19 +268,33 @@ def models() -> list[tuple[str, Path]]:
     return [("Fine-tuned cross-encoder", config)] if config.exists() else []
 
 
-def report(test: RankingSet, *, timing: bool) -> tuple[str, Numbers]:
-    plain = load(MODELS, PRETRAINED)
-    parts = {name: read_resume(text, plain.pairs.count) for name, text in test.texts.items()}
+def untrained(plain: Scorer, parts: dict[str, list[Passage]]) -> list[tuple[str, Method]]:
     everything = [p.text for found in parts.values() for p in found]
     raw = remembered(cross_encoder(plain))
-    methods: list[tuple[str, Method]] = [
+    return [
         ("BM25 keywords", Bm25(everything)),
         ("Bi-encoder, not trained by us", bi_encoder(BiEncoder(MODELS / "bi-encoder"))),
         (BASELINE, squashed(raw)),
         ("Pretrained cross-encoder, raw scores", raw),
     ]
-    tuned = [(name, load(MODELS, config)) for name, config in models()]
-    methods += [(name, squashed(cross_encoder(s))) for name, s in tuned]
+
+
+def trained() -> list[tuple[str, Method]]:
+    return [(name, squashed(cross_encoder(load(MODELS, config)))) for name, config in models()]
+
+
+def numbers_of(rows: list[Row]) -> Numbers:
+    return {r.name: {m: [round(v, 6) for v in r.metrics[m]] for m in METRICS} for r in rows}
+
+
+def report(
+    test: RankingSet, *, timing: bool, methods: list[tuple[str, Method]] | None = None
+) -> tuple[str, Numbers]:
+    """`methods` replaces the real models, to test how the page is put together."""
+    plain = load(MODELS, PRETRAINED)
+    parts = {name: read_resume(text, plain.pairs.count) for name, text in test.texts.items()}
+    methods = methods or [*untrained(plain, parts), *trained()]
+    tuned = models()
     rows = [chance(test), *(measure(name, m, test, parts) for name, m in methods)]
     by_name = {r.name: r for r in rows}
     by_name["Pretrained cross-encoder, raw scores"].resume_ms = by_name[BASELINE].resume_ms
@@ -365,17 +379,16 @@ def report(test: RankingSet, *, timing: bool) -> tuple[str, Numbers]:
     if timing:
         out += [
             "",
-            "## Speed on this machine",
+            f"## Speed on this machine, {BASELINE}",
             "",
-            *latency(tuned[-1][1] if tuned else plain, test, parts),
+            *latency(plain, test, parts),
         ]
         out += [
             "",
             "The local models have no price per use. The CPU seconds above, at your "
             "machine's price, are the cost per 100 resumes.",
         ]
-    numbers = {r.name: {m: [round(v, 6) for v in r.metrics[m]] for m in METRICS} for r in rows}
-    return "\n".join(out) + "\n", numbers
+    return "\n".join(out) + "\n", numbers_of(rows)
 
 
 def main() -> None:

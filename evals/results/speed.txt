@@ -1,7 +1,7 @@
 Machine: Apple M1 Pro, 10 cores, 8 threads, no GPU used
-Other work on it: load average 59.9 at the start, 51.8 at the end
+Other work on it: load average 34.5 at the start, 31.2 at the end
 Model: ms-marco-MiniLM-L6-v2@233902d2, 6 requirements
-One resume: median 214 ms, slowest 1573 ms
-100 resumes: 30.7 s, 29.2 CPU seconds
+One resume: median 88 ms, slowest 158 ms
+100 resumes: 8.8 s, 20.6 CPU seconds
 Budget: 1 s for the median, 60 s for 100
 Budget on this machine: met

@@ -129,13 +129,16 @@ product's own code, a validation set of whole resumes, and a new test set, best 
 
 ## Cost and speed
 
-`make speed`, on an **Apple M1 Pro** (10 cores, 8 threads, CPU only), 6 requirements. Other work was
-running (load average 52 to 60), so a quiet machine should be faster:
+`make speed`, on an **Apple M1 Pro** (10 cores, 8 threads, CPU only), 6 requirements. Other programs
+were busy on the machine in both runs. The last run is in `evals/results/speed.txt`.
 
-- One resume: median **214 ms**, slowest 1573 ms.
-- 100 resumes: **30.7 s**, 29.2 CPU seconds.
-- The budget of 1 s and 60 s is met in this run. It is not guaranteed on a loaded machine: in one
-  run of `make evaluate` under load, 100 resumes took 65.1 s.
+| Load average | One resume, median | Slowest | 100 resumes | CPU seconds for 100 |
+|---|---|---|---|---|
+| 31 to 35 | 88 ms | 158 ms | 8.8 s | 20.6 |
+| 52 to 60 | 214 ms | 1573 ms | 30.7 s | 29.2 |
+
+The budget, 1 s for one resume (median) and 60 s for 100, was met in both. It is not guaranteed on a
+loaded machine: in one run of `make evaluate`, 100 resumes took 65.1 s.
 
 **On GitHub's shared machine the budget was missed**: 1124 ms and 102.2 s, before the work was cut
 by about 45% (less filling in the batches). It has not been timed there since.
