@@ -1,6 +1,6 @@
 """Compare ranking methods on the labelled test set.
 
-    make evaluate                       the table, written to evals/results/
+    make evaluate                       the tables of both test sets, written to evals/results/
     RANKING_SET=human in .env           the same on labels given by people
 
 Everything is read from the repository and var/models, nothing is random without a fixed seed,
@@ -39,6 +39,7 @@ Method = Callable[[list[str], list[str]], PairScores]
 Numbers = dict[str, dict[str, list[float]]]  # method, measure, one value per job
 
 PRETRAINED = ROOT / "ml/models/pretrained/config.json"
+SETS = ("provisional", "harder")
 BASELINE = "Pretrained cross-encoder, scores 0 to 1"
 
 
@@ -141,7 +142,7 @@ def measure(name: str, method: Method, test: RankingSet, parts: dict[str, list[P
 
 
 def chance(test: RankingSet, draws: int = 2000) -> Row:
-    """What a random order scores on average. Fifteen resumes per job make this high."""
+    """What a random order scores on average. Few resumes per job make this high."""
     import random
 
     rng = random.Random(0)
@@ -192,8 +193,8 @@ def per_requirement(row: Row, test: RankingSet) -> list[float]:
     return out
 
 
-def bands(row: Row, cuts: Cuts, test: RankingSet) -> str:
-    """How often the words shown to a recruiter fit the grade the labeller gave."""
+def shown_as_found(row: Row, cuts: Cuts, test: RankingSet) -> tuple[list[bool], list[bool]]:
+    """For requirements graded met and graded absent: does the product say it found text?"""
     shown_as: dict[int, list[bool]] = {0: [], 3: []}
     for job in test.jobs:
         for resume in job.resumes:
@@ -201,8 +202,12 @@ def bands(row: Row, cuts: Cuts, test: RankingSet) -> str:
                 grade = test.grades[job.id][resume][ask.id]
                 if grade in shown_as:
                     score = row.pairs[job.id, resume, ask.id]
-                    shown_as[grade].append(cuts.band(score) in ("partial", "strong"))
-    met, absent = shown_as[3], shown_as[0]
+                    shown_as[grade].append(cuts.found(score))
+    return shown_as[3], shown_as[0]
+
+
+def bands(row: Row, cuts: Cuts, test: RankingSet) -> str:
+    met, absent = shown_as_found(row, cuts, test)
     return (
         f"| {row.name} | {sum(met)}/{len(met)} ({100 * sum(met) / len(met):.0f}%) "
         f"| {sum(absent)}/{len(absent)} ({100 * sum(absent) / len(absent):.0f}%) |"
@@ -263,9 +268,11 @@ def latency(scorer: Scorer, test: RankingSet, parts: dict[str, list[Passage]]) -
 
 
 def models() -> list[tuple[str, Path]]:
-    """The fine-tuned model, when there is one."""
-    config = ROOT / "ml/models/tuned/config.json"
-    return [("Fine-tuned cross-encoder", config)] if config.exists() else []
+    """The two fine-tuned models. The last one is compared with every other method."""
+    return [
+        ("Fine-tuned, first attempt", ROOT / "ml/models/tuned/config.json"),
+        ("Fine-tuned, second attempt", ROOT / "ml/models/tuned-2/config.json"),
+    ]
 
 
 def untrained(plain: Scorer, parts: dict[str, list[Passage]]) -> list[tuple[str, Method]]:
@@ -294,7 +301,6 @@ def report(
     plain = load(MODELS, PRETRAINED)
     parts = {name: read_resume(text, plain.pairs.count) for name, text in test.texts.items()}
     methods = methods or [*untrained(plain, parts), *trained()]
-    tuned = models()
     rows = [chance(test), *(measure(name, m, test, parts) for name, m in methods)]
     by_name = {r.name: r for r in rows}
     by_name["Pretrained cross-encoder, raw scores"].resume_ms = by_name[BASELINE].resume_ms
@@ -325,7 +331,7 @@ def report(
         )
     out += ["", f"Label status of every row: {status}.", "", "## Comparisons", ""]
     base = next(r for r in rows if r.name == BASELINE)
-    target = rows[-1] if tuned else base
+    target = rows[-1]
     for row in rows[1:] + ([large] if large else []):
         if row is target:
             continue
@@ -340,6 +346,9 @@ def report(
             f"- {target.name} against {row.name}: {'; '.join(words)}. "
             f"nDCG@10 difference job by job: {shown(paired)}"
         )
+    for m in ("nDCG@10", "MRR"):
+        paired = [x - y for x, y in zip(target.metrics[m], base.metrics[m], strict=True)]
+        out.append(f"- Switch rule (docs/TRAINING-2.md), {m}, job by job: {shown(paired)}")
     out += [
         "",
         '"Better" is written only when the two intervals do not overlap. The difference job by job '
@@ -351,16 +360,16 @@ def report(
         "|---|---|",
         *(f"| {r.name} | {shown(per_requirement(r, test))} |" for r in rows if r.pairs),
         "",
-        "## Are the bands right?",
+        "## Is text found where it is, and only there?",
         "",
-        "| Method | Met (grade 3) and shown as partial or strong | Absent (grade 0) but shown so |",
+        "| Method | Met (grade 3) and shown as found | Absent (grade 0) but shown as found |",
         "|---|---|---|",
         *(
             bands(by_name[name], Cuts.load(config), test)
             for name, config in ((BASELINE, PRETRAINED), *models())
         ),
         "",
-        "## By line of work (nDCG@10, 3 jobs each, so only a hint)",
+        "## By line of work (nDCG@10, 2 or 3 jobs each, so only a hint)",
         "",
     ]
     families = sorted({j.family for j in test.jobs})
@@ -393,15 +402,20 @@ def report(
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--set", default=os.environ.get("RANKING_SET") or "provisional")
+    parser.add_argument("--set", default=os.environ.get("RANKING_SET"))
     parser.add_argument("--check", action="store_true", help="compare with the committed numbers")
     args = parser.parse_args()
-    test = load_set(args.set)
+    for name in [args.set] if args.set else SETS:
+        one(load_set(name), args.check)
+
+
+def one(test: RankingSet, check: bool) -> None:
     table, numbers = RESULTS / f"ranking-{test.name}.md", RESULTS / f"ranking-{test.name}.json"
-    if args.check:
+    if check:
         _, fresh = report(test, timing=False)
-        wrong = differences(fresh, json.loads(numbers.read_text()))
-        sys.exit("Not reproduced:\n" + "\n".join(wrong) if wrong else 0)
+        if wrong := differences(fresh, json.loads(numbers.read_text())):
+            sys.exit("Not reproduced:\n" + "\n".join(wrong))
+        return
     text, fresh = report(test, timing=True)
     table.write_text(text)
     numbers.write_text(json.dumps(fresh, indent=1) + "\n")

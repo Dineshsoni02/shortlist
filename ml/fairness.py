@@ -126,8 +126,12 @@ def measure(scorer: Scorer, sets: list[RankingSet], per_family: int = PER_FAMILY
                     seen[job.id, parts] = total(job.requirements, top)
                 return seen[job.id, parts]
 
-            others = {r: score(plain[r]) for r in job.resumes}
             for r in (r for r in chosen if r in job.resumes):
+                if len(set(people[r])) == 1:  # the same text cannot score differently
+                    out.comparisons += 1
+                    out.spreads.append((0.0, job.id, r))
+                    continue
+                others = {o: score(plain[o]) for o in job.resumes}
                 scores = [score(parts) for parts in people[r]]
                 out.comparisons += 1
                 out.spreads.append((max(scores) - min(scores), job.id, r))

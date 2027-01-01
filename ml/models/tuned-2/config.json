@@ -1,0 +1,9 @@
+{
+  "version": "shortlist-tuned-2",
+  "weights": "changed.safetensors",
+  "cuts": {
+    "weak": 0.3,
+    "partial": 0.62,
+    "strong": 0.88
+  }
+}

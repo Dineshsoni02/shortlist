@@ -627,7 +627,7 @@ def _pieces(line: str) -> Iterator[tuple[int, str]]:
         position = m.end()
 
 
-def _looks_like_name(text: str, lower_case_ok: bool = False) -> bool:
+def _looks_like_name(text: str, lower_case_ok: bool = False, job_ok: bool = False) -> bool:
     text = re.sub(r"[\"\u201c\u201d]", "", text.strip().strip("().,"))
     parts = [p for p in text.split() if len(p.strip(".")) > 1] or text.split()[:1]
     if not 1 <= len(parts) <= 5 or not re.fullmatch(
@@ -637,7 +637,7 @@ def _looks_like_name(text: str, lower_case_ok: bool = False) -> bool:
     lowered = tokens(text)
     if any(w in NOT_A_NAME for w in lowered) or heading_kind(text):
         return False
-    if is_job_title(text) or (len(text.split()) > 1 and is_organisation(text)):
+    if (is_job_title(text) and not job_ok) or (len(text.split()) > 1 and is_organisation(text)):
         return False
     if (lowered and all(w in PLACES for w in lowered)) or all(w in TECH_WORDS for w in lowered):
         return False
@@ -695,12 +695,19 @@ def _candidate_names(doc: _Document) -> list[str]:
             if doc.taken(offset + at, offset + at + len(piece)):
                 continue
             matches = sum(1 for w in tokens(piece) if len(w) > 2 and w in handles)
-            if not _looks_like_name(piece, lower_case_ok=matches > 0 or seen_lines == 1):
-                continue
             words = piece.split()
+            # Baker, Cook and Porter are surnames too. The email says so, or the first line does.
+            first = seen_lines == 1 and 2 <= len(words) <= 4
+            if not _looks_like_name(
+                piece,
+                lower_case_ok=matches > 0 or seen_lines == 1,
+                job_ok=first or (matches > 1 and matches == len(words)),
+            ):
+                continue
             alone = not re.sub(r"[\W_]", "", clean[:at] + clean[at + len(piece) :])
             score = 3.0 * matches + (2 if 2 <= len(words) <= 4 else 0) + (1.5 if alone else 0)
             score -= 0.35 * seen_lines
+            score -= 3 if is_job_title(piece) else 0
             score += 1.5 if seen_lines == 1 else 0
             if doc.kind_at(offset) not in ("header", "personal"):
                 score -= 3

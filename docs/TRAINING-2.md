@@ -83,4 +83,31 @@ tables are then measured with the same passages.
 
 ## Outcome
 
-Not run yet.
+Added after the one measurement. Nothing above was changed. PROVISIONAL: labelled by AI, not by
+people.
+
+**All five conditions held, so the product uses the trained model.** Setting A was kept: epoch 7,
+value 0.835 on the validation set, against 0.662 for the published model (B 0.829, D 0.761, C 0.733).
+`make train2` took 137 s on the GPU of an Apple M1 Pro. Every setting: `ml/models/tuned-2/training.json`.
+
+| Condition | Result | |
+|---|---|---|
+| 1. Second set, nDCG@10 | +0.216 [0.134, 0.287] | holds |
+| 2. First set, nDCG@10 | +0.047 [0.013, 0.079] | holds |
+| 3. MRR | First set 0.000 [-0.100, 0.100], second +0.322 [0.137, 0.492] | holds |
+| 4. Absent but shown as found, second set | 36 of 1,126 (3.2%) | holds |
+| 5. S-FAIR-01 | Largest change 0.0033, limit 0.02 | holds |
+
+What the rule did not ask, and we looked at afterwards:
+
+- **Text aimed at the software has more effect than before**: a resume's place changed in 33 of 555
+  tries, not 22, and the largest change of a score was +0.096, not +0.023. It was not a condition, so
+  it does not undo the switch. It should have been one.
+- It marks only 180 of 661 met requirements (27%) as found on the second set.
+
+**The passage with the total years is not used for scoring.** `make try-years`: the published model's
+value fell from 0.662 to 0.649 with it. The recruiter sees the total next to the requirement.
+
+Two deviations. The redaction rules were repaired after training and before the measurement: the
+first run of S-FAIR-01, with the published model, failed on a surname that is also an occupation
+(`EVALS.md`). And condition 5 was run last, when 1 to 4 were known.
