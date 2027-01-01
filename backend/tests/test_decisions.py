@@ -5,6 +5,7 @@ import ast
 import uuid
 from collections.abc import Callable, Iterator
 from concurrent.futures import ThreadPoolExecutor
+from types import SimpleNamespace
 from typing import Any
 
 import pytest
@@ -318,6 +319,64 @@ def test_X_APR_07_what_runs_is_what_was_confirmed(
     run.assert_gated()
     assert calls == ["rejected"]
     assert status(*ready) == "rejected"
+
+
+def approved_but_not_run(service: Decisions, me: Person, candidate: str, status: str) -> Approval:
+    """A confirmed change whose process died before anything else ran."""
+
+    def crash(*_: Any, **__: Any) -> Any:
+        raise KeyboardInterrupt
+
+    asked = service.request(me, uuid.UUID(candidate), status)
+    with pytest.MonkeyPatch.context() as patch:
+        patch.setattr(service.graph, "invoke", crash)
+        with pytest.raises(KeyboardInterrupt):
+            service.answer(me, asked.id, True)
+    return asked
+
+
+def test_X_APR_07_arguments_changed_after_the_yes_do_nothing(
+    ready: Ready, owner: Engine, service: Decisions
+) -> None:
+    """The database would refuse this change too, with an error. The hash stops it before."""
+    person, candidate = ready
+    asked = approved_but_not_run(service, user_of(person, owner), candidate, "on_hold")
+    saved = service._config(asked.thread_id)
+    service.graph.update_state(saved, {"status": "rejected"}, as_node="ask")
+    reply = answer(person, str(asked.id))
+    assert reply.status_code == 200, reply.text
+    assert reply.json()["state"] == "stopped" and "not confirmed" in reply.json()["reason"]
+    assert status(person, candidate) == "undecided"
+    assert count(owner, "decisions", person.org_id) == 0
+
+
+def test_X_IDM_01_the_tool_called_twice_makes_one_decision(
+    ready: Ready, owner: Engine, service: Decisions, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A second decision is impossible anyway: the status no longer fits, and if it does again, the
+    database allows one decision per approval. Without the early return the repeat would report
+    "changed by someone else" in the first case and crash in the second."""
+    person, candidate = ready
+    me = user_of(person, owner)
+    asked = approved_but_not_run(service, me, candidate, "on_hold")
+    monkeypatch.setattr(decisions, "get_runtime", lambda _: SimpleNamespace(context=me))
+    [change] = [t for t in make_tools(service.engine) if t.name in RISKY]
+    args = {
+        "candidate_id": candidate,
+        "status": "on_hold",
+        "previous": "undecided",
+        "approval_id": str(asked.id),
+    }
+    assert [change.invoke(args) for _ in range(2)] == [{"changed": True}] * 2
+    assert count(owner, "decisions", person.org_id) == 1
+    monkeypatch.undo()
+
+    back = ask(person, candidate, "undecided").json()
+    assert answer(person, back["id"]).json()["state"] == "done"
+    monkeypatch.setattr(decisions, "get_runtime", lambda _: SimpleNamespace(context=me))
+    assert change.invoke(args) == {"changed": True}
+    assert status(person, candidate) == "undecided", "the repeat changed nothing"
+    assert count(owner, "decisions", person.org_id) == 2
 
 
 def test_every_tool_is_on_the_risky_or_the_safe_list(app_engine: Engine) -> None:

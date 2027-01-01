@@ -187,6 +187,10 @@ with every miss. In the first file the set is called `heldout`; it is `round1` n
 CI runs every check of `make test` and `make audit`, in parallel jobs. Each test file is in exactly
 one part; a new file falls into the part "rest".
 
+Making the two results tables again takes about 10 minutes each. CI does it only when a file that can
+change the ranking is different from every version that has passed, or when the run is started by hand.
+Everything else, the fairness check included, runs on every push.
+
 - **It shows** that the code behaves as tested, that the results table comes out the same from the
   repository, and that the work per resume has not grown: pairs, batches and filling are counted.
 - **It shows** that the fairness check and every deletion test pass. Neither says that the system is fair.

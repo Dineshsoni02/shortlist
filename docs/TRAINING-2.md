@@ -111,3 +111,9 @@ value fell from 0.662 to 0.649 with it. The recruiter sees the total next to the
 Two deviations. The redaction rules were repaired after training and before the measurement: the
 first run of S-FAIR-01, with the published model, failed on a surname that is also an occupation
 (`EVALS.md`). And condition 5 was run last, when 1 to 4 were known.
+
+Checked by a reviewer with code of their own:
+
+- Measured with the redaction rules from before the repair, the harder set gives the same two values,
+  0.770 and 0.554. So that deviation did not cause the gain.
+- No run of 8 words and no requirement is shared between the training data and any test set.
