@@ -26,12 +26,16 @@ from app.models import (
     AuditLog,
     Candidate,
     Consent,
+    Document,
+    ExtractedField,
+    Flag,
     IdempotencyKey,
     Job,
     JobEvent,
     ProcessingTask,
     ResumeFile,
 )
+from app.pipeline import FLAGS
 from app.states import Status
 
 router = APIRouter()
@@ -81,6 +85,39 @@ class ResumePage(BaseModel):
     items: list[ResumeOut]
     next: int | None
     last_event_id: int
+
+
+class FieldOut(BaseModel):
+    item: int
+    kind: str
+    name: str
+    value: str
+    page: int
+    start: int  # in blind_text
+    end: int
+
+
+class FlagOut(BaseModel):
+    code: str
+    message: str
+    page: int | None
+    detail: str | None
+
+
+class CandidateOut(BaseModel):
+    id: uuid.UUID
+    job_id: uuid.UUID
+    status: str
+    stage: str
+    reason: str | None
+    method: str | None = None
+    pages: int | None = None
+    needs_review: bool = False
+    experience_months: int | None = None
+    experience_approximate: bool = False
+    blind_text: str | None = None
+    fields: list[FieldOut] = []
+    flags: list[FlagOut] = []
 
 
 def _engine(request: Request) -> Engine:
@@ -413,6 +450,72 @@ def list_resumes(
             items=[_resume_out(c, t) for c, t in rows[:limit]],
             next=rows[limit - 1][0].seq if len(rows) > limit else None,
             last_event_id=last or 0,
+        )
+
+
+@router.get("/candidates/{candidate_id}")
+def get_candidate(candidate_id: uuid.UUID, caller: SignedIn, request: Request) -> CandidateOut:
+    """What was read from one resume, in its blind form. The original text is not returned."""
+    with tenant(_engine(request), caller.org_id) as session:
+        row = session.execute(
+            select(Candidate, ProcessingTask)
+            .join(
+                ProcessingTask,
+                (ProcessingTask.org_id == Candidate.org_id)
+                & (ProcessingTask.resume_file_id == Candidate.resume_file_id),
+            )
+            .where(Candidate.org_id == caller.org_id, Candidate.id == candidate_id)
+        ).first()
+        if row is None:
+            raise HTTPException(404, "No such candidate.")
+        candidate, task = row
+        out = CandidateOut(
+            id=candidate.id,
+            job_id=candidate.job_id,
+            status=task.status,
+            stage=task.stage,
+            reason=task.reason,
+        )
+        key = (caller.org_id, candidate.resume_file_id)
+        if (document := session.get(Document, key)) is None:
+            return out
+        fields = session.scalars(
+            select(ExtractedField)
+            .where(ExtractedField.org_id == key[0], ExtractedField.resume_file_id == key[1])
+            .order_by(ExtractedField.item, ExtractedField.name)
+        )
+        flags = session.scalars(
+            select(Flag)
+            .where(Flag.org_id == key[0], Flag.resume_file_id == key[1])
+            .order_by(Flag.position)
+        )
+        return out.model_copy(
+            update={
+                "method": document.method,
+                "pages": document.pages,
+                "needs_review": document.needs_review,
+                "experience_months": document.experience_months,
+                "experience_approximate": document.experience_approximate,
+                "blind_text": document.blind_text,
+                "fields": [
+                    FieldOut(
+                        item=f.item,
+                        kind=f.kind,
+                        name=f.name,
+                        value=f.value,
+                        page=f.page,
+                        start=f.blind_start,
+                        end=f.blind_end,
+                    )
+                    for f in fields
+                ],
+                "flags": [
+                    FlagOut(
+                        code=f.code, message=FLAGS.get(f.code, f.code), page=f.page, detail=f.detail
+                    )
+                    for f in flags
+                ],
+            }
         )
 
 

@@ -3,6 +3,8 @@
 import base64
 import os
 import secrets
+import shutil
+import subprocess
 import sys
 from pathlib import Path
 
@@ -14,6 +16,14 @@ def main() -> None:
     if ENV.exists():
         print(".env already exists, leaving it alone")
         return
+    project = os.environ.get("COMPOSE_PROJECT_NAME", "shortlist")
+    volume = ["docker", "volume", "inspect", f"{project}_dbdata"]
+    if shutil.which("docker") and subprocess.run(volume, capture_output=True).returncode == 0:
+        sys.exit(
+            f"Another copy of this project already has a database named {project}_dbdata, and its\n"
+            "password is not known here. To run a second copy next to it, choose other names:\n"
+            "  COMPOSE_PROJECT_NAME=shortlist2 DB_PORT=5452 API_PORT=8030 WEB_PORT=3030 make setup"
+        )
     db_port = os.environ.get("DB_PORT", "5442")
     api_port = os.environ.get("API_PORT", "8020")
     web_port = os.environ.get("WEB_PORT", "3020")
@@ -24,6 +34,7 @@ def main() -> None:
         return f"postgresql+psycopg://{user}:{password}@127.0.0.1:{db_port}/shortlist"
 
     lines = [
+        f"COMPOSE_PROJECT_NAME={project}",
         f"DB_PORT={db_port}",
         f"DB_OWNER_PASSWORD={owner}",
         f"DATABASE_URL_OWNER={url('app_owner', owner)}",

@@ -60,3 +60,43 @@ so there was little to cache.
 
 **Models own columns, migrations own the rest.** Policies, grants and constraints are written as
 SQL in the migration; a test checks that the columns match the models.
+
+## Reading resumes (M1)
+
+**pypdfium2 for PDF.** pypdf gives text without reliable positions and cannot draw a page, and both
+are needed here. PyMuPDF can do both but is AGPL. Docling was not used: it needs torch, and two
+columns and tables can be solved with positions. Cost: reading order is our own code.
+
+**Our own small DOCX reader, on lxml.** python-docx skips text boxes and does not say what is
+hidden. Ours reads the XML with entities off and a size limit checked before unpacking.
+
+**Hidden text is found by drawing the page twice,** with and without text. If nothing changes where
+the text should be, a person cannot see it. Rejected: comparing colours, which misses text behind
+a picture and flags white text on a dark header.
+
+**No OCR.** A scan is refused with a reason. OCR would be one more large parser for hostile input.
+
+**A new process for every file.** Cost: start-up time. Reading one resume of the development set
+takes 0.25 s at the median, start-up included. A reused process could carry one file's damage
+into the next.
+
+**Personal details are removed before extraction, not after.** The plan says extract, then redact.
+In that order a language model would see names and addresses it does not need. Cost: when redaction
+removes too much, extraction loses it too.
+
+**Redaction is rules only.** No model weights may be installed in this run, and the standards say
+redaction must not rest on a language model alone. Cost: names and nationalities it does not know
+are missed. See `EVALS.md`.
+
+**Nothing reaches scoring until a person confirmed the blind text.** The first design held only
+flagged resumes. On unseen resumes half had a miss and no flag, so the flag cannot carry that
+weight. Cost: a person has to look at every resume. The user should decide if that is acceptable.
+
+**Rules extract; the model is optional.** The system must run without a key. On unseen resumes the
+rules are mediocre. Whether a model does better has not been measured.
+
+**The daily cap books the worst case first** and settles afterwards, so parallel workers cannot
+pass it together. Cost: near the cap the model is refused a little early.
+
+**The held-out misses were read but not acted on.** Fixing them would be easy and would turn the
+blind number into a tuned one. Improving the rules needs a third set to measure with.

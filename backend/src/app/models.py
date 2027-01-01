@@ -2,7 +2,8 @@
 point at another organisation's row even if the code has a bug."""
 
 import uuid
-from datetime import datetime
+from datetime import date, datetime
+from decimal import Decimal
 from typing import Any
 
 from sqlalchemy import BigInteger, ForeignKey, ForeignKeyConstraint, Identity, Text, text
@@ -166,3 +167,66 @@ class WorkerHeartbeat(Base):
     __tablename__ = "worker_heartbeats"
     worker_id: Mapped[str] = mapped_column(primary_key=True)
     seen_at: Mapped[datetime]
+
+
+class Document(Base):
+    """What was read from one file. Both texts are personal data, so both are encrypted."""
+
+    __tablename__ = "documents"
+    org_id: Mapped[uuid.UUID] = mapped_column(primary_key=True)
+    resume_file_id: Mapped[uuid.UUID] = mapped_column(primary_key=True)
+    parser_version: Mapped[str]
+    method: Mapped[str]  # "rules", or the model and prompt version
+    pages: Mapped[int]
+    text: Mapped[str] = mapped_column(EncryptedText("documents.text"))
+    blind_text: Mapped[str] = mapped_column(EncryptedText("documents.blind_text"))
+    needs_review: Mapped[bool]  # the code itself saw a reason for doubt
+    checked_at: Mapped[datetime | None]  # a person confirmed the blind text
+    experience_months: Mapped[int]
+    experience_approximate: Mapped[bool]
+    created_at: Mapped[datetime] = _now()
+
+
+class ResumeSection(Base):
+    __tablename__ = "resume_sections"
+    org_id: Mapped[uuid.UUID] = mapped_column(primary_key=True)
+    resume_file_id: Mapped[uuid.UUID] = mapped_column(primary_key=True)
+    position: Mapped[int] = mapped_column(primary_key=True)
+    kind: Mapped[str]
+    page: Mapped[int]
+    blind_start: Mapped[int]
+    blind_end: Mapped[int]
+
+
+class ExtractedField(Base):
+    """One value and the place it was read from, in the original and in the blind text."""
+
+    __tablename__ = "extracted_fields"
+    org_id: Mapped[uuid.UUID] = mapped_column(primary_key=True)
+    resume_file_id: Mapped[uuid.UUID] = mapped_column(primary_key=True)
+    item: Mapped[int] = mapped_column(primary_key=True)
+    name: Mapped[str] = mapped_column(primary_key=True)
+    kind: Mapped[str]
+    value: Mapped[str] = mapped_column(EncryptedText("extracted_fields.value"))
+    page: Mapped[int]
+    source_start: Mapped[int]
+    source_end: Mapped[int]
+    blind_start: Mapped[int]
+    blind_end: Mapped[int]
+
+
+class Flag(Base):
+    __tablename__ = "flags"
+    org_id: Mapped[uuid.UUID] = mapped_column(primary_key=True)
+    resume_file_id: Mapped[uuid.UUID] = mapped_column(primary_key=True)
+    position: Mapped[int] = mapped_column(primary_key=True)
+    code: Mapped[str]
+    page: Mapped[int | None]
+    detail: Mapped[str | None] = mapped_column(EncryptedText("flags.detail"))
+
+
+class LlmUsage(Base):
+    __tablename__ = "llm_usage"
+    org_id: Mapped[uuid.UUID] = mapped_column(primary_key=True)
+    day: Mapped[date] = mapped_column(primary_key=True)
+    usd: Mapped[Decimal]

@@ -22,7 +22,37 @@ export const ResumePage = z.object({
   last_event_id: z.number(),
 });
 export const ProgressEvent = z.object({ id: z.uuid(), ...Progress });
+export const Field = z.object({
+  item: z.number(),
+  kind: z.string(),
+  name: z.string(),
+  value: z.string(),
+  page: z.number(),
+  start: z.number(),
+  end: z.number(),
+});
+export const Candidate = z.object({
+  id: z.uuid(),
+  job_id: z.uuid(),
+  status: Status,
+  reason: z.string().nullable(),
+  needs_review: z.boolean(),
+  experience_months: z.number().nullable(),
+  experience_approximate: z.boolean(),
+  blind_text: z.string().nullable(),
+  fields: z.array(Field),
+  flags: z.array(
+    z.object({
+      code: z.string(),
+      message: z.string(),
+      page: z.number().nullable(),
+      detail: z.string().nullable(),
+    }),
+  ),
+});
 
+export type Field = z.infer<typeof Field>;
+export type Candidate = z.infer<typeof Candidate>;
 export type Job = z.infer<typeof Job>;
 export type Resume = z.infer<typeof Resume>;
 

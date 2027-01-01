@@ -15,9 +15,10 @@ export async function createJob(page: Page, title: string) {
   await expect(page.getByRole("heading", { name: title })).toBeVisible();
 }
 
-/** A minimal one-page PDF. `text` must not contain brackets or backslashes. */
+/** A minimal one-page PDF with the given lines. */
 export function pdf(text: string): Buffer {
-  const stream = `BT /F1 12 Tf 50 750 Td (${text}) Tj ET`;
+  const lines = text.split("\n").map((l) => `(${l.replace(/[\\()]/g, "\\$&")}) Tj T*`);
+  const stream = `BT /F1 12 Tf 16 TL 50 750 Td ${lines.join(" ")} ET`;
   const objects = [
     "<</Type/Catalog/Pages 2 0 R>>",
     "<</Type/Pages/Kids[3 0 R]/Count 1>>",

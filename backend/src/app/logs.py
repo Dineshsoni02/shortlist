@@ -13,6 +13,7 @@ request_id: ContextVar[str | None] = ContextVar("request_id", default=None)
 FIELDS = {
     "method", "path", "status", "ms", "org_id", "task_id", "file_id", "stage", "reason",
     "attempt", "worker_id", "model", "prompt_version", "tokens_in", "tokens_out", "cost_usd",
+    "parser",
 }  # fmt: skip
 
 

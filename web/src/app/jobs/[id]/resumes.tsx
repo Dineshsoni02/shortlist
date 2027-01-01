@@ -30,6 +30,9 @@ const SENDING = { waiting: "Waiting to upload", sending: "Uploading", refused: "
 const STAGES: Record<string, string> = {
   queued: "Waiting",
   reading: "Reading",
+  extracting: "Picking out details",
+  ready: "Read",
+  needs_check: "Read, needs a check",
   stored: "Stored",
 };
 
@@ -226,12 +229,28 @@ export function Resumes({ jobId }: { jobId: string }) {
                   name={resume.filename}
                   label={resume.status === "failed" ? "Cannot read" : (STAGES[resume.stage] ?? resume.stage)}
                   tone={
-                    resume.status === "failed" ? "bad" : resume.status === "succeeded" ? "good" : "busy"
+                    resume.status === "failed"
+                      ? "bad"
+                      : resume.stage === "needs_check"
+                        ? "warn"
+                        : resume.status === "succeeded"
+                          ? "good"
+                          : "busy"
                   }
                   percent={resume.status === "running" || resume.status === "queued" ? resume.progress : null}
                   reason={resume.reason}
                   note={resume.already_had ? "You already had this file, so it was not processed again." : undefined}
-                />
+                >
+                  {resume.status === "succeeded" && (
+                    <Link
+                      href={`/candidates/${resume.id}`}
+                      aria-label={`See what was read from ${resume.filename}`}
+                      className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4"
+                    >
+                      See what was read
+                    </Link>
+                  )}
+                </FileLine>
               </Row>
             ))}
             {inFlight.map(sendingRow)}
@@ -250,7 +269,6 @@ function Row({ children }: { children: React.ReactNode }) {
       layout="position"
       initial={{ opacity: 0, y: 6 }}
       animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0 }}
       className="card px-4 py-3"
     >
       {children}

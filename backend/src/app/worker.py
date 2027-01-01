@@ -14,6 +14,7 @@ from app.config import Settings, get_settings
 from app.db import assert_safe_role, make_engine, transaction
 from app.logs import log, setup_logging
 from app.models import WorkerHeartbeat
+from app.parsing.sandbox import isolation
 
 
 class Worker:
@@ -88,7 +89,8 @@ class Worker:
         self.beat()
         for thread in threads:
             thread.start()
-        log.info("worker started", extra={"worker_id": self.id})
+        cut_off = "isolated" if isolation() else "limits only"
+        log.info("worker started", extra={"worker_id": self.id, "parser": cut_off})
         interval = min(5.0, self.settings.lease_seconds / 4)
         while any(thread.is_alive() for thread in threads):
             # After a stop signal this keeps renewing until the running tasks finish.

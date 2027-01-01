@@ -13,6 +13,12 @@
 **A file is stuck.** Look at `processing_jobs`: `running` with a `lease_expires_at` in the past
 means no worker is alive to sweep it. Start one. After three attempts a task is marked failed.
 
+**A resume says "Cannot read".** The reason is on the row. Nothing retries it: the same bytes would
+fail again. Ask for another version of the file.
+
+**Turn the language model on.** Set `LLM_EXTRACTION=true` and `ANTHROPIC_API_KEY` in `.env`, and
+`LLM_DAILY_CAP_USD` per organisation. Read `PRIVACY.md` first. Files already read are not read again.
+
 **Lost `FILE_ENCRYPTION_KEY`** means the files and encrypted columns cannot be read again. There
 is no recovery. Back it up separately from the database.
 
