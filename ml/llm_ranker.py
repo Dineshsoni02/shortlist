@@ -21,7 +21,7 @@ import anthropic
 from pydantic import BaseModel, Field, ValidationError
 
 from app.ranking.model import Pairs
-from ml.data import Job, TestSet, load_set, read_resume
+from ml.data import Job, RankingSet, load_set, read_resume
 
 ROOT = Path(__file__).resolve().parents[1]
 HARD_CAP = 5.0  # US dollars per run, whatever the arguments say
@@ -106,7 +106,7 @@ def request(job: Job, resume: str) -> str:
     return f"<job>\n{job.title}\n{asks}\n</job>\n<resume>\n{body}\n</resume>"
 
 
-def run(test: TestSet, texts: dict[str, str], asker: Asker, budget: Budget, kept: Path) -> bool:
+def run(test: RankingSet, texts: dict[str, str], asker: Asker, budget: Budget, kept: Path) -> bool:
     """Fills `kept` pair by pair. True when every pair has a score."""
     done = json.loads(kept.read_text()) if kept.exists() else {}
     for job in test.jobs:

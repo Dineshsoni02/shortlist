@@ -50,6 +50,7 @@ ignore = ["RUF001", "RUF002", "RUF003"]
 "src/app/parsing/docx_look.py" = ["SIM905"]
 "tests/**" = ["S101", "S105", "S106", "S603", "S607", "S311"]
 "../scripts/*" = ["S603", "S607", "S310"]
+"../scripts/licenses.py" = ["S603", "S607", "E501"]
 "../evals/**" = ["E402"]
 "../ml/**" = ["E402", "S310", "S311"]
 

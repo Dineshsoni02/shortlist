@@ -26,7 +26,7 @@ class Job:
 
 
 @dataclass(frozen=True)
-class TestSet:
+class RankingSet:
     name: str
     about: dict[str, str]
     jobs: list[Job]
@@ -43,7 +43,7 @@ def grades(folder: Path) -> Grades:
     return out
 
 
-def load_set(name: str) -> TestSet:
+def load_set(name: str) -> RankingSet:
     """`provisional` or `human`: the same jobs and resumes, other labellers. Set RANKING_SET."""
     folder = RANKING / name
     about: dict[str, str] = json.loads((folder / "set.json").read_text())
@@ -58,7 +58,9 @@ def load_set(name: str) -> TestSet:
         ]
         mine = [t for t in texts if t.rsplit("-", 1)[0] == raw["family"]]
         jobs.append(Job(raw["id"], raw["family"], raw["title"], asks, mine))
-    found = TestSet(name, about, jobs, texts, grades(folder / "labels"), grades(folder / "second"))
+    found = RankingSet(
+        name, about, jobs, texts, grades(folder / "labels"), grades(folder / "second")
+    )
     missing = [
         f"{job.id}/{resume}"
         for job in jobs

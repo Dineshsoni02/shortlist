@@ -100,3 +100,43 @@ pass it together. Cost: near the cap the model is refused a little early.
 
 **The held-out misses were read but not acted on.** Fixing them would be easy and would turn the
 blind number into a tuned one. Improving the rules needs a third set to measure with.
+
+## Scoring (M2)
+
+**A person's check is enforced in three places.** `text_for_scoring` raises an error, nothing is
+queued, and a database trigger refuses the score. The lead accepted 88% removal on that condition.
+The person can also black out words; the replacement has the same length, so stored positions stay
+right.
+
+**No name-recognition model added.** It might catch more names. Whether it does is NOT MEASURED:
+the old held-out misses have been read, so a claim needs a new blind set, and the person's check is
+needed either way.
+
+**One passage per job or section, and the best one counts.** Evidence and score can then never
+disagree. Cost: a requirement met only by several jobs together, such as total years, is not
+recognised. Adding a "total experience" passage from `dates.py` is the obvious next step.
+
+**Long passages are split, never cut.** At most 200 tokens, so that with the longest requirement
+allowed (300 characters) every pair fits 512 tokens whatever the script.
+
+**A model written by hand instead of `transformers`.** About 150 lines, checked against the scores
+on the model page. It keeps a large dependency out of the worker. Cost: another model family needs
+new code.
+
+**A second small queue.** The file queue is tied to one task per file. Scoring is per candidate and
+can happen many times. Claiming moves the due time ahead, so there is no lease to renew.
+
+**Ranking is calculated on request** from `pair_scores`. The plan lists a `rankings` table; storing
+the order would only create a second truth to keep up to date. Explanations likewise.
+
+**Instruction sentences: patterns kept, but not relied on.** They found 3 of 40 unseen wordings. They
+stay because a flag helps the recruiter and false alarms are rare. They were not extended to fit
+the 40.
+
+**LangGraph only for the gated decision in M4.** The pipeline has no use for it.
+
+**Retention is a setting, 90 days by default.** The owner of an installation sets and answers for
+it. The job that deletes comes in M5.
+
+**Requirements are suggested by rules** and saved only by a person. How good the suggestions are is
+NOT MEASURED.

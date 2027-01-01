@@ -7,6 +7,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 MUST, NICE = 2.0, 1.0  # starting weights; the recruiter can change each one
+UNCLEAR = "unclear"
 BANDS = ("not found", "weak", "partial", "strong")
 
 
@@ -29,14 +30,18 @@ class Scored:
 
 @dataclass(frozen=True)
 class Cuts:
-    """Lowest score of the bands weak, partial and strong. Set per model, on training data."""
+    """Lowest score of the bands weak, partial and strong, per model. `weak` is None for a model
+    whose low scores do not tell "absent" from "missed": then nothing is ever called not found."""
 
-    weak: float
+    weak: float | None
     partial: float
     strong: float
 
     def band(self, score: float) -> str:
-        return BANDS[sum(score >= cut for cut in (self.weak, self.partial, self.strong))]
+        if self.weak is None and score < self.partial:
+            return UNCLEAR
+        limits = (self.weak or 0.0, self.partial, self.strong)
+        return BANDS[sum(score >= cut for cut in limits)]
 
     @classmethod
     def load(cls, config: Path) -> "Cuts":
@@ -80,6 +85,14 @@ def explain(requirement: Requirement, found: Scored | None, cuts: Cuts) -> Findi
             False,
             "Not found: no part of the resume clearly shows this.",
             None,
+        )
+    if band == UNCLEAR:
+        return Finding(
+            requirement,
+            band,
+            False,
+            "Not verified: no clear match. This is the closest text; read it to decide.",
+            found,
         )
     if band == "weak":
         return Finding(

@@ -267,9 +267,9 @@ function Check({ found, onDone }: { found: Candidate; onDone: (fresh: Candidate)
 
   return (
     <form method="post" onSubmit={submit} className="card mt-4 grid gap-3 p-5" aria-labelledby="check">
-      <h3 id="check" className="text-title">
+      <h2 id="check" className="text-title">
         {found.checked ? "Checked" : "Is anything personal left?"}
-      </h3>
+      </h2>
       <p role="status" className="text-muted">
         {found.checked
           ? "A person has confirmed this text, so it can be scored."

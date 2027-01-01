@@ -152,6 +152,16 @@ def test_S_EVD_03_nothing_found_means_no_evidence() -> None:
     assert explain(ask, Scored("a", "skills", 0, 5, 0.9), CUTS).verified
 
 
+def test_a_model_that_cannot_tell_absent_from_missed_does_not_say_not_found() -> None:
+    cuts = Cuts(weak=None, partial=0.5, strong=0.8)
+    ask = Requirement("a", "A", True, 2)
+    low = explain(ask, Scored("a", "skills", 0, 5, 0.0001), cuts)
+    assert (low.band, low.verified) == ("unclear", False) and low.evidence
+    assert low.reason.startswith("Not verified") and "not found" not in low.reason.lower()
+    assert explain(ask, Scored("a", "skills", 0, 5, 0.6), cuts).band == "partial"
+    assert explain(ask, None, cuts).band == "not found", "there is no text at all"
+
+
 def test_the_model_matches_its_published_scores() -> None:
     """Numbers from the model page, so the hand-written layers are the same model."""
     ask = "How many people live in Berlin?"
@@ -272,5 +282,5 @@ def test_every_shipped_model_has_rising_cuts() -> None:
     assert configs
     for config in configs:
         cuts = Cuts.load(config)
-        assert 0 < cuts.weak < cuts.partial < cuts.strong < 1
+        assert 0 < (cuts.weak or 0.01) < cuts.partial < cuts.strong < 1
         assert json.loads(config.read_text())["version"]

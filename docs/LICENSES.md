@@ -10,13 +10,30 @@ Nothing here is AGPL or GPL. Three to know about:
 
 PyMuPDF (AGPL-3.0 or commercial) is deliberately not used.
 
+## Model weights
+
+Downloaded by `make weights` from the official model pages, at a fixed revision, each file checked
+against a sha256 in `ml/fetch.py`. Not stored in this repository.
+
+| Model | Revision | Licence on the model page | Used for |
+|---|---|---|---|
+| `cross-encoder/ms-marco-MiniLM-L6-v2` | `233902d25c440f23af6f7d6e94d2946bac0bee0a` | Apache-2.0 | Scoring, and the start of our training |
+| `sentence-transformers/all-MiniLM-L6-v2` | `1110a243fdf4706b3f48f1d95db1a4f5529b4d41` | Apache-2.0 | A baseline in the results table only |
+
+`ml/models/tuned/changed.safetensors` holds the three top layers of the first model after our
+training, so it is a modified version of an Apache-2.0 work. Its page says it was trained on the MS
+MARCO passages, which Microsoft offers for non-commercial research. Whether that limits the use of
+the weights is not settled by the licence on the page: **get legal advice before commercial use.**
+
 ## Python
 
 | Package | Version | Licence | Used in |
 |---|---|---|---|
 | CacheControl | 0.15.0 | Apache-2.0 | development |
+| Jinja2 | 3.1.6 | BSD License | runtime |
 | Mako | 1.4.3 | MIT | runtime |
 | MarkupSafe | 3.0.4 | BSD-3-Clause | runtime |
+| PyYAML | 6.0.5 | MIT; MIT License | runtime |
 | Pygments | 2.21.1 | BSD-2-Clause | development |
 | SQLAlchemy | 2.1.10 | MIT | runtime |
 | alembic | 1.20.1 | MIT | runtime |
@@ -38,12 +55,15 @@ PyMuPDF (AGPL-3.0 or commercial) is deliberately not used.
 | defusedxml | 0.7.1 | PSFL; Python Software Foundation License | development |
 | docstring_parser | 0.18.0 | MIT; MIT License | development |
 | fastapi | 0.170.9 | MIT | runtime |
-| filelock | 4.7.0 | MIT | development |
+| filelock | 4.7.0 | MIT | runtime |
+| fsspec | 2026.9.0 | BSD-3-Clause | runtime |
 | h11 | 0.16.0 | MIT; MIT License | runtime |
+| hf-xet | 1.8.2 | Apache-2.0 | runtime |
 | httpcore | 1.0.9 | BSD-3-Clause | development |
 | httpcore2 | 2.18.4 | BSD-3-Clause | runtime |
 | httpx | 0.29.0 | BSD-3-Clause | development |
 | httpx2 | 2.18.4 | BSD-3-Clause AND MIT | runtime |
+| huggingface_hub | 2.9.0 | Apache Software License; Apache-2.0 | development |
 | idna | 3.22 | BSD-3-Clause | runtime |
 | iniconfig | 2.3.1 | MIT | development |
 | jiter | 0.21.0 | MIT | runtime |
@@ -53,13 +73,15 @@ PyMuPDF (AGPL-3.0 or commercial) is deliberately not used.
 | lxml-stubs | 0.5.1 | Apache Software License | development |
 | markdown-it-py | 4.4.0 | MIT License | development |
 | mdurl | 0.1.2 | MIT License | development |
+| mpmath | 1.3.0 | BSD; BSD License | runtime |
 | msgpack | 1.2.4 | Apache-2.0 | development |
 | mypy | 2.5.0 | MIT | development |
 | mypy_extensions | 1.2.0 | MIT | development |
+| networkx | 3.7 | BSD-3-Clause | runtime |
 | numpy | 2.6.0 | BSD-3-Clause AND 0BSD AND MIT AND CC0-1.0 | runtime |
 | opentelemetry-api | 1.46.2 | Apache-2.0 | runtime |
 | packageurl-python | 0.17.6 | MIT; MIT License | development |
-| packaging | 26.4 | Apache-2.0 OR BSD-2-Clause | development |
+| packaging | 26.4 | Apache-2.0 OR BSD-2-Clause | runtime |
 | pathspec | 1.1.1 | Mozilla Public License 2.0 (MPL 2.0) | development |
 | pillow | 13.0.0 | MIT-CMU | development |
 | pip-requirements-parser | 32.0.1 | MIT | development |
@@ -86,11 +108,17 @@ PyMuPDF (AGPL-3.0 or commercial) is deliberately not used.
 | requests | 2.34.2 | Apache Software License; Apache-2.0 | development |
 | rich | 15.0.0 | MIT; MIT License | development |
 | ruff | 0.17.8 | MIT | development |
+| safetensors | 0.8.0 | Apache Software License | runtime |
+| setuptools | 84.2.1 | MIT | runtime |
 | sniffio | 1.3.1 | Apache Software License; MIT License; MIT OR Apache-2.0 | runtime |
 | sortedcontainers | 2.4.0 | Apache 2.0; Apache Software License | development |
 | starlette | 1.11.2 | BSD-3-Clause | runtime |
+| sympy | 1.14.0 | BSD; BSD License | runtime |
+| tokenizers | 1.0.1 | Apache-2.0 | runtime |
 | tomli | 2.5.0 | MIT | development |
 | tomli_w | 1.2.0 | MIT License | development |
+| torch | 2.16.0 | Apache-2.0 AND Apache-2.0 WITH LLVM-exception AND BSD-2-Clause AND BSD-3-Clause AND BSL-1. | runtime |
+| tqdm | 4.70.2 | MPL-2.0 AND MIT | runtime |
 | truststore | 0.10.5 | MIT | runtime |
 | types-psutil | 7.2.2.20261223 | Apache-2.0 | development |
 | typing-inspection | 0.4.5 | MIT | runtime |

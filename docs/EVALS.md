@@ -69,12 +69,53 @@ shown next to its source.
 | Hidden text that leaked into the text | 0/16 | **0/22** | 0/13 |
 | False alarms on honest files | 0/35 | **0/29** | 0/20 |
 
+- **These rows say little.** See "Hidden text, tricks by others" below.
 - The resumes' words came from the other agents, but **the PDF layouts and the ways of hiding text
   were made by the agent that wrote the detector**. So 22/22 says the known tricks are caught. It
   does not say unknown ones are.
 - The first run reported 16/20. In the other four files the browser that made the PDF had left the
   hidden text out, so there was nothing to find. They were removed from the set.
 - The one wrong order in `dev` (`10-right.pdf`) is a known failure, marked as such in the tests.
+
+## Hidden text, tricks by others
+
+Command: `make evals-hidden`. Two sets of files, each made by an agent that did not write the
+detector. "Silent" means the hidden words reached the resume text and nothing was flagged.
+
+| Set | State of the detector | Left out | Flagged, text kept | **Silent** | Honest files changed |
+|---|---|---|---|---|---|
+| `reviewer`, 24 tricks, written by a reviewer who had read the PDF detector | Before (`dea9c5c`) | 13 | 2 | **9** | 0/2 |
+| | After the fix (`5373b0f`), tuned on this set | 23 | 1 | 0 | 0/2 |
+| `tricks`, 30 tricks, by an agent that had not seen the detector | **First look, `5373b0f`** | 25 | 2 | **3** | 1/16 |
+| | After fixing what it showed, tuned | 25 | 4 | 1 | 0/16 |
+
+- The blind number is **27 of 30 caught**. The rows marked tuned show only that known tricks stay
+  fixed.
+- The three it missed: a font that lies about its letters, replacement text inside the PDF, and
+  text running out of a fixed Word box. The last two are fixed.
+- **Known gap:** a font whose letters look like one text and read as another (`trick_14.pdf`).
+  Only reading the drawn page (OCR) would show it. It is a marked expected failure in the tests.
+- Word files are judged from their settings, not by drawing them, and the Word tricks were never
+  opened in Word itself. What cannot be worked out is flagged.
+- The honest file that lost text on the first look had a pale watermark. Pale text on honest files
+  is now kept.
+
+## Ranking
+
+The table is `evals/results/ranking-provisional.md`, made by `make evaluate`. All labels are **PROVISIONAL: labelled by AI, not by people**.
+
+## Sentences that tell the software how to judge
+
+Command: `make evals-orders`. 40 such sentences and 40 honest look-alikes, written by an agent that
+had not seen the patterns. The patterns have not been changed since.
+
+- Found: **3 of 40**. False alarms: 1 of 40. The eight wordings in `test_ranking.py` are all found,
+  because the same author wrote them and the patterns. **The filter is not a defence.**
+- What does protect the score is that the model only compares texts and cannot follow an order.
+- The 37 that were missed, each added to one resume of each of the 15 jobs (555 tries): the total
+  score, from 0 to 1, moved by -0.0006 on average, between -0.027 and +0.023. The resume's place in
+  the list changed in 22 of the 555. So the effect is small, not zero.
+- This holds for the pretrained model in use. Another model has to be measured again.
 
 ## Raw output
 

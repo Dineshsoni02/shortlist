@@ -13,6 +13,16 @@
 **A file is stuck.** Look at `processing_jobs`: `running` with a `lease_expires_at` in the past
 means no worker is alive to sweep it. Start one. After three attempts a task is marked failed.
 
+**The worker stops with "No ranking model".** Run `make weights`.
+
+**A resume is never ranked.** It needs a confirmed text and the job needs requirements. In
+`GET /api/jobs/{id}/ranking` its `state` says which: `needs_check`, `waiting` or `failed`. After
+three failed attempts, confirming the text again starts over.
+
+**Change the ranking model.** `SCORING_MODEL` is the path of a `config.json` under `ml/models/`.
+Scores already stored keep their model version and are not redone; save new wording or confirm
+again to score anew.
+
 **A resume says "Cannot read".** The reason is on the row. Nothing retries it: the same bytes would
 fail again. Ask for another version of the file.
 

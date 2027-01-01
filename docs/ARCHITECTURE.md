@@ -20,9 +20,28 @@ browser ── Next.js (one origin, strict CSP) ── FastAPI ── Postgres 1
 6. **Store.** Texts and values are encrypted. Everything commits together with the task's status,
    so a crash leaves either all of the result or none.
 
-`pipeline.text_for_scoring` is the only way for later milestones to get resume text. It returns
-the blind text, and only after a person has confirmed it (`documents.checked_at`). Nothing sets
-that column yet: the screen for it belongs to M2.
+## From a confirmed text to a ranking
+
+1. **Confirm.** A person reads the blind text, blacks out what was missed and confirms it. Only
+   then is a row written to `scoring_tasks`.
+2. **Cut** (`ranking/passages.py`). One passage per job in the experience section, one per other
+   section. Personal details, references and interests are not used. Long pieces are split, never
+   cut off.
+3. **Score** (`ranking/engine.py`, in the worker). Every requirement against every passage, by a
+   small cross-encoder on the CPU. Each score is stored with the model version and the position of
+   its passage.
+4. **Rank** (`ranking/score.py`). The best passage per requirement gives the score and is the
+   evidence. The total is the weighted mean; a must-have starts at weight 2, the rest at 1. This is
+   arithmetic on stored scores, so changing a weight does not run the model.
+5. **Show** (`GET /api/jobs/{id}/ranking`). Everyone is listed, also those not yet confirmed. A
+   requirement without a clear match says "not verified" and shows the closest text. The screen
+   comes in M4.
+
+`pipeline.text_for_scoring` is the only way to get resume text for scoring. It raises an error for
+an unconfirmed text, and a database trigger refuses scores for one.
+
+A scoring task has no lease to renew: claiming it moves its due time two minutes ahead, so it comes
+back if the worker dies. A result is stored only if the claim is still the current one.
 
 ## Language model
 

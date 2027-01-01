@@ -1,16 +1,20 @@
 # shortlist (working name)
 
-A resume reading aid for recruiters. It will score each part of a resume against each thing a
-job asks for, show the exact passage behind every score, and leave every decision to a person.
+A resume reading aid for recruiters. It scores each part of a resume against each thing a job asks
+for, shows the exact passage behind every score, and leaves every decision to a person.
 
 **Status:** under construction. Today it reads PDF and Word resumes, leaves out hidden text, removes
-personal details and picks out jobs, education and skills, each with its source. There is no
-ranking yet. Removal is not complete: on unseen made-up resumes it caught 237 of 269 details
-(88%). `docs/EVALS.md` has every number, `docs/reports/` what each milestone delivered.
+personal details and picks out jobs, education and skills, each with its source. Once a person has
+confirmed a resume's text, it is ranked against the job's requirements. The ranking works over the
+API; its screen is the next milestone.
+
+Removal is not complete: on unseen made-up resumes it caught 237 of 269 details (88%), which is why
+a person confirms each text. The ranking has only been tested on made-up resumes **labelled by AI,
+not by people**, so do not use it on real applicants. `docs/EVALS.md` has every number, `docs/reports/` what each milestone delivered.
 
 ## Run it
 
-You need macOS or Linux, Docker, [uv](https://docs.astral.sh/uv/), Python 3.12 and Node 26.
+`make setup` downloads about 180 MB of model weights. You need macOS or Linux, Docker, [uv](https://docs.astral.sh/uv/), Python 3.12 and Node 26.
 
 ```sh
 make setup        # installs everything, writes .env with random local credentials
@@ -18,6 +22,8 @@ make dev          # database, API, worker and web; open http://localhost:3020
 make show-login   # in another terminal: the email and password to sign in with
 make test         # lint, type checks, backend tests, browser tests
 make evals        # measure reading, redaction and extraction on the labelled sets
+make evaluate     # compare the ranking methods; a few minutes on a laptop
+make label NAME=you   # grade resumes by hand, see docs/LABELLING.md
 ```
 
 `Ctrl+C` stops the apps, `make stop` stops the database. Made-up resumes to try are in
@@ -47,6 +53,7 @@ COMPOSE_PROJECT_NAME=shortlist2 DB_PORT=5452 API_PORT=8030 WEB_PORT=3030 make se
 |---|---|
 | `backend/src/app/` | API, worker, document parsing |
 | `web/` | Next.js app |
+| `ml/` | Training, evaluation and labelling for the ranking model |
 | `evals/` | Labelled made-up resumes and the scripts that measure against them |
 | `docs/DECISIONS.md` | Every trade-off and why |
 | `docs/ARCHITECTURE.md` | What happens to a file, step by step |

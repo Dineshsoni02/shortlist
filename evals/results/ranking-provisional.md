@@ -2,7 +2,7 @@
 
 **PROVISIONAL: labelled by AI, not by people**
 
-Jobs and resumes are made up, by two further AI agents. Agreement between two AI labellers is not human agreement.
+Jobs and resumes are made up, by two further AI agents. Agreement between two AI labellers is not human agreement: here both are the same AI model in separate sessions, reading resumes written to be clear, so it shows that the grades can be repeated, not that they are right.
 
 15 jobs, 225 pairs of job and resume. Mean over jobs, with a bootstrap 95% interval over jobs.
 Made by `make evaluate`.
@@ -11,9 +11,9 @@ Made by `make evaluate`.
 |---|---|---|---|---|
 | Random order | 0.440 [0.429, 0.452] | 0.468 [0.446, 0.491] | 0.668 [0.666, 0.670] | |
 | BM25 keywords | 0.791 [0.734, 0.849] | 0.889 [0.767, 1.000] | 0.928 [0.844, 1.000] | 0 |
-| Bi-encoder, not trained by us | 0.874 [0.840, 0.908] | 1.000 [1.000, 1.000] | 0.983 [0.950, 1.000] | 36 |
-| Pretrained cross-encoder, scores 0 to 1 | 0.856 [0.824, 0.888] | 0.967 [0.900, 1.000] | 0.983 [0.950, 1.000] | 152 |
-| Pretrained cross-encoder, raw scores | 0.873 [0.840, 0.904] | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | 152 |
+| Bi-encoder, not trained by us | 0.874 [0.840, 0.908] | 1.000 [1.000, 1.000] | 0.983 [0.950, 1.000] | 129 |
+| Pretrained cross-encoder, scores 0 to 1 | 0.856 [0.824, 0.888] | 0.967 [0.900, 1.000] | 0.983 [0.950, 1.000] | 287 |
+| Pretrained cross-encoder, raw scores | 0.873 [0.840, 0.904] | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | 287 |
 | Large LLM as the ranker | NOT MEASURED | NOT MEASURED | NOT MEASURED | NOT MEASURED |
 
 Label status of every row: PROVISIONAL: labelled by AI, not by people.
@@ -35,6 +35,12 @@ Label status of every row: PROVISIONAL: labelled by AI, not by people.
 | Pretrained cross-encoder, scores 0 to 1 | 0.759 [0.728, 0.792] |
 | Pretrained cross-encoder, raw scores | 0.803 [0.783, 0.823] |
 
+## Are the bands right?
+
+| Method | Met (grade 3) and shown as partial or strong | Absent (grade 0) but shown so |
+|---|---|---|
+| Pretrained cross-encoder, scores 0 to 1 | 55/364 (15%) | 3/642 (0%) |
+
 ## By line of work (nDCG@10, 3 jobs each, so only a hint)
 
 | Method | accounts | backend | maintenance | nursing | sales |
@@ -53,8 +59,8 @@ PROVISIONAL: labelled by AI, not by people.
 
 ## Speed on this machine
 
-- one resume: median 151 ms, slowest of 30 245 ms
-- 100 resumes, one after another: 19.0 s, 36.2 CPU seconds
+- one resume: median 294 ms, slowest of 30 644 ms
+- 100 resumes, one after another: 25.6 s, 37.9 CPU seconds
 - 3432 pairs; arm64 CPU, 8 threads, no GPU
 
 The local models have no price per use. The CPU seconds above, at your machine's price, are the cost per 100 resumes.

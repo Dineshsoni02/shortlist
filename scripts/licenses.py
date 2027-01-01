@@ -16,6 +16,21 @@ Nothing here is AGPL or GPL. Three to know about:
 - `axe-core` and `certifi` are MPL-2.0: unmodified.
 
 PyMuPDF (AGPL-3.0 or commercial) is deliberately not used.
+
+## Model weights
+
+Downloaded by `make weights` from the official model pages, at a fixed revision, each file checked
+against a sha256 in `ml/fetch.py`. Not stored in this repository.
+
+| Model | Revision | Licence on the model page | Used for |
+|---|---|---|---|
+| `cross-encoder/ms-marco-MiniLM-L6-v2` | `233902d25c440f23af6f7d6e94d2946bac0bee0a` | Apache-2.0 | Scoring, and the start of our training |
+| `sentence-transformers/all-MiniLM-L6-v2` | `1110a243fdf4706b3f48f1d95db1a4f5529b4d41` | Apache-2.0 | A baseline in the results table only |
+
+`ml/models/tuned/changed.safetensors` holds the three top layers of the first model after our
+training, so it is a modified version of an Apache-2.0 work. Its page says it was trained on the MS
+MARCO passages, which Microsoft offers for non-commercial research. Whether that limits the use of
+the weights is not settled by the licence on the page: **get legal advice before commercial use.**
 """
 
 

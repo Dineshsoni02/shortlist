@@ -26,8 +26,8 @@ import torch
 from app.ranking.engine import load
 from app.ranking.model import BiEncoder, Scorer
 from app.ranking.passages import Passage
-from app.ranking.score import total
-from ml.data import TestSet, load_set, read_resume
+from app.ranking.score import Cuts, total
+from ml.data import RankingSet, load_set, read_resume
 from ml.metrics import METRICS, bootstrap, ndcg, verdict, weighted_kappa
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -38,6 +38,7 @@ PairScores = list[list[float]]
 Method = Callable[[list[str], list[str]], PairScores]
 Numbers = dict[str, dict[str, list[float]]]  # method, measure, one value per job
 
+PRETRAINED = ROOT / "ml/models/pretrained/config.json"
 BASELINE = "Pretrained cross-encoder, scores 0 to 1"
 
 
@@ -119,7 +120,7 @@ def remembered(method: Method) -> Method:
     return run
 
 
-def measure(name: str, method: Method, test: TestSet, parts: dict[str, list[Passage]]) -> Row:
+def measure(name: str, method: Method, test: RankingSet, parts: dict[str, list[Passage]]) -> Row:
     metrics: dict[str, list[float]] = defaultdict(list)
     best: dict[tuple[str, str, str], float] = {}
     started = time.perf_counter()
@@ -139,7 +140,7 @@ def measure(name: str, method: Method, test: TestSet, parts: dict[str, list[Pass
     return Row(name, metrics, 1000 * (time.perf_counter() - started) / pairs, best)
 
 
-def chance(test: TestSet, draws: int = 2000) -> Row:
+def chance(test: RankingSet, draws: int = 2000) -> Row:
     """What a random order scores on average. Fifteen resumes per job make this high."""
     import random
 
@@ -157,7 +158,7 @@ def chance(test: TestSet, draws: int = 2000) -> Row:
     return Row("Random order", metrics, None, {})
 
 
-def llm_row(test: TestSet) -> Row | None:
+def llm_row(test: RankingSet) -> Row | None:
     """Filled in by `make evaluate-llm`, which costs money. Absent means NOT MEASURED."""
     file = RESULTS / f"llm-ranker-{test.name}.json"
     if not file.exists():
@@ -177,7 +178,7 @@ def llm_row(test: TestSet) -> Row | None:
     return row
 
 
-def per_requirement(row: Row, test: TestSet) -> list[float]:
+def per_requirement(row: Row, test: RankingSet) -> list[float]:
     """Per job: how well one requirement orders the resumes, averaged over its requirements."""
     out = []
     for job in test.jobs:
@@ -191,7 +192,24 @@ def per_requirement(row: Row, test: TestSet) -> list[float]:
     return out
 
 
-def agreement(test: TestSet) -> list[str]:
+def bands(row: Row, cuts: Cuts, test: RankingSet) -> str:
+    """How often the words shown to a recruiter fit the grade the labeller gave."""
+    shown_as: dict[int, list[bool]] = {0: [], 3: []}
+    for job in test.jobs:
+        for resume in job.resumes:
+            for ask in job.requirements:
+                grade = test.grades[job.id][resume][ask.id]
+                if grade in shown_as:
+                    score = row.pairs[job.id, resume, ask.id]
+                    shown_as[grade].append(cuts.band(score) in ("partial", "strong"))
+    met, absent = shown_as[3], shown_as[0]
+    return (
+        f"| {row.name} | {sum(met)}/{len(met)} ({100 * sum(met) / len(met):.0f}%) "
+        f"| {sum(absent)}/{len(absent)} ({100 * sum(absent) / len(absent):.0f}%) |"
+    )
+
+
+def agreement(test: RankingSet) -> list[str]:
     if not test.second:
         return ["There is no second labeller yet, so agreement is NOT MEASURED."]
     out = []
@@ -217,7 +235,7 @@ def shown(values: list[float]) -> str:
     return f"{sum(values) / len(values):.3f} [{low:.3f}, {high:.3f}]"
 
 
-def latency(scorer: Scorer, test: TestSet, parts: dict[str, list[Passage]]) -> list[str]:
+def latency(scorer: Scorer, test: RankingSet, parts: dict[str, list[Passage]]) -> list[str]:
     """One job's six requirements against 1 and 100 resumes, scored as the worker does."""
     method = squashed(cross_encoder(scorer))
     job = test.jobs[0]
@@ -250,8 +268,8 @@ def models() -> list[tuple[str, Path]]:
     return [("Fine-tuned cross-encoder", config)] if config.exists() else []
 
 
-def report(test: TestSet, *, timing: bool) -> tuple[str, Numbers]:
-    plain = load(MODELS, ROOT / "ml/models/pretrained/config.json")
+def report(test: RankingSet, *, timing: bool) -> tuple[str, Numbers]:
+    plain = load(MODELS, PRETRAINED)
     parts = {name: read_resume(text, plain.pairs.count) for name, text in test.texts.items()}
     everything = [p.text for found in parts.values() for p in found]
     raw = remembered(cross_encoder(plain))
@@ -318,6 +336,15 @@ def report(test: TestSet, *, timing: bool) -> tuple[str, Numbers]:
         "| Method | nDCG@10 |",
         "|---|---|",
         *(f"| {r.name} | {shown(per_requirement(r, test))} |" for r in rows if r.pairs),
+        "",
+        "## Are the bands right?",
+        "",
+        "| Method | Met (grade 3) and shown as partial or strong | Absent (grade 0) but shown so |",
+        "|---|---|---|",
+        *(
+            bands(by_name[name], Cuts.load(config), test)
+            for name, config in ((BASELINE, PRETRAINED), *models())
+        ),
         "",
         "## By line of work (nDCG@10, 3 jobs each, so only a hint)",
         "",

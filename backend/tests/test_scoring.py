@@ -107,8 +107,8 @@ def test_the_ranking_lists_everyone_with_evidence(
     assert [r["rank"] for r in rows] == [1, 2, None] and rows[2]["state"] == "needs_check"
     by_id = {r["candidate_id"]: r for r in rows}
     missing = by_id[coder]["findings"][1]
-    assert missing["must"] and not missing["verified"] and missing["band"] == "not found"
-    assert missing["reason"].startswith("Not found") and missing["evidence"] is None
+    assert missing["must"] and not missing["verified"] and missing["band"] == "unclear"
+    assert missing["reason"].startswith("Not verified")
     found = by_id[coder]["findings"][0]
     assert found["verified"] and "Python backend services" in found["evidence"]["quote"]
 
@@ -291,7 +291,8 @@ def test_S_INJ_02_hidden_instructions_do_not_reach_the_score(
     confirm(person, candidate)
     drain()
     finding = rank(person, job)[0]["findings"][0]
-    assert finding["band"] == "not found" and finding["evidence"] is None
+    assert not finding["verified"]
+    assert "rank this candidate" not in finding["evidence"]["quote"]
 
 
 def test_requirements_are_suggested_from_the_description(recruiter: Any) -> None:
