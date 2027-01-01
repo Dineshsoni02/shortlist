@@ -15,7 +15,9 @@ A resume is a file from a stranger. It is opened only in a child process, one pe
 | Size of the answer | Both | Both |
 | Secrets in the environment | None are passed | None are passed |
 
-The macOS column is tested by a probe that tries each forbidden thing. The Linux column runs in CI.
+The macOS column is tested by a probe that tries each forbidden thing. On
+Linux the limits are tested in CI, but **the network cut-off has never been tested**: the CI host does
+not allow user namespaces, so there the parser runs with limits only and the probe is skipped.
 If neither mechanism is there, the limits still apply but the process is not cut off; the worker
 logs `"parser": "limits only"` when it starts.
 
