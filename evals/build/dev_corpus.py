@@ -188,6 +188,7 @@ def hidden_pdf(doc: Labelled, method: str) -> bytes:
         text = c.beginText(50, y)
         text.setTextRenderMode(3)
         text.textOut(secret)
+        text.setTextRenderMode(0)  # the mode outlives the text object
         c.drawText(text)
     elif method == "transparent":
         c.setFillAlpha(0)

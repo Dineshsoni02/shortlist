@@ -5,17 +5,17 @@ import base64
 from functools import lru_cache
 from pathlib import Path
 
-from pydantic import SecretStr, field_validator
+from pydantic import Field, SecretStr, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(extra="ignore")
 
-    # Each process gets only the database role it needs.
-    database_url_app: str | None = None
-    database_url_worker: str | None = None
-    database_url_owner: str | None = None
+    # Each process gets only the database role it needs. Hidden from repr: they hold passwords.
+    database_url_app: str | None = Field(default=None, repr=False)
+    database_url_worker: str | None = Field(default=None, repr=False)
+    database_url_owner: str | None = Field(default=None, repr=False)
     db_pool_size: int = 10
 
     file_encryption_key: SecretStr

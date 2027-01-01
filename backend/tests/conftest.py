@@ -44,7 +44,7 @@ os.environ.update(
 )
 
 from app.auth import hasher  # noqa: E402
-from app.cli import alembic_config  # noqa: E402
+from app.cli import alembic_config, bootstrap  # noqa: E402
 from app.config import Settings, get_settings  # noqa: E402
 from app.db import make_engine  # noqa: E402
 from app.main import create_app  # noqa: E402
@@ -71,6 +71,8 @@ def owner(settings: Settings) -> Iterator[Engine]:
     """Owner connection: only for arranging data and inspecting it past row security."""
     admin_sql(f'CREATE DATABASE "{TEST_DB}"')
     assert settings.database_url_owner
+    assert settings.database_url_app and settings.database_url_worker
+    bootstrap(settings.database_url_owner, settings.database_url_app, settings.database_url_worker)
     try:
         command.upgrade(alembic_config(settings.database_url_owner), "head")
         engine = create_engine(settings.database_url_owner)

@@ -1,4 +1,4 @@
-.PHONY: setup db dev show-login lint types unit e2e test audit licenses stop
+.PHONY: setup db dev show-login lint types unit e2e test audit licenses stop evals evals-model
 PY = cd backend && uv run --env-file ../.env
 
 setup:            ## install everything and write .env
@@ -39,6 +39,12 @@ audit:
 
 stop:             ## stop the database container (data is kept)
 	docker compose stop
+
+evals:            ## measure on the labelled sets; SET=dev for one, with its misses
+	$(PY) python ../evals/measure.py $(if $(SET),$(SET) --misses)
+
+evals-model:      ## the same extraction measures with the paid model; needs ANTHROPIC_API_KEY
+	$(PY) python ../evals/measure.py --model
 
 licenses:         ## regenerate docs/LICENSES.md
 	backend/.venv/bin/python scripts/licenses.py
