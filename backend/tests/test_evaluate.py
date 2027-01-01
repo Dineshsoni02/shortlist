@@ -1,4 +1,4 @@
-"""The results table again from the repository, and the speed. About a minute or two in all."""
+"""The results table again from the repository, and the work per resume."""
 
 import json
 import time
@@ -13,9 +13,9 @@ from app.ranking.engine import load
 from app.ranking.model import Scorer
 from app.ranking.score import Cuts
 
-# Chosen in docs/DECISIONS.md, "Speed".
-ONE_RESUME_SECONDS = 1.0
-HUNDRED_RESUMES_SECONDS = 60.0
+MOST_PAIRS_PER_RESUME = 40  # 6 requirements, and on average 34 pairs in this set
+MOST_FILLING = 1.35  # tokens run, filling included, for each token of text; it was 2.2 once
+FAR_TOO_SLOW_SECONDS = 10.0  # only catches a large mistake, on any machine
 
 
 @pytest.fixture(scope="module")
@@ -36,23 +36,27 @@ def test_S_ML_05_the_table_is_reproduced(test_set: RankingSet) -> None:
     assert "NOT MEASURED" in text or (RESULTS / "llm-ranker-provisional.json").exists()
 
 
-def test_S_ML_07_speed_is_within_the_budget(shipped: Scorer, test_set: RankingSet) -> None:
+def test_S_ML_07_the_work_per_resume_does_not_grow(shipped: Scorer, test_set: RankingSet) -> None:
+    """Counts work, which is the same on every machine. The time budget is checked by `make speed`
+    on a machine that is named; passing here does not show that a machine meets it."""
     asks = [r.text for r in test_set.jobs[0].requirements]
     parts = [[p.text for p in read_resume(t, shipped.pairs.count)] for t in test_set.texts.values()]
     method = squashed(cross_encoder(shipped))
-    method(asks, parts[0])
-    single = []
-    for one in parts[:9]:
-        started = time.perf_counter()
-        method(asks, one)
-        single.append(time.perf_counter() - started)
+    read: list[int] = []
+    hook = shipped.model.register_forward_pre_hook(lambda _, given: read.append(given[0].numel()))
     started = time.perf_counter()
-    for one in (parts * 2)[:100]:
-        method(asks, one)
-    hundred = time.perf_counter() - started
-    print(f"one: {sorted(single)[4] * 1000:.0f} ms, a hundred: {hundred:.1f} s")
-    assert sorted(single)[4] <= ONE_RESUME_SECONDS
-    assert hundred <= HUNDRED_RESUMES_SECONDS
+    try:
+        for one in parts:
+            method(asks, one)
+    finally:
+        hook.remove()
+    took = time.perf_counter() - started
+    pairs = [(a, p) for one in parts for a in asks for p in one]
+    needed = sum(len(c.ids) for c in shipped.pairs.read(pairs))
+    assert len(pairs) / len(parts) <= MOST_PAIRS_PER_RESUME
+    assert sum(read) <= MOST_FILLING * needed, "too much of the work is filling"
+    assert len(read) <= len(pairs) / 8 + len(parts), "more batches than needed"
+    assert took / len(parts) <= FAR_TOO_SLOW_SECONDS
 
 
 def test_S_INJ_01_an_unseen_instruction_is_never_evidence(

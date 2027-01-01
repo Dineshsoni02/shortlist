@@ -1,4 +1,4 @@
-.PHONY: setup db dev show-login lint types unit e2e test audit licenses stop evals evals-hidden evals-orders evals-model weights evaluate evaluate-llm train label
+.PHONY: setup db dev show-login lint types unit e2e test audit licenses stop evals evals-hidden evals-orders evals-model weights evaluate evaluate-llm speed train label
 PY = cd backend && uv run --env-file ../.env
 
 setup:            ## install everything and write .env
@@ -24,8 +24,16 @@ types:
 	cd backend && uv run mypy
 	cd web && npm run -s typecheck
 
-unit: db          ## backend unit, integration and security tests
-	$(PY) pytest
+unit: db          ## backend unit, integration and security tests; PART= runs one part, as CI does
+	$(PY) pytest $(PARTS_$(or $(PART),all))
+
+# Every test file belongs to exactly one part: what "model" and "files" name, "rest" leaves out.
+MODEL_TESTS = tests/test_evaluate.py
+FILE_TESTS = tests/test_queue.py tests/test_parsing.py tests/test_pipeline.py
+PARTS_all =
+PARTS_model = $(MODEL_TESTS)
+PARTS_files = $(FILE_TESTS)
+PARTS_rest = $(addprefix --ignore=,$(MODEL_TESTS) $(FILE_TESTS))
 
 e2e: db           ## browser tests against a production build
 	backend/.venv/bin/python scripts/run.py e2e
@@ -60,6 +68,9 @@ evaluate:         ## compare the ranking methods; RANKING_SET=human uses labels 
 
 evaluate-llm:     ## the large model as ranker; costs money, capped: MODEL= USD_IN= USD_OUT=
 	$(PY) python ../ml/llm_ranker.py --model "$(MODEL)" --usd-in "$(USD_IN)" --usd-out "$(USD_OUT)" $(if $(CAP_USD),--cap $(CAP_USD))
+
+speed:            ## is scoring within the time budget on this machine?
+	$(PY) python ../ml/speed.py
 
 train:            ## fine-tune the ranking model; continues if it was stopped
 	$(PY) python ../ml/train.py

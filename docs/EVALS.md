@@ -102,7 +102,8 @@ detector. "Silent" means the hidden words reached the resume text and nothing wa
 
 ## Ranking
 
-The table is `evals/results/ranking-provisional.md`, made by `make evaluate`. All labels are **PROVISIONAL: labelled by AI, not by people**.
+The table is `evals/results/ranking-provisional.md`, made by `make evaluate`. Read
+`MODEL_CARD.md` with it. All labels are **PROVISIONAL: labelled by AI, not by people**.
 
 ## Sentences that tell the software how to judge
 
@@ -121,3 +122,18 @@ had not seen the patterns. The patterns have not been changed since.
 
 `evals/results/round1-heldout-da30365.txt` and `evals/results/round2-heldout-89856cf.txt`, each
 with every miss. In the first file the set is called `heldout`; it is `round1` now.
+
+## What CI shows
+
+CI runs every check of `make test` and `make audit`, in parallel jobs. Each test file is in exactly
+one part; a new file falls into the part "rest".
+
+- **It shows** that the code behaves as tested, that the results table comes out the same from the
+  repository, and that the work per resume has not grown: pairs, batches and filling are counted.
+- **It does not show speed.** The machines are shared and their times vary. The only limit there, 10
+  seconds per resume, catches a large mistake and nothing finer. The time budget is checked with
+  `make speed`, and the machine is named in `evals/results/speed.txt`. When CI still timed it, it
+  missed the budget.
+- **It does not show quality.** The table is PROVISIONAL: labelled by AI, not by people.
+- One test is skipped there: reading files without a container needs an isolation tool that the CI
+  machine does not offer.

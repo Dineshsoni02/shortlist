@@ -1,5 +1,6 @@
 """The training loop on a tiny model, and the files it leaves behind."""
 
+import json
 from dataclasses import replace
 from pathlib import Path
 from typing import Any
@@ -7,10 +8,11 @@ from typing import Any
 import pytest
 import torch
 from ml.data import Group, load_training
-from ml.train import Config, choose_trained, cuts, learning_rate, loss_of, train
+from ml.train import Config, check, choose_trained, cuts, learning_rate, loss_of, train
 
 from app.config import get_settings
-from app.ranking.model import MAX_TOKENS, CrossEncoder, Encoder, Pairs
+from app.ranking.engine import load
+from app.ranking.model import MAX_TOKENS, CrossEncoder, Encoder, Pairs, load_weights
 from conftest import BACKEND
 
 TUNED = BACKEND.parent / "ml/models/tuned"
@@ -111,3 +113,21 @@ def test_every_training_pair_fits_the_model() -> None:
         for group in side:
             tokens, _, _ = pairs.batch([(group.requirement, t) for t in group.texts])
             assert tokens.shape[1] <= MAX_TOKENS
+
+
+def test_the_trained_file_is_safe_small_and_belongs_to_the_base_model() -> None:
+    about = json.loads((TUNED / "config.json").read_text())
+    log = json.loads((TUNED / "training.json").read_text())
+    weights = load_weights(TUNED / about["weights"])
+    layers = log["kept"]["layers"]
+    allowed = tuple(f"bert.encoder.layer.{n}." for n in range(6 - layers, 6))
+    assert all(n.startswith((*allowed, "bert.pooler.", "classifier.")) for n in weights)
+    kept = [t for t in log["tried"] if t["config"] == log["kept"]]
+    assert kept[0]["validation"]["loss"] == min(t["validation"]["loss"] for t in log["tried"])
+    scorer = load(get_settings().models_dir, TUNED / "config.json")
+    _, validation = load_training()
+    # The saved half-precision weights still give the validation result of the training log.
+    found = check(scorer.model, validation, scorer.pairs, Config(**log["kept"]), CPU)
+    assert found["pairs_in_order"] == pytest.approx(
+        kept[0]["validation"]["pairs_in_order"], abs=0.01
+    )

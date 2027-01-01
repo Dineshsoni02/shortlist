@@ -140,3 +140,33 @@ it. The job that deletes comes in M5.
 
 **Requirements are suggested by rules** and saved only by a person. How good the suggestions are is
 NOT MEASURED.
+
+## The trained model (M3)
+
+**The fine-tuned model is not used.** It ranks worse than the one it started from. Keeping it in use
+because it was the plan's "contribution" would harm the person reading the list.
+
+**It was not trained again after the test.** An obvious idea for a better run exists (see the model
+card). Trying it against the same test set would be tuning on it.
+
+**Three top layers trained, not all.** The saved file is 11 MB and fits in git, and 576 passages are
+few. All six layers were not tried.
+
+**The pretrained model stays in use although the bi-encoder is level with it and about four times
+cheaper.** Reason: no clear difference either way, and the cross-encoder is what the plan, the
+evidence view and the tests are built around. With labels by people this should be decided again,
+and the cheaper one should win a tie.
+
+**The product does not say "not found" with the model in use.** Measured, it recognises 15% of the
+requirements that are met, so "not found" would be untrue for most of them. It says "no clear
+match" and shows the closest text. Cost: S-EVD-03 in its strict form waits for a model whose low
+scores mean something.
+
+**Speed.** Budget on a CPU, for 6 requirements: 1 second for one resume, 60 seconds for 100.
+`make speed` checks it and names the machine. CI cannot: on a shared machine a time limit fails at
+random. There, `test_S_ML_07` counts the work instead: pairs, batches, and tokens run per token of
+text. A limit of 10 seconds per resume only catches a large mistake. Pairs of similar length now run
+together in batches of 8, which removed most of the filling. No quantisation: not needed.
+
+**Intervals over jobs, 10,000 draws, fixed seed.** The difference job by job is printed as well but
+does not change the wording.

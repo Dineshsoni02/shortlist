@@ -16,7 +16,7 @@ from pathlib import Path
 
 import torch
 from safetensors.torch import load_file
-from tokenizers import Tokenizer
+from tokenizers import Encoding, Tokenizer
 from torch import Tensor, nn
 from torch.nn import functional
 
@@ -184,22 +184,33 @@ class Pairs:
     def count(self, text: str) -> int:
         return len(self.tokenizer.encode(text, add_special_tokens=False).ids)
 
-    def batch(
-        self, pairs: Sequence[tuple[str, str | None]], device: torch.device | str = "cpu"
-    ) -> tuple[Tensor, Tensor, Tensor]:
+    def read(self, pairs: Sequence[tuple[str, str | None]]) -> list[Encoding]:
         coded = [self.tokenizer.encode(a if b is None else (a, b)) for a, b in pairs]
-        longest = max(len(c.ids) for c in coded)
+        longest = max((len(c.ids) for c in coded), default=0)
         if longest > MAX_TOKENS:
             raise TooLong(f"{longest} tokens, the model reads {MAX_TOKENS}")
+        return coded
 
-        def pad(rows: list[list[int]]) -> Tensor:
+    @staticmethod
+    def pad(
+        coded: Sequence[Encoding], device: torch.device | str = "cpu"
+    ) -> tuple[Tensor, Tensor, Tensor]:
+        """Equal lengths, as a tensor needs. The mask tells the model what is only filling."""
+        longest = max(len(c.ids) for c in coded)
+
+        def fill(rows: list[list[int]]) -> Tensor:
             return torch.tensor([r + [0] * (longest - len(r)) for r in rows], device=device)
 
         return (
-            pad([c.ids for c in coded]),
-            pad([c.attention_mask for c in coded]),
-            pad([c.type_ids for c in coded]),
+            fill([c.ids for c in coded]),
+            fill([c.attention_mask for c in coded]),
+            fill([c.type_ids for c in coded]),
         )
+
+    def batch(
+        self, pairs: Sequence[tuple[str, str | None]], device: torch.device | str = "cpu"
+    ) -> tuple[Tensor, Tensor, Tensor]:
+        return self.pad(self.read(pairs), device)
 
 
 class Scorer:
@@ -215,13 +226,15 @@ class Scorer:
         self.version = version
 
     @torch.inference_mode()
-    def raw(self, pairs: Sequence[tuple[str, str]], batch_size: int = 32) -> list[float]:
-        """Scores in the order given. Similar lengths run together, which saves padding."""
-        order = sorted(range(len(pairs)), key=lambda i: (len(pairs[i][0]) + len(pairs[i][1]), i))
+    def raw(self, pairs: Sequence[tuple[str, str]], batch_size: int = 8) -> list[float]:
+        """Scores in the order given. Pairs of similar length run together: in batches of 32 in
+        the given order the filling was more than half of the work."""
+        coded = self.pairs.read(pairs)
+        order = sorted(range(len(pairs)), key=lambda i: (len(coded[i].ids), i))
         out = [0.0] * len(pairs)
         for at in range(0, len(order), batch_size):
             rows = order[at : at + batch_size]
-            found = self.model(*self.pairs.batch([pairs[i] for i in rows]))
+            found = self.model(*self.pairs.pad([coded[i] for i in rows]))
             for i, score in zip(rows, found.tolist(), strict=True):
                 out[i] = score
         return out

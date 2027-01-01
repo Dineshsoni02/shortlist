@@ -10,7 +10,8 @@ API; its screen is the next milestone.
 
 Removal is not complete: on unseen made-up resumes it caught 237 of 269 details (88%), which is why
 a person confirms each text. The ranking has only been tested on made-up resumes **labelled by AI,
-not by people**, so do not use it on real applicants. `docs/EVALS.md` has every number, `docs/reports/` what each milestone delivered.
+not by people**, so do not use it on real applicants. A model trained
+here ranked worse than the published one and is not used (`docs/MODEL_CARD.md`). `docs/EVALS.md` has every number, `docs/reports/` what each milestone delivered.
 
 ## Run it
 
@@ -23,6 +24,7 @@ make show-login   # in another terminal: the email and password to sign in with
 make test         # lint, type checks, backend tests, browser tests
 make evals        # measure reading, redaction and extraction on the labelled sets
 make evaluate     # compare the ranking methods; a few minutes on a laptop
+make speed        # is scoring within the time budget on this machine?
 make label NAME=you   # grade resumes by hand, see docs/LABELLING.md
 ```
 
@@ -56,6 +58,7 @@ COMPOSE_PROJECT_NAME=shortlist2 DB_PORT=5452 API_PORT=8030 WEB_PORT=3030 make se
 | `ml/` | Training, evaluation and labelling for the ranking model |
 | `evals/` | Labelled made-up resumes and the scripts that measure against them |
 | `docs/DECISIONS.md` | Every trade-off and why |
+| `docs/MODEL_CARD.md` | The ranking model: results, data, limits |
 | `docs/ARCHITECTURE.md` | What happens to a file, step by step |
 | `docs/PRIVACY.md` | What is stored, and what leaves the machine |
 | `docs/EVALS.md` | Every measured number, with the command that produced it |
