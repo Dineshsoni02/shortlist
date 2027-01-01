@@ -143,6 +143,9 @@ NOT MEASURED.
 
 ## The trained model (M3)
 
+These entries describe the first attempt. The model in use today came later: "The second training"
+below.
+
 **The fine-tuned model is not used.** It ranks worse than the one it started from. Keeping it in use
 because it was the plan's "contribution" would harm the person reading the list.
 
@@ -170,6 +173,57 @@ together in batches of 8, which removed most of the filling. No quantisation: no
 
 **Intervals over jobs, 10,000 draws, fixed seed.** The difference job by job is printed as well but
 does not change the wording.
+
+## The second training (M4)
+
+**The trained model is in use**, because the rule written before the training was met in all five
+points (`TRAINING-2.md`). Rejected: waiting for labels by people. They may never come, the rule was
+agreed, and the model can be changed back with one setting. Cost: the gain may partly be the taste of
+the one AI model that wrote and graded everything.
+
+**No third attempt**, whatever idea comes up. Each look at the same tests makes them worth less.
+
+**The more sensitive model was kept although text aimed at the software moves it more** (33 of 555
+places, before 22). The rule did not name this. Changing the rule after seeing the result would be
+worse. The number is on the screen.
+
+**No levels of certainty on the screen.** Strong, partial and weak did not hold up. There are two
+states, "Likely about this" and "Not verified", and always the closest text.
+
+**Total years are shown, not scored.** Scoring them made the validation value fall.
+
+## Decisions by people (M4)
+
+**LangGraph only for the decision step,** with the saved state in Postgres. It gives the pause that
+survives a restart. Everything else stays in the queue. Cost: 18 more packages.
+
+**The order of work is in code, not chosen by a model.** So there is no loop that could run away; the
+limit of steps is there all the same.
+
+**Confirming is a second request by the same person.** A second person would be safer. Small teams do not
+have one, so it would be skipped or faked.
+
+**trajcheck runs in the tests only.** It checks the recorded steps: no status change without an approval
+before it. The wheel is in `backend/vendor/` with its hash in the lock file, because it is published nowhere.
+
+**Weights are saved as they are moved,** not with a button, because they only change the arithmetic. They
+belong to the job, so colleagues see the same order.
+
+## Deletion (M5)
+
+**Rows at once, files by the worker.** A file cannot be part of a transaction. A trigger notes it, so no way of
+deleting can forget it. Once an hour the worker also looks for files that nothing points to.
+
+**Deletions are repeated after a restore,** from a log outside the database. Rejected: taking the person out
+of old backups, which would mean rewriting them.
+
+**A restore goes only into a new database.** It can never overwrite anything.
+
+**The activity log stays after a deletion.** Somebody has to be able to show that the deletion happened. It
+holds random ids only.
+
+**The demo is an ordinary organisation that ends.** The same rules, screens and deletion apply, so there
+is no second code path that could leak. Cost: a visitor has to confirm a text like a recruiter.
 
 ## Fairness (M5)
 

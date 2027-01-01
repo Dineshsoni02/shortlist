@@ -34,6 +34,7 @@ class Org(Base):
     id: Mapped[uuid.UUID] = _id()
     name: Mapped[str]
     created_at: Mapped[datetime] = _now()
+    expires_at: Mapped[datetime | None]  # a demo: deleted with everything in it
 
 
 class User(Base):
@@ -265,4 +266,49 @@ class PairScore(Base):
     passage_end: Mapped[int]
     score: Mapped[float]
     model_version: Mapped[str]
+    created_at: Mapped[datetime] = _now()
+
+
+class Approval(Base):
+    """A question to a person: may this candidate's status change like this?"""
+
+    __tablename__ = "approvals"
+    id: Mapped[uuid.UUID] = _id()
+    org_id: Mapped[uuid.UUID]
+    candidate_id: Mapped[uuid.UUID]
+    thread_id: Mapped[uuid.UUID]
+    new_status: Mapped[str]
+    old_status: Mapped[str]
+    args_hash: Mapped[str]
+    status: Mapped[str] = mapped_column(server_default="pending")
+    outcome: Mapped[str | None]
+    reason: Mapped[str | None]
+    requested_by: Mapped[uuid.UUID | None]
+    decided_by: Mapped[uuid.UUID | None]
+    decided_at: Mapped[datetime | None]
+    expires_at: Mapped[datetime]
+    created_at: Mapped[datetime] = _now()
+
+
+class Decision(Base):
+    """What a person decided. Only added to; the latest row is the candidate's status."""
+
+    __tablename__ = "decisions"
+    id: Mapped[int] = mapped_column(BigInteger, Identity(always=True), primary_key=True)
+    org_id: Mapped[uuid.UUID]
+    candidate_id: Mapped[uuid.UUID]
+    approval_id: Mapped[uuid.UUID]
+    status: Mapped[str]
+    decided_by: Mapped[uuid.UUID | None]
+    created_at: Mapped[datetime] = _now()
+
+
+class Deletion(Base):
+    """Something that was deleted, until the worker has removed its file and logged it."""
+
+    __tablename__ = "deletions"
+    id: Mapped[int] = mapped_column(BigInteger, Identity(always=True), primary_key=True)
+    kind: Mapped[str]
+    subject: Mapped[uuid.UUID]
+    storage_key: Mapped[uuid.UUID | None]
     created_at: Mapped[datetime] = _now()

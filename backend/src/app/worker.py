@@ -9,9 +9,10 @@ import uuid
 from sqlalchemy import Engine, delete, func
 from sqlalchemy.dialects.postgresql import insert
 
-from app import pipeline, queue, scoring
+from app import deletion, pipeline, queue, scoring
 from app.config import Settings, get_settings
 from app.db import assert_safe_role, make_engine, transaction
+from app.decisions import close_overdue
 from app.logs import log, setup_logging
 from app.models import WorkerHeartbeat
 from app.parsing.sandbox import isolation
@@ -27,6 +28,7 @@ class Worker:
         self.stopping = threading.Event()
         self.held: dict[uuid.UUID, queue.Claim] = {}
         self.lock = threading.Lock()
+        self.expired_at = self.swept_at = float("-inf")  # so both run at the first beat
 
     def run_one(self) -> bool:
         """Take one task if there is one. Returns whether it did."""
@@ -80,6 +82,15 @@ class Worker:
             held = list(self.held.values())
         queue.renew(self.engine, held, self.settings.lease_seconds)
         queue.sweep(self.engine)
+        close_overdue(self.engine)
+        deletion.finish(self.engine, self.settings)
+        now = time.monotonic()
+        if now - self.expired_at >= 60:
+            self.expired_at = now
+            deletion.expire(self.engine, self.settings)
+        if now - self.swept_at >= 3600:
+            self.swept_at = now
+            deletion.strays(self.engine)
 
     def run(self) -> None:
         threads = [

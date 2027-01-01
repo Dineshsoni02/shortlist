@@ -13,9 +13,11 @@ from sqlalchemy.orm import Session
 
 from app.config import Settings
 from app.db import tenant, transaction
+from app.decisions import UNDECIDED
 from app.logs import log
 from app.models import (
     Candidate,
+    Decision,
     Document,
     ExtractedField,
     Flag,
@@ -225,11 +227,14 @@ def _score(engine: Engine, settings: Settings, item: Claim) -> bool:
 @dataclass(frozen=True)
 class Ranked:
     candidate_id: uuid.UUID
-    filename: str
+    number: int  # in order of arrival. File names often hold a person's name
     state: str  # ranked, needs_check, waiting, failed or unread
     total: float
     findings: list[Finding]
     model_version: str | None
+    decision: str
+    months: int
+    months_approximate: bool
 
 
 def ranking(
@@ -240,7 +245,12 @@ def ranking(
     cuts = Cuts.load(settings.scoring_model)
     rows = session.execute(
         select(
-            Candidate, Document.checked_at, ScoringTask.attempts, ScoringTask.run_after < func.now()
+            Candidate,
+            Document.experience_months,
+            Document.experience_approximate,
+            Document.checked_at,
+            ScoringTask.attempts,
+            ScoringTask.run_after < func.now(),
         )
         .outerjoin(
             Document,
@@ -268,8 +278,22 @@ def ranking(
             Scored(str(p.requirement_id), p.kind, p.passage_start, p.passage_end, p.score)
         )
         versions[p.candidate_id] = p.model_version
+    decided: dict[uuid.UUID, str] = {
+        d.candidate_id: d.status
+        for d in session.execute(
+            select(Decision.candidate_id, Decision.status)
+            .join(
+                Candidate,
+                (Candidate.org_id == Decision.org_id) & (Candidate.id == Decision.candidate_id),
+            )
+            .where(Candidate.org_id == org_id, Candidate.job_id == job_id)
+            .order_by(Decision.id)
+        )
+    }
     out = []
-    for candidate, checked_at, attempts, overdue in rows:
+    for number, (candidate, months, approximate, checked_at, attempts, overdue) in enumerate(
+        rows, 1
+    ):
         found = score.best(pairs[candidate.id])
         if checked_at is None:
             state = "needs_check"
@@ -281,13 +305,16 @@ def ranking(
         out.append(
             Ranked(
                 candidate.id,
-                candidate.filename,
+                number,
                 state,
                 round(score.total(requirements, {k: v.score for k, v in found.items()}), 4)
                 if ranked
                 else 0.0,
                 [score.explain(r, found.get(r.id), cuts) for r in requirements] if ranked else [],
                 versions.get(candidate.id),
+                decided.get(candidate.id, UNDECIDED),
+                months or 0,
+                bool(approximate),
             )
         )
     return sorted(out, key=lambda r: (r.state != "ranked", -r.total))

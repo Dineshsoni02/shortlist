@@ -16,6 +16,7 @@ from starlette.types import ASGIApp, Message, Receive, Scope, Send
 from app.auth import RateLimiter
 from app.config import Settings, get_settings
 from app.db import assert_safe_role, make_engine, transaction
+from app.decisions import Decisions
 from app.logs import log, request_id, setup_logging
 from app.models import WorkerHeartbeat
 from app.routes import router
@@ -104,15 +105,18 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         raise SystemExit("DATABASE_URL_APP is required")
     engine = make_engine(settings.database_url_app, settings.db_pool_size)
     assert_safe_role(engine)
+    decisions = Decisions(engine, settings)
 
     @asynccontextmanager
     async def lifespan(_: FastAPI) -> AsyncIterator[None]:
         yield
+        decisions.close()
         engine.dispose()
 
     app = FastAPI(lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
     app.state.settings = settings
     app.state.engine = engine
+    app.state.decisions = decisions
     app.state.limiter = RateLimiter()
     app.include_router(router, prefix="/api")
 

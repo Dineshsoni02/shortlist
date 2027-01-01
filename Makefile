@@ -1,4 +1,4 @@
-.PHONY: setup db dev show-login lint types unit e2e test audit licenses stop evals evals-hidden evals-orders evals-model weights evaluate evaluate-llm speed train train2 try-years label
+.PHONY: setup db dev show-login lint types unit e2e test audit licenses stop evals evals-hidden evals-orders evals-model weights evaluate evaluate-llm speed train train2 try-years label evals-fairness load backup restore
 PY = cd backend && uv run --env-file ../.env
 
 setup:            ## install everything and write .env
@@ -28,14 +28,13 @@ unit: db          ## backend unit, integration and security tests; PART= runs on
 	$(PY) pytest $(PARTS_$(or $(PART),all))
 
 # Every test file belongs to exactly one part: "rest" has all that the others do not name.
-TABLE_TESTS = tests/test_evaluate.py
-TUNED_TESTS = tests/test_evaluate_tuned.py
+MODEL_TESTS = tests/test_evaluate.py tests/test_evaluate_tuned.py
 FILE_TESTS = tests/test_queue.py tests/test_parsing.py tests/test_pipeline.py
 PARTS_all =
-PARTS_table = $(TABLE_TESTS)
-PARTS_tuned = $(TUNED_TESTS)
+PARTS_first = $(MODEL_TESTS) -k provisional
+PARTS_harder = $(MODEL_TESTS) -k harder
 PARTS_files = $(FILE_TESTS)
-PARTS_rest = $(addprefix --ignore=,$(TABLE_TESTS) $(TUNED_TESTS) $(FILE_TESTS))
+PARTS_rest = $(addprefix --ignore=,$(MODEL_TESTS) $(FILE_TESTS))
 
 e2e: db           ## browser tests against a production build
 	backend/.venv/bin/python scripts/run.py e2e
@@ -85,6 +84,15 @@ try-years:        ## does a passage with the total years help? validation set on
 
 train2:           ## the second attempt, see docs/TRAINING-2.md
 	$(PY) python ../ml/train2.py
+
+load: db          ## 300 made-up resumes through an API and worker of their own: time and bottleneck
+	backend/.venv/bin/python scripts/run.py load
+
+backup:           ## encrypted copy of the database and files; copies older than BACKUP_DAYS are deleted
+	$(PY) python ../scripts/backup.py backup
+
+restore:          ## into a new, empty database: FROM=file INTO=name; then applies later deletions
+	$(PY) python ../scripts/backup.py restore "$(FROM)" "$(INTO)"
 
 label:            ## grade resumes by hand: NAME=yourname, SECOND=1 for the second person
 	$(PY) python ../ml/label.py --name "$(NAME)" $(if $(SECOND),--second)

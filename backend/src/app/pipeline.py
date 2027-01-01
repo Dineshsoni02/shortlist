@@ -3,6 +3,7 @@
 Personal details are removed before anything is extracted, so neither the extraction rules nor a
 language model ever works on the original text."""
 
+import uuid
 from bisect import bisect_right
 from collections.abc import Callable
 from dataclasses import dataclass
@@ -18,14 +19,14 @@ from app.dates import Experience, experience
 from app.db import tenant
 from app.extract import Item, extract
 from app.logs import log
-from app.models import Document, ExtractedField, Flag, LlmUsage, ResumeFile, ResumeSection
+from app.models import Document, ExtractedField, Flag, LlmUsage, Org, ResumeFile, ResumeSection
 from app.parsing.model import NOTES, REASONS, Parsed, Refused
 from app.parsing.sandbox import parse
 from app.ranking import orders
 from app.sections import Section, assemble
 from app.states import Status
 
-PARSER_VERSION = "2"
+PARSER_VERSION = "3"
 
 FLAGS = {
     **NOTES,
@@ -148,6 +149,13 @@ def _settle(engine: Engine, item: queue.Claim, difference: float) -> None:
 _breaker = llm.Breaker()
 
 
+def _is_demo(engine: Engine, org_id: uuid.UUID) -> bool:
+    """A visitor can never cause a paid call."""
+    with tenant(engine, org_id) as session:
+        ends = session.scalar(select(Org.expires_at).where(Org.id == org_id))
+    return ends is not None
+
+
 def _model(
     engine: Engine, item: queue.Claim, settings: Settings, model: llm.Model | None
 ) -> Extractor | None:
@@ -186,6 +194,8 @@ def process(
         return Status.FAILED, refusal.code
 
     queue.progress(engine, item, "extracting", 60)
+    if model is None and _is_demo(engine, item.org_id):
+        settings = settings.model_copy(update={"llm_extraction": False})
     method = f"{settings.llm_model} {llm.PROMPT_VERSION}"
     result = analyse(
         parsed, datetime.now(UTC).date(), _model(engine, item, settings, model), method

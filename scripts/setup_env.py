@@ -51,6 +51,7 @@ def main() -> None:
         "SEED_USER_EMAIL=recruiter@demo.example",
         f"SEED_USER_PASSWORD={secrets.token_urlsafe(12)}",
         "LLM_EXTRACTION=false",
+        "DEMO_ENABLED=true",
     ]
     fd = os.open(ENV, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
     with os.fdopen(fd, "w") as handle:

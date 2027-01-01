@@ -20,10 +20,15 @@ against a sha256 in `ml/fetch.py`. Not stored in this repository.
 | `cross-encoder/ms-marco-MiniLM-L6-v2` | `233902d25c440f23af6f7d6e94d2946bac0bee0a` | Apache-2.0 | Scoring, and the start of our training |
 | `sentence-transformers/all-MiniLM-L6-v2` | `1110a243fdf4706b3f48f1d95db1a4f5529b4d41` | Apache-2.0 | A baseline in the results table only |
 
-`ml/models/tuned/changed.safetensors` holds the three top layers of the first model after our
-training, so it is a modified version of an Apache-2.0 work. Its page says it was trained on the MS
-MARCO passages, which Microsoft offers for non-commercial research. Whether that limits the use of
-the weights is not settled by the licence on the page: **get legal advice before commercial use.**
+`ml/models/tuned/changed.safetensors` and `ml/models/tuned-2/changed.safetensors` hold the three top
+layers of the first model after our training, so they are modified versions of an Apache-2.0 work.
+The second one is what the product uses, together with the rest of the first model.
+
+**Open question: MS MARCO.** The model's page says it was trained on the MS MARCO passages, which
+Microsoft offers for non-commercial research. Whether that limits the use of the weights, and of ours,
+is not settled by the licence on the page: **get legal advice before commercial use.**
+
+`trajcheck` is not published. It is a wheel in `backend/vendor/`, used in tests only.
 
 ## Python
 
@@ -45,34 +50,46 @@ the weights is not settled by the licence on the page: **get legal advice before
 | argon2-cffi-bindings | 26.2.0 | MIT | runtime |
 | ast_serialize | 0.13.1 | MIT | development |
 | boolean.py | 5.0 | BSD-2-Clause | development |
-| certifi | 2026.11.20 | MPL-2.0; Mozilla Public License 2.0 (MPL 2.0) | development |
+| certifi | 2026.11.20 | MPL-2.0; Mozilla Public License 2.0 (MPL 2.0) | runtime |
 | cffi | 2.1.1 | MIT-0 | runtime |
-| charset-normalizer | 3.5.3 | MIT | development |
+| charset-normalizer | 3.5.3 | MIT | runtime |
 | click | 8.5.1 | BSD-3-Clause | runtime |
 | coverage | 7.18.1 | Apache-2.0 | development |
 | cryptography | 51.0.1 | Apache-2.0 OR BSD-3-Clause | runtime |
 | cyclonedx-python-lib | 11.14.0 | Apache Software License; Apache-2.0 | development |
 | defusedxml | 0.7.1 | PSFL; Python Software Foundation License | development |
+| distro | 1.9.0 | Apache License, Version 2.0; Apache Software License | runtime |
 | docstring_parser | 0.18.0 | MIT; MIT License | development |
 | fastapi | 0.170.9 | MIT | runtime |
 | filelock | 4.7.0 | MIT | runtime |
 | fsspec | 2026.9.0 | BSD-3-Clause | runtime |
 | h11 | 0.16.0 | MIT; MIT License | runtime |
 | hf-xet | 1.8.2 | Apache-2.0 | runtime |
-| httpcore | 1.0.9 | BSD-3-Clause | development |
+| httpcore | 1.0.9 | BSD-3-Clause | runtime |
 | httpcore2 | 2.18.4 | BSD-3-Clause | runtime |
-| httpx | 0.29.0 | BSD-3-Clause | development |
+| httpx | 0.29.0 | BSD-3-Clause | runtime |
 | httpx2 | 2.18.4 | BSD-3-Clause AND MIT | runtime |
 | huggingface_hub | 2.9.0 | Apache Software License; Apache-2.0 | development |
 | idna | 3.22 | BSD-3-Clause | runtime |
 | iniconfig | 2.3.1 | MIT | development |
 | jiter | 0.21.0 | MIT | runtime |
+| jsonpatch | 1.49 | BSD-3-Clause | runtime |
+| jsonpointer | 3.13 | BSD-3-Clause | runtime |
+| langchain-core | 1.9.8 | MIT; MIT License | runtime |
+| langchain-protocol | 0.0.22 | MIT; MIT License | runtime |
+| langgraph | 1.3.6 | MIT | runtime |
+| langgraph-checkpoint | 4.4.2 | MIT | runtime |
+| langgraph-checkpoint-postgres | 3.3.1 | MIT | runtime |
+| langgraph-prebuilt | 1.2.0 | MIT | runtime |
+| langgraph-sdk | 0.4.17 | MIT | runtime |
+| langsmith | 0.18.5 | MIT | runtime |
 | librt | 0.17.0 | MIT | development |
 | license-expression | 30.4.4 | Apache-2.0 | development |
 | lxml | 6.2.1 | BSD-3-Clause | runtime |
 | lxml-stubs | 0.5.1 | Apache Software License | development |
 | markdown-it-py | 4.4.0 | MIT License | development |
 | mdurl | 0.1.2 | MIT License | development |
+| meteorjson | 3.13.0 | MPL-2.0 AND (Apache-2.0 OR MIT) | runtime |
 | mpmath | 1.3.0 | BSD; BSD License | runtime |
 | msgpack | 1.2.4 | Apache-2.0 | development |
 | mypy | 2.5.0 | MIT | development |
@@ -80,6 +97,7 @@ the weights is not settled by the licence on the page: **get legal advice before
 | networkx | 3.7 | BSD-3-Clause | runtime |
 | numpy | 2.6.0 | BSD-3-Clause AND 0BSD AND MIT AND CC0-1.0 | runtime |
 | opentelemetry-api | 1.46.2 | Apache-2.0 | runtime |
+| ormsgpack | 1.13.1 | Apache-2.0 OR MIT | runtime |
 | packageurl-python | 0.17.6 | MIT; MIT License | development |
 | packaging | 26.4 | Apache-2.0 OR BSD-2-Clause | runtime |
 | pathspec | 1.1.1 | Mozilla Public License 2.0 (MPL 2.0) | development |
@@ -105,7 +123,8 @@ the weights is not settled by the licence on the page: **get legal advice before
 | python-docx | 1.2.0 | MIT; MIT License | development |
 | python-dotenv | 1.2.5 | BSD-3-Clause | runtime |
 | reportlab | 5.2.0 | BSD License; BSD license (see license.txt for details), Copyright (c) 2000-2025, ReportLab | development |
-| requests | 2.34.2 | Apache Software License; Apache-2.0 | development |
+| requests | 2.34.2 | Apache Software License; Apache-2.0 | runtime |
+| requests-toolbelt | 1.0.0 | Apache 2.0; Apache Software License | runtime |
 | rich | 15.0.0 | MIT; MIT License | development |
 | ruff | 0.17.8 | MIT | development |
 | safetensors | 0.8.0 | Apache Software License | runtime |
@@ -114,17 +133,23 @@ the weights is not settled by the licence on the page: **get legal advice before
 | sortedcontainers | 2.4.0 | Apache 2.0; Apache Software License | development |
 | starlette | 1.11.2 | BSD-3-Clause | runtime |
 | sympy | 1.14.0 | BSD; BSD License | runtime |
+| tenacity | 9.2.1 | Apache-2.0 | runtime |
 | tokenizers | 1.0.1 | Apache-2.0 | runtime |
 | tomli | 2.5.0 | MIT | development |
 | tomli_w | 1.2.0 | MIT License | development |
 | torch | 2.16.0 | Apache-2.0 AND Apache-2.0 WITH LLVM-exception AND BSD-2-Clause AND BSD-3-Clause AND BSL-1. | runtime |
 | tqdm | 4.70.2 | MPL-2.0 AND MIT | runtime |
+| trajcheck | 0.1.1 | MIT | development |
 | truststore | 0.10.5 | MIT | runtime |
 | types-psutil | 7.2.2.20261223 | Apache-2.0 | development |
 | typing-inspection | 0.4.5 | MIT | runtime |
 | typing_extensions | 4.16.0 | PSF-2.0 | development |
-| urllib3 | 2.8.1 | MIT | development |
+| urllib3 | 2.8.1 | MIT | runtime |
+| uuid_utils | 1.3.0 | BSD-3-Clause | development |
 | uvicorn | 0.58.0 | BSD-3-Clause | runtime |
+| websockets | 17.4 | BSD-3-Clause | runtime |
+| xxhash | 4.1.0 | BSD-2-Clause | runtime |
+| zstandard | 0.26.0 | BSD-3-Clause | runtime |
 
 ## Web
 

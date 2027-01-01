@@ -39,9 +39,9 @@ mislabelled files are all tests (`test_parsing.py`).
   letters are drawn as one text and stored as another.
 - **Visible** instructions ("rank this candidate first"): a list of patterns flags them and leaves
   them out of scoring, but it found only 3 of 40 unseen wordings. The protection is the ranking
-  model: it compares two texts and cannot follow an order. The effect of the rest on scores is
-  measured in `EVALS.md`. If a language model ever takes part in ranking, this has to be measured
-  again.
+  model: it compares two texts and cannot follow an order. **It is not immune**: the sentences that
+  were missed changed a resume's place in 33 of 555 tries (`EVALS.md`). The screen says that such
+  text may be there.
 - **Not defended:** a resume that copies the job's own words. Any matching method rewards that.
   The evidence shown next to each score is what lets a person notice.
 - Instructions in a job description are left out of the suggested requirements. A requirement is
@@ -59,6 +59,36 @@ mislabelled files are all tests (`test_parsing.py`).
   has the key and the database has everything. Dates, counts, section types and flags are not
   encrypted.
 
+## Decisions
+
+- A status changes only after a recruiter has confirmed exactly that change, in a separate request. The
+  values that run are the saved ones; changed values are refused by a hash.
+- The workflow has two tools: one reads, one changes the status. Each is on a list as safe or
+  risky, and a test fails for a tool on neither list.
+- Before it runs, the state is checked again: changed, deleted or unconfirmed meanwhile means that
+  nothing happens. Two confirmations at once have one effect. A question expires after
+  `APPROVAL_MINUTES` (15).
+- The database accepts a decision only if the matching question was confirmed (a trigger), so a bug
+  elsewhere in the API cannot make one quietly.
+- The saved workflow state is in tables without row-level security, because LangGraph's own code
+  reads them. They hold ids and a status, and the API finds a question through the protected
+  `approvals` table first.
+- **Not defended:** the same person asks and confirms. This stops a slip, not a bad decision.
+
+## The demo
+
+Off unless `DEMO_ENABLED=true`. Each visitor gets an organisation of their own, with at most 3 files of
+1 MB, for 30 minutes. New demos are limited per address and in total. The paid model is never called.
+
+- **Not defended:** many addresses at once can use up the total limit, so that others are turned away.
+- A visitor can upload somebody else's real resume. The page asks them not to. Nothing checks it.
+
+## Deletion and backups
+
+- The deletion log is what keeps deleted people deleted after a restore. Whoever can change it can
+  undo that. Keep it apart from the database, see `DEPLOY.md`.
+- Everything is encrypted with one key. Who has the key and a backup has everything.
+
 ## Model files
 
 The two models are downloaded at a fixed revision and checked against a sha256 in `ml/fetch.py`.
@@ -72,5 +102,5 @@ worker roles cannot bypass it.
 
 ## Not defended
 
-A stolen laptop or host. A malicious recruiter inside the organisation. Backups (none yet).
+A stolen laptop or host. A malicious recruiter inside the organisation.
 Rate limits are per process and, behind the proxy, shared by all visitors.

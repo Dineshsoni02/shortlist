@@ -1,5 +1,6 @@
 """From the check by a person to the ranking, through the API, the queue and the worker."""
 
+import json
 import uuid
 from collections.abc import Callable
 from typing import Any
@@ -9,7 +10,7 @@ from sqlalchemy import Engine, text
 from sqlalchemy.exc import DBAPIError
 
 from app import scoring
-from app.config import Settings
+from app.config import Settings, get_settings
 from app.db import tenant
 from app.ranking import engine as models
 from conftest import BACKEND
@@ -107,7 +108,7 @@ def test_S_SCO_05_S_SCO_06_S_EVD_01_S_EVD_02_everyone_is_listed_with_evidence(
     assert [r["rank"] for r in rows] == [1, 2, None] and rows[2]["state"] == "needs_check"
     by_id = {r["candidate_id"]: r for r in rows}
     missing = by_id[coder]["findings"][1]
-    assert missing["must"] and not missing["verified"] and missing["band"] == "unclear"
+    assert missing["must"] and not missing["verified"]
     assert missing["reason"].startswith("Not verified")
     found = by_id[coder]["findings"][0]
     assert found["verified"] and "Python backend services" in found["evidence"]["quote"]
@@ -123,9 +124,7 @@ def test_S_SCO_05_S_SCO_06_S_EVD_01_S_EVD_02_everyone_is_listed_with_evidence(
             text("SELECT set_config('app.org_id', :o, false)"), {"o": str(person.org_id)}
         )
         stored = connection.execute(text("SELECT * FROM pair_scores")).all()
-    config = models.load.__globals__["json"].loads(
-        (BACKEND.parent / "ml/models/pretrained/config.json").read_text()
-    )
+    config = json.loads(get_settings().scoring_model.read_text())
     assert stored and {s.model_version for s in stored} == {config["version"]}  # S-SCO-06
     for row in rows[:2]:
         for finding in row["findings"]:  # S-EVD-01

@@ -43,6 +43,26 @@ an unconfirmed text, and a database trigger refuses scores for one.
 A scoring task has no lease to renew: claiming it moves its due time two minutes ahead, so it comes
 back if the worker dies. A result is stored only if the claim is still the current one.
 
+## From the ranking to a decision
+
+1. **Look.** The ranking, the evidence of one resume, or up to three side by side. Resumes have a number,
+   never a name. Nothing is left out: what was not checked or could not be scored is listed too.
+2. **Ask** (`decisions.py`). The recruiter picks a status. A LangGraph workflow checks it, saves the question
+   and stops. Its state is in Postgres, so a restart changes nothing.
+3. **Confirm.** A second request answers the question. The saved values are used, never new ones.
+4. **Check again and do it.** Status, decision record and activity log are written in one transaction.
+
+## Deleting
+
+`deletion.py`. Rows go in one transaction; foreign keys and two triggers take along everything that hangs on them
+and note the files. The worker removes the files, writes `deletions.log`, and looks every minute for what is past its
+time. `scripts/backup.py` applies that log again after a restore.
+
+## Demo
+
+`POST /api/demo` makes an organisation with an end time and signs the visitor in. From there it is the ordinary app
+with smaller limits.
+
 ## Language model
 
 Off unless `LLM_EXTRACTION=true`. Then each resume is one call with a JSON schema, and one repair

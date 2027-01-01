@@ -10,11 +10,13 @@ const sample = (name: string) => readFileSync(join(__dirname, "../../evals/data/
 test("from upload to what was read, each item showing its source", async ({ page }, info) => {
   await signIn(page);
   await createJob(page, `Read ${unique()}`);
-  await page.getByLabel("Resume files").setInputFiles([
-    asFile("two-columns.pdf", sample("02-left.pdf")),
-    asFile("hidden.pdf", sample("hidden-white.pdf")),
-    asFile("scan.pdf", sample("scanned.pdf")),
-  ]);
+  await page
+    .getByLabel("Resume files")
+    .setInputFiles([
+      asFile("two-columns.pdf", sample("02-left.pdf")),
+      asFile("hidden.pdf", sample("hidden-white.pdf")),
+      asFile("scan.pdf", sample("scanned.pdf")),
+    ]);
   const row = (name: string) => page.getByRole("listitem").filter({ hasText: name });
   await expect(page.getByRole("status")).toContainText("2 of 3 done, 1 needs attention");
   await expect(row("scan.pdf")).toContainText("Cannot read");

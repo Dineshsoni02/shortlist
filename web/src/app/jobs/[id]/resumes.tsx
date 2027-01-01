@@ -2,7 +2,11 @@
 
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { Delete } from "@/components/delete";
+import { JobHeader } from "@/components/job-tabs";
+import { useDemo } from "@/components/shell";
 import {
   ApiError,
   api,
@@ -26,7 +30,11 @@ type Sending = {
   canRetry?: boolean;
 };
 
-const SENDING = { waiting: "Waiting to upload", sending: "Uploading", refused: "Not added" };
+const SENDING = {
+  waiting: "Waiting to upload",
+  sending: "Uploading",
+  refused: "Not added",
+};
 const STAGES: Record<string, string> = {
   queued: "Waiting",
   reading: "Reading",
@@ -37,6 +45,8 @@ const STAGES: Record<string, string> = {
 };
 
 export function Resumes({ jobId }: { jobId: string }) {
+  const router = useRouter();
+  const demo = useDemo();
   const [title, setTitle] = useState<string>();
   const [resumes, setResumes] = useState<Resume[]>();
   const [sending, setSending] = useState<Sending[]>([]);
@@ -145,7 +155,9 @@ export function Resumes({ jobId }: { jobId: string }) {
     return (
       <div role="alert" className="card max-w-lg p-6">
         <h1 className="text-title">
-          {problem.status === 404 || problem.status === 422 ? "No such job" : "The job could not load"}
+          {problem.status === 404 || problem.status === 422
+            ? "No such job"
+            : "The job could not load"}
         </h1>
         <p className="mt-2 text-muted">
           {problem.status === 404 || problem.status === 422
@@ -192,14 +204,10 @@ export function Resumes({ jobId }: { jobId: string }) {
 
   return (
     <>
-      <p className="text-sm">
-        <Link href="/" className="inline-block py-2 text-muted underline underline-offset-4">
-          All jobs
-        </Link>
-      </p>
-      <h1 className="mt-1 text-display break-words">{title ?? "Loading"}</h1>
+      <JobHeader jobId={jobId} title={title ?? "Loading"} />
 
       <DropZone onFiles={add} />
+      {demo && <Sample onFile={(file) => add([file])} />}
 
       {!connected && resumes && (
         <p role="status" className="mt-4 rounded-control bg-warn-tint px-4 py-3 text-warn">
@@ -213,7 +221,8 @@ export function Resumes({ jobId }: { jobId: string }) {
             Resumes
           </h2>
           <p role="status" className="text-sm text-muted tabular-nums">
-            {total > 0 && `${done} of ${total} done${failed ? `, ${failed} ${failed === 1 ? "needs" : "need"} attention` : ""}`}
+            {total > 0 &&
+              `${done} of ${total} done${failed ? `, ${failed} ${failed === 1 ? "needs" : "need"} attention` : ""}`}
           </p>
         </div>
         {resumes && total === 0 && (
@@ -227,7 +236,11 @@ export function Resumes({ jobId }: { jobId: string }) {
               <Row key={resume.id}>
                 <FileLine
                   name={resume.filename}
-                  label={resume.status === "failed" ? "Cannot read" : (STAGES[resume.stage] ?? resume.stage)}
+                  label={
+                    resume.status === "failed"
+                      ? "Cannot read"
+                      : (STAGES[resume.stage] ?? resume.stage)
+                  }
                   tone={
                     resume.status === "failed"
                       ? "bad"
@@ -237,9 +250,17 @@ export function Resumes({ jobId }: { jobId: string }) {
                           ? "good"
                           : "busy"
                   }
-                  percent={resume.status === "running" || resume.status === "queued" ? resume.progress : null}
+                  percent={
+                    resume.status === "running" || resume.status === "queued"
+                      ? resume.progress
+                      : null
+                  }
                   reason={resume.reason}
-                  note={resume.already_had ? "You already had this file, so it was not processed again." : undefined}
+                  note={
+                    resume.already_had
+                      ? "You already had this file, so it was not processed again."
+                      : undefined
+                  }
                 >
                   {resume.status === "succeeded" && (
                     <Link
@@ -250,6 +271,14 @@ export function Resumes({ jobId }: { jobId: string }) {
                       See what was read
                     </Link>
                   )}
+                  {resume.status === "failed" && (
+                    <Delete
+                      path={`/candidates/${resume.id}`}
+                      what={resume.filename}
+                      detail="The file is deleted for good."
+                      onDone={() => setResumes((old) => old?.filter((r) => r.id !== resume.id))}
+                    />
+                  )}
                 </FileLine>
               </Row>
             ))}
@@ -257,7 +286,43 @@ export function Resumes({ jobId }: { jobId: string }) {
           </AnimatePresence>
         </ul>
       </section>
+      <div className="mt-12 border-t border-line pt-4">
+        <Delete
+          path={`/jobs/${jobId}`}
+          what="this job"
+          detail={`The job${total ? `, its ${total === 1 ? "resume" : `${total} resumes`}` : ""} and every score and decision are deleted for good.`}
+          onDone={() => router.push("/")}
+        />
+      </div>
     </>
+  );
+}
+
+/** So that a visitor does not have to bring a real person's resume. */
+function Sample({ onFile }: { onFile: (file: File) => void }) {
+  const [problem, setProblem] = useState(false);
+  async function add() {
+    setProblem(false);
+    try {
+      const reply = await fetch("/sample-resume.pdf");
+      if (!reply.ok) throw new Error();
+      onFile(new File([await reply.blob()], "made-up-resume.pdf"));
+    } catch {
+      setProblem(true);
+    }
+  }
+  return (
+    <p className="mt-3 text-sm text-muted">
+      No resume at hand?{" "}
+      <button
+        type="button"
+        className="min-h-11 font-semibold text-ink underline underline-offset-4"
+        onClick={add}
+      >
+        Use a made-up one
+      </button>
+      {problem && " It could not be loaded. Try again."}
+    </p>
   );
 }
 
@@ -367,7 +432,11 @@ function DropZone({ onFiles }: { onFiles: (files: Iterable<File>) => void }) {
           event.target.value = "";
         }}
       />
-      <button type="button" className="button button-main mt-5" onClick={() => input.current?.click()}>
+      <button
+        type="button"
+        className="button button-main mt-5"
+        onClick={() => input.current?.click()}
+      >
         Choose files
       </button>
     </div>

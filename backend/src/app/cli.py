@@ -12,6 +12,7 @@ from sqlalchemy.orm import Session
 
 from app.auth import hasher
 from app.config import get_settings
+from app.decisions import make_checkpoint_tables
 from app.models import Org, User
 
 BACKEND = Path(__file__).resolve().parents[2]
@@ -48,6 +49,11 @@ def alembic_config(owner_url: str) -> Config:
     return config
 
 
+def migrate(owner_url: str) -> None:
+    command.upgrade(alembic_config(owner_url), "head")
+    make_checkpoint_tables(owner_url)
+
+
 def seed(owner_url: str, email: str, password: str) -> None:
     """One organisation with one recruiter, for local development. Safe to repeat."""
     engine = create_engine(owner_url, hide_parameters=True)
@@ -74,7 +80,7 @@ def main() -> None:
                 raise SystemExit("DATABASE_URL_APP and DATABASE_URL_WORKER are required")
             bootstrap(owner, settings.database_url_app, settings.database_url_worker)
         case ["migrate"]:
-            command.upgrade(alembic_config(owner), "head")
+            migrate(owner)
         case ["seed"]:
             if not (settings.seed_user_email and settings.seed_user_password):
                 raise SystemExit("SEED_USER_EMAIL and SEED_USER_PASSWORD are required")

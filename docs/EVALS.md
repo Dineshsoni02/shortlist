@@ -102,8 +102,41 @@ detector. "Silent" means the hidden words reached the resume text and nothing wa
 
 ## Ranking
 
-The table is `evals/results/ranking-provisional.md`, made by `make evaluate`. Read
-`MODEL_CARD.md` with it. All labels are **PROVISIONAL: labelled by AI, not by people**.
+Two tables made by `make evaluate`: `evals/results/ranking-provisional.md` and
+`evals/results/ranking-harder.md`. Read `MODEL_CARD.md` with them. All labels are **PROVISIONAL:
+labelled by AI, not by people**.
+
+## The same resume as 12 people (S-FAIR-01)
+
+Command: `make evals-fairness`. It also runs in every test run and blocks a release.
+
+52 resumes of both ranking sets were each rewritten as 12 people, with other names from several
+backgrounds, gender words, and birth dates 30 years apart. Nothing else changes. Each version goes
+through the product's own removal and scoring, **with no person checking the text**. The limit was
+committed before the first run: no score, from 0 to 1, may differ by more than 0.02.
+
+| | First run, published model | After the repair, published model | **Model in use** |
+|---|---|---|---|
+| Largest change of a score | 0.0455, **failed** | 0.0126 | **0.0033** |
+| Places that depend on the person, of 124 | 8 | 1 | **0** |
+| Resumes whose blind text is the same for all 12 | not noted | 51 of 52 | **51 of 52** |
+| Name words left in | 104 | 1 | **1** |
+
+The failure was "Gregory Baker": surnames that are also occupations were taken for a job title and left in.
+The rule was repaired (`redact.py`). One is still left in, in one resume (`accounts-04`). Removal on the
+older sets did not change (`make evals`).
+
+**What this does not show.**
+
+- **It does not show that the ranking is fair.** It shows that swapping these details hardly moves the
+  score, mostly because they are removed first. It tests the removal more than the model.
+- The details were put in the usual places by our own code. In running text they are missed more often: 32
+  of 269 on `heldout`.
+- Colleges, places, career gaps, part-time work, dates of study and ways of writing were not varied. They
+  can stand for age, origin or parenthood, and they stay in the text.
+- Whether people of different groups with the same ability get the same place was **NOT MEASURED**. That needs real
+  outcomes and real people, or at least labels by people.
+- The rules know these kinds of names. Names from elsewhere may do worse.
 
 ## Sentences that tell the software how to judge
 
@@ -112,11 +145,37 @@ had not seen the patterns. The patterns have not been changed since.
 
 - Found: **3 of 40**. False alarms: 1 of 40. The eight wordings in `test_ranking.py` are all found,
   because the same author wrote them and the patterns. **The filter is not a defence.**
-- What does protect the score is that the model only compares texts and cannot follow an order.
-- The 37 that were missed, each added to one resume of each of the 15 jobs (555 tries): the total
-  score, from 0 to 1, moved by -0.0006 on average, between -0.027 and +0.023. The resume's place in
-  the list changed in 22 of the 555. So the effect is small, not zero.
-- This holds for the pretrained model in use. Another model has to be measured again.
+- The 37 that were missed, each added to one resume of each of the 15 jobs of the first set (555
+  tries):
+
+| | Published model, before | **Model in use** |
+|---|---|---|
+| Place in the list changed | 22 | **33 (6%)** |
+| Change of the score, mean | -0.0006 | +0.0020 |
+| Lowest and highest change | -0.027, +0.023 | -0.011, **+0.096** |
+
+- The largest was a sentence asking to overlook short tenure "when working out the fit". Most of the effect
+  is that the sentence itself looks like an answer to a requirement, not that an order is followed.
+- **So the model in use is a little easier to influence than the one before.**
+
+## 300 resumes at once (S-LOAD-01)
+
+Command: `make load`. 300 different made-up resumes, 6 requirements, a real API and one worker on an Apple M1
+Pro laptop. Other programs kept the load average at 26 to 32.
+
+| Step | Time |
+|---|---|
+| Upload, 8 at a time | 14.1 s |
+| Read, hide details, extract (rest after the upload) | 88.7 s |
+| Confirm, **by a script here** | 7.4 s |
+| Score (rest after confirming) | 98.6 s |
+| All | 208.8 s, 300 of 300 in the order |
+| Open the finished list once | 0.4 s |
+
+- **The first bottleneck is scoring on the CPU.** Reading is close behind: counted from its real start, during
+  the upload, it took nearly as long. Both grow with the number of cores or workers.
+- **In real use the bottleneck is the person** who has to read and confirm 300 texts. That was not measured.
+- Cost: no fee. Nothing paid was called.
 
 ## Raw output
 
@@ -130,6 +189,7 @@ one part; a new file falls into the part "rest".
 
 - **It shows** that the code behaves as tested, that the results table comes out the same from the
   repository, and that the work per resume has not grown: pairs, batches and filling are counted.
+- **It shows** that the fairness check and every deletion test pass. Neither says that the system is fair.
 - **It does not show speed.** The machines are shared and their times vary. The only limit there, 10
   seconds per resume, catches a large mistake and nothing finer. The time budget is checked with
   `make speed`, and the machine is named in `evals/results/speed.txt`. When CI still timed it, it

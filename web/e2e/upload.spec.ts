@@ -1,6 +1,6 @@
-import AxeBuilder from "@axe-core/playwright";
-import { expect, type Page, test } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 import { asFile, createJob, pdf, signIn } from "./helpers";
+import { checkScreen } from "./screens";
 
 const unique = () => Math.random().toString(36).slice(2, 10);
 
@@ -9,11 +9,13 @@ test("uploading shows each file's own progress, and a bad file does not stop the
 }) => {
   await signIn(page);
   await createJob(page, `Upload ${unique()}`);
-  await page.getByLabel("Resume files").setInputFiles([
-    asFile("good-one.pdf", pdf(`Experience one ${unique()}`)),
-    asFile("really-a-picture.pdf", Buffer.from("\x89PNG not a pdf")),
-    asFile("good-two.pdf", pdf(`Experience two ${unique()}`)),
-  ]);
+  await page
+    .getByLabel("Resume files")
+    .setInputFiles([
+      asFile("good-one.pdf", pdf(`Experience one ${unique()}`)),
+      asFile("really-a-picture.pdf", Buffer.from("\x89PNG not a pdf")),
+      asFile("good-two.pdf", pdf(`Experience two ${unique()}`)),
+    ]);
   const bad = page.getByRole("listitem").filter({ hasText: "really-a-picture.pdf" });
   await expect(bad).toContainText("Not added");
   await expect(bad).toContainText("not a PDF or Word");
@@ -98,46 +100,6 @@ test("X-UI-03 reduced motion: nothing moves and the flow still works", async ({ 
   expect(running).toBe(0);
 });
 
-async function checkScreen(page: Page, name: string) {
-  for (const theme of ["light", "dark"] as const) {
-    await page.evaluate((t) => (document.documentElement.dataset.theme = t), theme);
-    const wide = await page.evaluate(
-      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
-    );
-    expect(wide, `${name} ${theme} overflows sideways`).toBeLessThanOrEqual(0);
-    const overlaps = await page.evaluate(() => {
-      const boxes = [
-        ...(document.querySelector("dialog[open]") ?? document).querySelectorAll<HTMLElement>(
-          "a, button, input, textarea",
-        ),
-      ]
-        .filter((e) => e.offsetParent && !e.closest(".sr-only") && !e.matches(".sr-only, [href='#main']"))
-        .map((e) => ({ e, r: e.getBoundingClientRect() }));
-      return boxes.flatMap((a, i) =>
-        boxes
-          .slice(i + 1)
-          .filter(
-            (b) =>
-              !a.e.contains(b.e) &&
-              a.r.left < b.r.right - 1 &&
-              b.r.left < a.r.right - 1 &&
-              a.r.top < b.r.bottom - 1 &&
-              b.r.top < a.r.bottom - 1,
-          )
-          .map((b) => `${a.e.textContent} / ${b.e.textContent}`),
-      );
-    });
-    expect(overlaps, `${name} ${theme}`).toEqual([]);
-    const { violations } = await new AxeBuilder({ page }).analyze();
-    const serious = violations.filter((v) => v.impact === "serious" || v.impact === "critical");
-    expect(serious.map((v) => `${v.id}: ${v.nodes[0]?.html}`), `${name} ${theme}`).toEqual([]);
-    await page.screenshot({
-      path: `test-results/screens/${test.info().project.name}-${name}-${theme}.png`,
-      fullPage: true,
-    });
-  }
-}
-
 test("X-UI-01 X-UI-04 every screen fits, in both themes, with no serious accessibility problem", async ({
   page,
 }) => {
@@ -147,10 +109,15 @@ test("X-UI-01 X-UI-04 every screen fits, in both themes, with no serious accessi
   await checkScreen(page, "jobs");
   await createJob(page, `Senior platform engineer, payments and reconciliation ${unique()}`);
   await checkScreen(page, "upload-empty");
-  await page.getByLabel("Resume files").setInputFiles([
-    asFile("a-really-long-file-name-that-somebody-exported-from-a-job-site-2026-final-v7.pdf", pdf(unique())),
-    asFile("photo.pdf", Buffer.from("not a pdf at all")),
-  ]);
+  await page
+    .getByLabel("Resume files")
+    .setInputFiles([
+      asFile(
+        "a-really-long-file-name-that-somebody-exported-from-a-job-site-2026-final-v7.pdf",
+        pdf(unique()),
+      ),
+      asFile("photo.pdf", Buffer.from("not a pdf at all")),
+    ]);
   await expect(page.getByRole("status")).toContainText("1 of 2 done");
   await checkScreen(page, "upload");
   await page.keyboard.press("Control+k");
@@ -158,7 +125,9 @@ test("X-UI-01 X-UI-04 every screen fits, in both themes, with no serious accessi
   await checkScreen(page, "palette");
 });
 
-test("signed-out visitors are sent to sign in, and wrong details are explained", async ({ page }) => {
+test("signed-out visitors are sent to sign in, and wrong details are explained", async ({
+  page,
+}) => {
   await page.goto("/");
   await expect(page).toHaveURL(/sign-in/);
   await page.getByLabel("Work email").fill("nobody@demo.example");

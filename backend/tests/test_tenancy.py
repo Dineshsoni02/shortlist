@@ -15,12 +15,19 @@ Pdf = Callable[[str], bytes]
 
 
 def test_X_TEN_01_every_endpoint_refuses_another_organisations_ids(
-    recruiter: NewRecruiter, pdf: Pdf
+    recruiter: NewRecruiter, pdf: Pdf, drain: Callable[[], int]
 ) -> None:
     a, b = recruiter(), recruiter()
     job_b = b.new_job("Secret project Zanzibar")
     candidate = b.upload(job_b, pdf("B only"), "private-name.pdf").json()["id"]
-    ids = {"job_id": job_b, "candidate_id": candidate}
+    drain()
+    b.http.post(f"/api/candidates/{candidate}/confirm", json={"hide": []})
+    asked = b.http.post(
+        f"/api/candidates/{candidate}/decision",
+        json={"status": "rejected"},
+        headers={"Idempotency-Key": uuid.uuid4().hex},
+    ).json()["id"]
+    ids = {"job_id": job_b, "candidate_id": candidate, "approval_id": asked}
 
     tried = 0
     for method, path in api_routes():
@@ -30,14 +37,16 @@ def test_X_TEN_01_every_endpoint_refuses_another_organisations_ids(
             method,
             path.format(**ids),
             content=pdf("from A") if path.endswith("/resumes") and method == "POST" else None,
-            json=None if path.endswith("/resumes") else {"items": []},
+            json=None
+            if path.endswith("/resumes")
+            else {"items": [], "status": "rejected", "approve": True},
             headers={"Idempotency-Key": uuid.uuid4().hex, "X-Filename": "a.pdf"},
         )
         assert reply.status_code in (403, 404), f"{method} {path} gave {reply.status_code}"
         for secret in ("Zanzibar", "private-name", candidate):
             assert secret not in reply.text
         tried += 1
-    assert tried >= 4
+    assert tried >= 11
     assert a.http.get("/api/jobs").json()["items"] == []
 
 

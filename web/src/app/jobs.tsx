@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { useDemo } from "@/components/shell";
 import { api, Job, JobPage, type Job as JobType } from "@/lib/api";
 
 const text = (error: unknown) =>
@@ -94,8 +95,24 @@ export function Jobs() {
   );
 }
 
+const SAMPLE_JOB = {
+  title: "Backend engineer",
+  description: `We run the order system of a chain of bakeries.
+
+Requirements:
+- Has built backend services in Python
+- Works with PostgreSQL every day
+- Has run services in production and been on call
+- Experience with Kafka or another message queue
+
+Nice to have:
+- Has mentored junior engineers`,
+};
+
 function NewJob() {
   const router = useRouter();
+  const demo = useDemo();
+  const form = useRef<HTMLFormElement>(null);
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState<string>();
   // The same key on a retry, so a lost reply cannot create a second job.
@@ -126,10 +143,22 @@ function NewJob() {
   }
 
   return (
-    <form method="post" onSubmit={submit} className="card grid gap-4 p-5" aria-labelledby="new-job">
+    <form ref={form} method="post" onSubmit={submit} className="card grid gap-4 p-5" aria-labelledby="new-job">
       <h2 id="new-job" className="text-title">
         New job
       </h2>
+      {demo && (
+        <button
+          type="button"
+          className="min-h-11 text-left text-sm font-semibold underline underline-offset-4"
+          onClick={() => {
+            for (const name of ["title", "description"] as const)
+              (form.current?.elements.namedItem(name) as HTMLInputElement).value = SAMPLE_JOB[name];
+          }}
+        >
+          Fill in a made-up job
+        </button>
+      )}
       <label className="grid gap-1.5 text-sm font-semibold">
         Title
         <input className="field text-base font-normal" name="title" required maxLength={200} />

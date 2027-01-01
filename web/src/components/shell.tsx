@@ -2,8 +2,12 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { createContext, useContext, useEffect, useRef, useState } from "react";
 import { ApiError, api, JobPage, me, signOut, type Job } from "@/lib/api";
+
+const DemoUntil = createContext<string | null>(null);
+/** When this visitor's demo ends, or null for a real account. */
+export const useDemo = () => useContext(DemoUntil);
 
 function toggleTheme() {
   const root = document.documentElement;
@@ -15,27 +19,25 @@ function toggleTheme() {
 /** Frame for signed-in pages: header, command palette, and the sign-in check. */
 export function Shell({ children }: { children: React.ReactNode }) {
   const router = useRouter();
-  const [email, setEmail] = useState<string>();
+  const [user, setUser] = useState<Awaited<ReturnType<typeof me>>>();
   const [problem, setProblem] = useState<string>();
   const palette = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
-    me().then(
-      (user) => setEmail(user.email),
-      (error: unknown) => {
-        if (error instanceof ApiError && error.status === 401) router.replace("/sign-in");
-        else setProblem(error instanceof Error ? error.message : "Something went wrong.");
-      },
-    );
+    me().then(setUser, (error: unknown) => {
+      if (error instanceof ApiError && error.status === 401) router.replace("/sign-in");
+      else setProblem(error instanceof Error ? error.message : "Something went wrong.");
+    });
   }, [router]);
 
   async function leave() {
     await signOut().catch(() => undefined);
-    router.replace("/sign-in");
+    router.replace(demo ? "/demo?ended" : "/sign-in");
   }
 
+  const demo = user?.demo_until ?? null;
   return (
-    <>
+    <DemoUntil value={demo}>
       <a
         href="#main"
         className="button button-main fixed top-2 left-2 z-20 -translate-y-20 focus:translate-y-0"
@@ -44,7 +46,10 @@ export function Shell({ children }: { children: React.ReactNode }) {
       </a>
       <header className="border-b border-line bg-sheet">
         <div className="mx-auto flex min-h-14 max-w-4xl flex-wrap items-center gap-x-2 gap-y-1 px-4 py-1.5">
-          <Link href="/" className="mr-auto py-2 text-lg font-bold tracking-tight [font-stretch:85%]">
+          <Link
+            href="/"
+            className="mr-auto py-2 text-lg font-bold tracking-tight [font-stretch:85%]"
+          >
             shortlist
           </Link>
           <button
@@ -69,9 +74,16 @@ export function Shell({ children }: { children: React.ReactNode }) {
             className="min-h-11 rounded-control px-3 text-sm hover:bg-tint"
             onClick={leave}
           >
-            Sign out
+            {demo ? "End demo" : "Sign out"}
           </button>
         </div>
+        {demo && (
+          <p className="border-t border-line bg-tint px-4 py-2 text-center text-sm">
+            Demo. Everything you add is deleted at{" "}
+            {new Date(demo).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}, or as
+            soon as you end it.
+          </p>
+        )}
       </header>
       <main id="main" className="mx-auto max-w-4xl px-4 py-8 sm:py-12">
         {problem ? (
@@ -86,7 +98,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
               Try again
             </button>
           </div>
-        ) : email ? (
+        ) : user ? (
           children
         ) : (
           <p role="status" className="text-muted">
@@ -94,8 +106,13 @@ export function Shell({ children }: { children: React.ReactNode }) {
           </p>
         )}
       </main>
+      <footer className="mx-auto max-w-4xl px-4 pb-8 text-sm text-muted">
+        <Link href="/privacy" className="inline-block py-2 underline underline-offset-4">
+          Privacy, and what this software cannot do
+        </Link>
+      </footer>
       <Palette dialog={palette} onTheme={toggleTheme} onLeave={leave} />
-    </>
+    </DemoUntil>
   );
 }
 
@@ -188,7 +205,12 @@ function Palette({
           }
         }}
       />
-      <ul id="palette-list" role="listbox" aria-label="Results" className="max-h-72 overflow-auto p-2">
+      <ul
+        id="palette-list"
+        role="listbox"
+        aria-label="Results"
+        className="max-h-72 overflow-auto p-2"
+      >
         {shown.map((command, index) => (
           <li
             key={`${command.hint}-${command.label}-${index}`}

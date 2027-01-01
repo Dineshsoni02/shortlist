@@ -1,7 +1,9 @@
 """Encrypted file store on a configured directory. Object storage can replace it later."""
 
 import os
+import time
 import uuid
+from collections.abc import Container
 from pathlib import Path
 
 from app.config import get_settings
@@ -30,3 +32,15 @@ def load(key: uuid.UUID) -> bytes:
 
 def delete(key: uuid.UUID) -> None:
     _path(key).unlink(missing_ok=True)
+
+
+def sweep(known: Container[uuid.UUID], older_than: float) -> int:
+    """Remove files that are not known. Recent ones may belong to an upload still under way."""
+    gone = 0
+    for path in get_settings().upload_dir.glob("[0-9a-f][0-9a-f]/*"):
+        if path.stat().st_mtime > time.time() - older_than:
+            continue
+        if path.suffix == ".tmp" or uuid.UUID(hex=path.name) not in known:
+            path.unlink(missing_ok=True)
+            gone += 1
+    return gone

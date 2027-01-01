@@ -1,10 +1,30 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ApiError, api, Candidate, Confirmed, type Field } from "@/lib/api";
+import { z } from "zod";
+import { Delete } from "@/components/delete";
+import {
+  ApiError,
+  api,
+  Candidate,
+  Confirmed,
+  type Field,
+  message,
+  openOriginal,
+  Ranked,
+} from "@/lib/api";
+import { years } from "@/lib/words";
 
-type Item = { item: number; kind: string; page: number; start: number; end: number; values: Record<string, string> };
+type Item = {
+  item: number;
+  kind: string;
+  page: number;
+  start: number;
+  end: number;
+  values: Record<string, string>;
+};
 
 /** Python counts characters, JavaScript counts UTF-16 units, so cut by character. */
 function useCharacters(text: string | null) {
@@ -14,21 +34,18 @@ function useCharacters(text: string | null) {
 function group(fields: Field[]): Item[] {
   const items = new Map<number, Item>();
   for (const { item, kind, page, start, end, name, value } of fields) {
-    const entry = items.get(item) ?? { item, kind, page, start, end, values: {} };
+    const entry = items.get(item) ?? {
+      item,
+      kind,
+      page,
+      start,
+      end,
+      values: {},
+    };
     entry.values[name] = value;
     items.set(item, entry);
   }
   return [...items.values()];
-}
-
-function years(months: number, approximate: boolean) {
-  const whole = Math.floor(months / 12);
-  const rest = months % 12;
-  const parts = [
-    whole && `${whole} ${whole === 1 ? "year" : "years"}`,
-    rest && `${rest} ${rest === 1 ? "month" : "months"}`,
-  ].filter(Boolean);
-  return (approximate ? "about " : "") + (parts.join(" ") || "0 months");
 }
 
 export function CandidateDetail({ id }: { id: string }) {
@@ -103,6 +120,7 @@ export function CandidateDetail({ id }: { id: string }) {
         </Link>
       </p>
       <h1 className="mt-1 text-display">What was read</h1>
+      <p className="mt-2 text-muted">Resume {found.number}</p>
 
       {found.blind_text === null ? (
         <p role="status" className="card mt-6 p-5">
@@ -118,7 +136,10 @@ export function CandidateDetail({ id }: { id: string }) {
           </p>
 
           {found.flags.length > 0 && (
-            <section aria-labelledby="flags" className="mt-6 rounded-card bg-warn-tint p-5 text-warn">
+            <section
+              aria-labelledby="flags"
+              className="mt-6 rounded-card bg-warn-tint p-5 text-warn"
+            >
               <h2 id="flags" className="text-title">
                 {found.needs_review ? "Check this resume" : "Worth knowing"}
               </h2>
@@ -127,9 +148,7 @@ export function CandidateDetail({ id }: { id: string }) {
                   <li key={n}>
                     {flag.message}
                     {flag.page !== null && ` Page ${flag.page}.`}
-                    {flag.detail && (
-                      <q className="mt-1 block text-sm break-words">{flag.detail}</q>
-                    )}
+                    {flag.detail && <q className="mt-1 block text-sm break-words">{flag.detail}</q>}
                   </li>
                 ))}
               </ul>
@@ -143,7 +162,7 @@ export function CandidateDetail({ id }: { id: string }) {
                   Experience
                 </h2>
                 <p className="mt-1 text-muted">
-                  {years(found.experience_months ?? 0, found.experience_approximate)} in total,
+                  In total {years(found.experience_months ?? 0, found.experience_approximate)},
                   counted from the dates below
                 </p>
                 <ul className="mt-3 grid gap-2">
@@ -230,7 +249,47 @@ export function CandidateDetail({ id }: { id: string }) {
           </div>
         </>
       )}
+      <Original found={found} />
     </>
+  );
+}
+
+/** The file as it was sent, and the way to get rid of it. */
+function Original({ found }: { found: Candidate }) {
+  const router = useRouter();
+  const [problem, setProblem] = useState<string>();
+  return (
+    <section aria-labelledby="original" className="mt-12 border-t border-line pt-4">
+      <h2 id="original" className="text-title">
+        The file itself
+      </h2>
+      <p className="mt-1 max-w-prose text-muted">
+        It shows the name, photo and everything else that is hidden above. Opening it is logged.
+      </p>
+      <p className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-1">
+        <button
+          type="button"
+          className="button button-quiet"
+          onClick={() => {
+            setProblem(undefined);
+            openOriginal(found.id).catch((error: unknown) => setProblem(message(error)));
+          }}
+        >
+          Download the original
+        </button>
+        <Delete
+          path={`/candidates/${found.id}`}
+          what="this resume"
+          detail="The file, everything read from it, its scores and its decisions are deleted for good."
+          onDone={() => router.push(`/jobs/${found.job_id}`)}
+        />
+      </p>
+      {problem && (
+        <p role="alert" className="mt-3 rounded-control bg-bad-tint px-3 py-2 text-bad">
+          {problem}
+        </p>
+      )}
+    </section>
   );
 }
 
@@ -239,6 +298,20 @@ function Check({ found, onDone }: { found: Candidate; onDone: (fresh: Candidate)
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState<string>();
   const [hidden, setHidden] = useState<number>();
+  const [next, setNext] = useState<Ranked>();
+
+  // After one check, offer the next: a batch of 100 is 100 of these.
+  useEffect(() => {
+    if (!found.checked) return;
+    let current = true;
+    api(`/jobs/${found.job_id}/ranking`, z.array(Ranked)).then(
+      (rows) => current && setNext(rows.find((r) => r.state === "needs_check")),
+      () => undefined,
+    );
+    return () => {
+      current = false;
+    };
+  }, [found.checked, found.job_id]);
 
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -266,7 +339,12 @@ function Check({ found, onDone }: { found: Candidate; onDone: (fresh: Candidate)
   }
 
   return (
-    <form method="post" onSubmit={submit} className="card mt-4 grid gap-3 p-5" aria-labelledby="check">
+    <form
+      method="post"
+      onSubmit={submit}
+      className="card mt-4 grid gap-3 p-5"
+      aria-labelledby="check"
+    >
       <h2 id="check" className="text-title">
         {found.checked ? "Checked" : "Is anything personal left?"}
       </h2>
@@ -293,6 +371,24 @@ function Check({ found, onDone }: { found: Candidate; onDone: (fresh: Candidate)
       >
         {busy ? "Saving" : found.checked ? "Hide and confirm again" : "Confirm the text"}
       </button>
+      {found.checked && (
+        <p className="flex flex-wrap gap-x-5 gap-y-1">
+          {next && (
+            <Link
+              href={`/candidates/${next.candidate_id}`}
+              className="py-2 font-semibold underline underline-offset-4"
+            >
+              Check the next one, resume {next.number}
+            </Link>
+          )}
+          <Link
+            href={`/candidates/${found.id}/evidence`}
+            className="py-2 font-semibold underline underline-offset-4"
+          >
+            Compare with the requirements
+          </Link>
+        </p>
+      )}
     </form>
   );
 }

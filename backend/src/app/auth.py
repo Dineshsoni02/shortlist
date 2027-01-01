@@ -15,9 +15,10 @@ from argon2.exceptions import InvalidHashError, VerificationError
 from fastapi import Depends, HTTPException, Request
 from sqlalchemy import Engine, delete, select
 
+from app import deletion
 from app.config import Settings
 from app.db import set_local, tenant, transaction
-from app.models import User, UserSession
+from app.models import Org, User, UserSession
 
 hasher = PasswordHasher()
 # Checked when the email is unknown, so the reply takes as long as for a known one.
@@ -32,6 +33,7 @@ class Caller:
     session_id: uuid.UUID
     email: str
     csrf_token: str
+    demo_until: datetime | None = None
 
 
 class RateLimiter:
@@ -115,11 +117,38 @@ def find_session(engine: Engine, token: str) -> Caller | None:
         user = session.scalars(
             select(User).where(User.org_id == row.org_id, User.id == row.user_id)
         ).one()
-        return Caller(row.org_id, user.id, row.id, user.email, row.csrf_token)
+        ends = session.scalar(select(Org.expires_at).where(Org.id == row.org_id))
+        return Caller(row.org_id, user.id, row.id, user.email, row.csrf_token, ends)
+
+
+def start_demo(engine: Engine, minutes: int) -> tuple[str, Caller]:
+    """An organisation of its own, so a demo is closed off from everything else by the same rules
+    as any other. It has one user without a password, and is deleted as a whole."""
+    org_id, token = uuid.uuid4(), secrets.token_urlsafe(32)
+    ends = datetime.now(UTC) + timedelta(minutes=minutes)
+    with tenant(engine, org_id) as session:
+        session.add(Org(id=org_id, name="Demo", expires_at=ends))
+        session.flush()
+        user = User(org_id=org_id, email=f"{org_id}@demo.invalid", password_hash="")
+        session.add(user)
+        session.flush()
+        row = UserSession(
+            org_id=org_id,
+            user_id=user.id,
+            token_hash=_hash(token),
+            csrf_token=secrets.token_urlsafe(32),
+            expires_at=ends,
+        )
+        session.add(row)
+        session.flush()
+        return token, Caller(org_id, user.id, row.id, user.email, row.csrf_token, ends)
 
 
 def sign_out(engine: Engine, caller: Caller) -> None:
     with tenant(engine, caller.org_id) as session:
+        if caller.demo_until:
+            deletion.demo(session, caller.org_id)
+            return
         session.execute(
             delete(UserSession).where(
                 UserSession.org_id == caller.org_id, UserSession.id == caller.session_id

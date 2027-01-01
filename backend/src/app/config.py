@@ -12,7 +12,7 @@ _ROOT = Path(__file__).resolve().parents[3]
 
 
 class Settings(BaseSettings):
-    model_config = SettingsConfigDict(extra="ignore")
+    model_config = SettingsConfigDict(extra="ignore", env_ignore_empty=True)
 
     # Each process gets only the database role it needs. Hidden from repr: they hold passwords.
     database_url_app: str | None = Field(default=None, repr=False)
@@ -63,11 +63,27 @@ class Settings(BaseSettings):
     # Ranking. The folder holds the downloaded weights (make weights); the file describes the
     # model in use: its version, its changed layers and where its bands begin.
     models_dir: Path = _ROOT / "var/models"
-    scoring_model: Path = _ROOT / "ml/models/pretrained/config.json"
+    scoring_model: Path = _ROOT / "ml/models/tuned-2/config.json"
     scoring_seconds: int = 120  # a scoring task that takes longer is given to another worker
+
+    approval_minutes: float = Field(default=15, gt=0)  # then a question to confirm expires
 
     # How long uploads are kept. The owner of the installation decides; see docs/PRIVACY.md.
     retention_days: int = Field(default=90, ge=1)
+
+    # Ids of what was deleted, read again after a restore. Keep it apart from the database.
+    deletion_log: Path | None = None  # by default deletions.log in the upload folder
+
+    # A link to an original file works for this long, in the same session only.
+    link_seconds: int = Field(default=60, ge=5)
+
+    # Visitors without an account. Off unless switched on. No paid service is ever called.
+    demo_enabled: bool = False
+    demo_minutes: int = Field(default=30, ge=1, le=600)
+    demo_max_files: int = 3
+    demo_max_bytes: int = 1024 * 1024
+    demo_per_minute: int = 3  # new demos per address
+    demo_total_per_minute: int = 20  # new demos together
 
     seed_user_email: str | None = None
     seed_user_password: SecretStr | None = None

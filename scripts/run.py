@@ -2,6 +2,7 @@
 
 python scripts/run.py dev             API, worker and web with hot reload
 python scripts/run.py e2e [args...]   production web build, own database and ports, browser tests
+python scripts/run.py load            300 resumes through an API and a worker of their own
 """
 
 import os
@@ -12,7 +13,10 @@ import sys
 import tempfile
 import time
 import urllib.request
+from collections.abc import Iterator
+from contextlib import contextmanager
 from pathlib import Path
+from urllib.parse import urlsplit, urlunsplit
 
 ROOT = Path(__file__).resolve().parent.parent
 BACKEND, WEB = ROOT / "backend", ROOT / "web"
@@ -87,26 +91,14 @@ def dev(env: dict[str, str]) -> int:
         stop(children)
 
 
-def e2e(env: dict[str, str], args: list[str]) -> int:
-    from urllib.parse import urlsplit, urlunsplit
-
+@contextmanager
+def sandbox(env: dict[str, str], web: bool) -> Iterator[None]:
+    """API and worker (and the built web app) with their own database, files and ports."""
     api_port, web_port = env.get("E2E_API_PORT", "8021"), env.get("E2E_WEB_PORT", "3021")
     database = f"shortlist_e2e_{os.getpid()}"
     for name in ("DATABASE_URL_OWNER", "DATABASE_URL_APP", "DATABASE_URL_WORKER"):
         env[name] = urlunsplit(urlsplit(env[name])._replace(path=f"/{database}"))
-    psql = [
-        "docker",
-        "compose",
-        "exec",
-        "-T",
-        "db",
-        "psql",
-        "-q",
-        "-U",
-        "app_owner",
-        "-d",
-        "postgres",
-    ]
+    psql = "docker compose exec -T db psql -q -U app_owner -d postgres -c".split()  # noqa: SIM905
     uploads = tempfile.mkdtemp(prefix="shortlist-e2e-")
     env |= {
         "UPLOAD_DIR": uploads,
@@ -115,29 +107,44 @@ def e2e(env: dict[str, str], args: list[str]) -> int:
         "ALLOWED_ORIGINS": f"http://localhost:{web_port}",
         "LLM_EXTRACTION": "false",
         "LOGIN_PER_MINUTE": "1000",
+        "DEMO_ENABLED": "true",
+        "DEMO_PER_MINUTE": "100",
         "E2E_BASE_URL": f"http://localhost:{web_port}",
     }
     children: list[subprocess.Popen[bytes]] = []
-    subprocess.run([*psql, "-c", f'CREATE DATABASE "{database}"'], cwd=ROOT, env=env, check=True)
+    subprocess.run([*psql, f'CREATE DATABASE "{database}"'], cwd=ROOT, env=env, check=True)
     try:
         prepare_database(env)
-        subprocess.run([str(WEB / "node_modules/.bin/next"), "build"], cwd=WEB, env=env, check=True)
-        standalone = WEB / ".next/standalone"
-        shutil.copytree(WEB / ".next/static", standalone / ".next/static", dirs_exist_ok=True)
         children.append(start(python("app.main"), BACKEND, env))
         children.append(start(python("app.worker"), BACKEND, env))
-        web_env = env | {"PORT": web_port, "HOSTNAME": "127.0.0.1", "NODE_ENV": "production"}
-        children.append(start(["node", "server.js"], standalone, web_env))
+        if web:
+            next_build = [str(WEB / "node_modules/.bin/next"), "build"]
+            subprocess.run(next_build, cwd=WEB, env=env, check=True)
+            standalone = WEB / ".next/standalone"
+            for folder in (".next/static", "public"):
+                shutil.copytree(WEB / folder, standalone / folder, dirs_exist_ok=True)
+            web_env = env | {"PORT": web_port, "HOSTNAME": "127.0.0.1", "NODE_ENV": "production"}
+            children.append(start(["node", "server.js"], standalone, web_env))
+            wait_for(f"{env['E2E_BASE_URL']}/sign-in", children)
         wait_for(f"{env['API_URL']}/readyz", children)
-        wait_for(f"{env['E2E_BASE_URL']}/sign-in", children)
-        return subprocess.run(
-            [str(WEB / "node_modules/.bin/playwright"), "test", *args], cwd=WEB, env=env
-        ).returncode
+        yield
     finally:
         stop(children)
         drop = f'DROP DATABASE IF EXISTS "{database}" WITH (FORCE)'
-        subprocess.run([*psql, "-c", drop], cwd=ROOT, env=env, check=False)
+        subprocess.run([*psql, drop], cwd=ROOT, env=env, check=False)
         shutil.rmtree(uploads, ignore_errors=True)
+
+
+def e2e(env: dict[str, str], args: list[str]) -> int:
+    with sandbox(env, web=True):
+        command = [str(WEB / "node_modules/.bin/playwright"), "test", *args]
+        return subprocess.run(command, cwd=WEB, env=env).returncode
+
+
+def load(env: dict[str, str]) -> int:
+    with sandbox(env, web=False):
+        command = [str(BACKEND / ".venv/bin/python"), str(ROOT / "scripts/load.py")]
+        return subprocess.run(command, cwd=BACKEND, env=env | {"PYTHONPATH": str(ROOT)}).returncode
 
 
 def interrupt(*_: object) -> None:
@@ -153,5 +160,7 @@ if __name__ == "__main__":
             sys.exit(dev(load_env()))
         case ["e2e", *rest]:
             sys.exit(e2e(load_env(), rest))
+        case ["load"]:
+            sys.exit(load(load_env()))
         case _:
             sys.exit(__doc__)

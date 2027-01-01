@@ -2,11 +2,13 @@
 
 import asyncio
 import hashlib
+import hmac
 import json
 import time
 import uuid
 from collections.abc import AsyncIterable
-from typing import Annotated, Any
+from datetime import datetime
+from typing import Annotated, Any, Literal
 from urllib.parse import unquote
 
 from fastapi import APIRouter, Depends, Header, HTTPException, Query, Request, Response
@@ -15,17 +17,21 @@ from fastapi.sse import EventSourceResponse, ServerSentEvent
 from pydantic import BaseModel, Field, StringConstraints
 from sqlalchemy import Engine, func, select
 from sqlalchemy.dialects.postgresql import insert
+from sqlalchemy.exc import IntegrityError, NoResultFound
 from sqlalchemy.orm import Session
 
-from app import auth, events, scoring, storage
+from app import auth, deletion, events, scoring, storage
 from app.auth import Caller, SignedIn
 from app.config import Settings
 from app.db import tenant
+from app.decisions import UNDECIDED, Decisions, NotPossible, Person, status_of
 from app.filetype import sniff
 from app.models import (
+    Approval,
     AuditLog,
     Candidate,
     Consent,
+    Decision,
     Document,
     ExtractedField,
     Flag,
@@ -35,6 +41,7 @@ from app.models import (
     ProcessingTask,
     RequirementRow,
     ResumeFile,
+    User,
 )
 from app.pipeline import FLAGS
 from app.ranking.passages import MAX_REQUIREMENT
@@ -56,6 +63,14 @@ class LoginIn(BaseModel):
 class MeOut(BaseModel):
     email: str
     csrf_token: str
+    demo_until: datetime | None = None
+
+
+class AboutOut(BaseModel):
+    retention_days: int
+    demo: bool
+    demo_minutes: int
+    language_model: bool
 
 
 class JobIn(BaseModel):
@@ -157,19 +172,52 @@ class FindingOut(BaseModel):
     requirement_id: str
     requirement: str
     must: bool
-    band: str
     verified: bool
     reason: str
     evidence: EvidenceOut | None
 
 
+class FileLink(BaseModel):
+    url: str
+
+
 class RankedOut(BaseModel):
     candidate_id: uuid.UUID
-    filename: str
+    number: int  # shown instead of the file name, which often holds a person's name
     state: str
+    experience_months: int  # counted from the dates, whatever the model found
+    experience_approximate: bool
     rank: int | None
     model_version: str | None
+    decision: str
+    gives_orders: bool  # text aimed at the software was recognised and left out
     findings: list[FindingOut]
+
+
+class DecisionIn(BaseModel):
+    status: Literal["shortlisted", "on_hold", "rejected", "undecided"]
+
+
+class ApprovalOut(BaseModel):
+    """`state` is pending until a person answers, then done, cancelled, expired or stopped."""
+
+    id: uuid.UUID
+    candidate_id: uuid.UUID
+    new_status: str
+    old_status: str
+    state: str
+    reason: str | None
+    expires_at: datetime
+
+
+class AnswerIn(BaseModel):
+    approve: bool
+
+
+class DecisionOut(BaseModel):
+    status: str
+    at: datetime
+    by: str | None
 
 
 class CandidateOut(BaseModel):
@@ -187,6 +235,9 @@ class CandidateOut(BaseModel):
     blind_text: str | None = None
     fields: list[FieldOut] = []
     flags: list[FlagOut] = []
+    number: int = 0
+    decision: str = UNDECIDED
+    history: list[DecisionOut] = []
 
 
 def _engine(request: Request) -> Engine:
@@ -247,6 +298,18 @@ def _audit(session: Session, caller: Caller, action: str, subject: uuid.UUID) ->
 # Sign-in
 
 
+def _set_cookie(response: Response, settings: Settings, token: str, seconds: int) -> None:
+    response.set_cookie(
+        auth.cookie_name(settings),
+        token,
+        max_age=seconds,
+        httponly=True,
+        secure=settings.cookie_secure,
+        samesite="lax",
+        path="/",
+    )
+
+
 @router.post("/auth/login")
 def login(body: LoginIn, request: Request, response: Response) -> MeOut:
     settings = _settings(request)
@@ -259,16 +322,48 @@ def login(body: LoginIn, request: Request, response: Response) -> MeOut:
     if result is None:
         raise HTTPException(401, "That email and password do not match.")
     token, caller = result
-    response.set_cookie(
-        auth.cookie_name(settings),
-        token,
-        max_age=settings.session_hours * 3600,
-        httponly=True,
-        secure=settings.cookie_secure,
-        samesite="lax",
-        path="/",
+    _set_cookie(response, settings, token, settings.session_hours * 3600)
+    return _me(caller)
+
+
+def _me(caller: Caller) -> MeOut:
+    return MeOut(
+        email="" if caller.demo_until else caller.email,
+        csrf_token=caller.csrf_token,
+        demo_until=caller.demo_until,
     )
-    return MeOut(email=caller.email, csrf_token=caller.csrf_token)
+
+
+@router.get("/about")
+def about(request: Request) -> AboutOut:
+    """For the pages that anybody can read: what this installation promises."""
+    settings = _settings(request)
+    return AboutOut(
+        retention_days=settings.retention_days,
+        demo=settings.demo_enabled,
+        demo_minutes=settings.demo_minutes,
+        language_model=settings.llm_extraction,
+    )
+
+
+@router.post("/demo", status_code=201)
+def start_demo(request: Request, response: Response) -> MeOut:
+    """A short-lived organisation for a visitor. Nothing in it calls a paid service."""
+    settings = _settings(request)
+    if not settings.demo_enabled:
+        raise HTTPException(404, "There is no demo here.")
+    auth.check_origin(request)
+    limiter: auth.RateLimiter = request.app.state.limiter
+    try:
+        limiter.hit(f"demo-ip:{auth.client_ip(request)}", settings.demo_per_minute)
+        limiter.hit("demo", settings.demo_total_per_minute)
+    except HTTPException:
+        raise HTTPException(
+            429, "The demo is busy. Please try again in a minute.", {"Retry-After": "60"}
+        ) from None
+    token, caller = auth.start_demo(_engine(request), settings.demo_minutes)
+    _set_cookie(response, settings, token, settings.demo_minutes * 60)
+    return _me(caller)
 
 
 @router.post("/auth/logout", status_code=204)
@@ -279,7 +374,7 @@ def logout(caller: SignedIn, request: Request, response: Response) -> None:
 
 @router.get("/auth/me")
 def me(caller: SignedIn) -> MeOut:
-    return MeOut(email=caller.email, csrf_token=caller.csrf_token)
+    return _me(caller)
 
 
 # Hiring jobs
@@ -293,6 +388,8 @@ def create_job(body: JobIn, caller: SignedIn, request: Request, key: IdemKey) ->
         fingerprint = _fingerprint("create_job", body.title, body.description)
         if earlier := begin_idempotent(session, caller, key, fingerprint):
             return JobOut.model_validate(earlier)
+        if caller.demo_until and (session.scalar(select(func.count()).select_from(Job)) or 0) >= 3:
+            raise HTTPException(429, "The demo takes 3 jobs. Thank you for trying it.")
         job = Job(
             org_id=caller.org_id,
             title=body.title,
@@ -344,7 +441,84 @@ def get_job(job_id: uuid.UUID, caller: SignedIn, request: Request) -> JobOut:
         return JobOut(id=job.id, title=job.title)
 
 
+@router.delete("/jobs/{job_id}", status_code=204)
+def delete_job(job_id: uuid.UUID, caller: SignedIn, request: Request) -> None:
+    """The job, its resumes, everything read from them, scores and decisions. For good."""
+    with tenant(_engine(request), caller.org_id) as session:
+        if not deletion.job(session, caller.org_id, job_id):
+            raise HTTPException(404, "Not found.")
+        _audit(session, caller, "job.deleted", job_id)
+
+
 # Resumes
+
+
+@router.delete("/candidates/{candidate_id}", status_code=204)
+def delete_candidate(candidate_id: uuid.UUID, caller: SignedIn, request: Request) -> None:
+    with tenant(_engine(request), caller.org_id) as session:
+        if not deletion.candidates(session, caller.org_id, [candidate_id]):
+            raise HTTPException(404, "Not found.")
+        _audit(session, caller, "candidate.deleted", candidate_id)
+
+
+def _sign(settings: Settings, caller: Caller, candidate_id: uuid.UUID, expires: int) -> str:
+    """Bound to the candidate, the session and the time, so a copied link is worth nothing."""
+    key = hmac.digest(
+        settings.file_encryption_key.get_secret_value().encode(), b"file links", "sha256"
+    )
+    return hmac.digest(
+        key, f"{candidate_id}:{caller.session_id}:{expires}".encode(), "sha256"
+    ).hex()
+
+
+@router.post("/candidates/{candidate_id}/file-link")
+def file_link(candidate_id: uuid.UUID, caller: SignedIn, request: Request) -> FileLink:
+    """The original shows name, photo and all else that is hidden elsewhere, so it is logged."""
+    settings = _settings(request)
+    with tenant(_engine(request), caller.org_id) as session:
+        if session.get(Candidate, candidate_id) is None:
+            raise HTTPException(404, "Not found.")
+        _audit(session, caller, "resume.opened", candidate_id)
+    expires = int(time.time()) + settings.link_seconds
+    signature = _sign(settings, caller, candidate_id, expires)
+    return FileLink(
+        url=f"/api/candidates/{candidate_id}/file?expires={expires}&signature={signature}"
+    )
+
+
+@router.get("/candidates/{candidate_id}/file")
+def original_file(
+    candidate_id: uuid.UUID,
+    caller: SignedIn,
+    request: Request,
+    expires: str = "",
+    signature: str = "",
+) -> Response:
+    settings = _settings(request)
+    with tenant(_engine(request), caller.org_id) as session:
+        file = session.scalars(
+            select(ResumeFile)
+            .join(
+                Candidate,
+                (Candidate.org_id == ResumeFile.org_id)
+                & (Candidate.resume_file_id == ResumeFile.id),
+            )
+            .where(ResumeFile.org_id == caller.org_id, Candidate.id == candidate_id)
+        ).first()
+        if file is None:
+            raise HTTPException(404, "Not found.")
+        key, kind = file.storage_key, file.kind
+    limit = int(expires) if expires.isascii() and expires.isdigit() and len(expires) < 12 else 0
+    right = hmac.compare_digest(
+        signature.encode(), _sign(settings, caller, candidate_id, limit).encode()
+    )
+    if not right or limit < time.time():
+        raise HTTPException(403, "This link has expired. Ask for the file again.")
+    return Response(
+        storage.load(key),
+        media_type="application/octet-stream",  # saved, never opened inside this site
+        headers={"Content-Disposition": f'attachment; filename="resume.{kind}"'},
+    )
 
 
 def _resume_out(candidate: Candidate, task: ProcessingTask, already_had: bool = False) -> ResumeOut:
@@ -374,9 +548,28 @@ async def upload_resume(
     request.app.state.limiter.hit(f"upload:{caller.session_id}", settings.upload_per_minute)
     data = await request.body()  # the Edge layer stops reading at the size limit
     filename = clean_filename(unquote(x_filename))
-    return await run_in_threadpool(
-        _store, _engine(request), settings, caller, job_id, key, filename, data
-    )
+    try:
+        return await run_in_threadpool(
+            _store, _engine(request), settings, caller, job_id, key, filename, data
+        )
+    except (IntegrityError, NoResultFound):
+        # The job or an earlier copy of the file was deleted at this very moment. Look again.
+        return await run_in_threadpool(
+            _store, _engine(request), settings, caller, job_id, key, filename, data
+        )
+
+
+def _check_demo(session: Session, settings: Settings, size: int) -> None:
+    if size > settings.demo_max_bytes:
+        raise HTTPException(
+            413, f"The demo takes files up to {settings.demo_max_bytes // 1024**2} MB."
+        )
+    if (
+        session.scalar(select(func.count()).select_from(Candidate)) or 0
+    ) >= settings.demo_max_files:
+        raise HTTPException(
+            429, f"The demo takes {settings.demo_max_files} resumes. Thank you for trying it."
+        )
 
 
 def _store(
@@ -400,6 +593,8 @@ def _store(
             fingerprint = _fingerprint("upload", str(job_id), digest)
             if earlier := begin_idempotent(session, caller, key, fingerprint):
                 return ResumeOut.model_validate(earlier | {"filename": filename})
+            if caller.demo_until:
+                _check_demo(session, settings, len(data))
             find_file = select(ResumeFile.id).where(
                 ResumeFile.org_id == org_id, ResumeFile.sha256 == digest
             )
@@ -545,6 +740,26 @@ def get_candidate(candidate_id: uuid.UUID, caller: SignedIn, request: Request) -
             status=task.status,
             stage=task.stage,
             reason=task.reason,
+            number=session.scalar(
+                select(func.count()).where(
+                    Candidate.org_id == caller.org_id,
+                    Candidate.job_id == candidate.job_id,
+                    Candidate.seq <= candidate.seq,
+                )
+            )
+            or 0,
+            decision=status_of(session, caller.org_id, candidate_id),
+            history=[
+                DecisionOut(status=d.status, at=d.created_at, by=email)
+                for d, email in session.execute(
+                    select(Decision, User.email)
+                    .outerjoin(
+                        User, (User.org_id == Decision.org_id) & (User.id == Decision.decided_by)
+                    )
+                    .where(Decision.org_id == caller.org_id, Decision.candidate_id == candidate_id)
+                    .order_by(Decision.id.desc())
+                )
+            ],
         )
         key = (caller.org_id, candidate.resume_file_id)
         if (document := session.get(Document, key)) is None:
@@ -700,19 +915,37 @@ def get_ranking(job_id: uuid.UUID, caller: SignedIn, request: Request) -> list[R
                 .where(Candidate.org_id == caller.org_id, Candidate.job_id == job_id)
             )
         }
+        ordered = set(
+            session.scalars(
+                select(Candidate.id)
+                .join(
+                    Flag,
+                    (Flag.org_id == Candidate.org_id)
+                    & (Flag.resume_file_id == Candidate.resume_file_id),
+                )
+                .where(
+                    Candidate.org_id == caller.org_id,
+                    Candidate.job_id == job_id,
+                    Flag.code == "gives_orders",
+                )
+            )
+        )
         return [
             RankedOut(
                 candidate_id=row.candidate_id,
-                filename=row.filename,
+                number=row.number,
+                experience_months=row.months,
+                experience_approximate=row.months_approximate,
                 state=row.state,
                 rank=place if row.state == "ranked" else None,
                 model_version=row.model_version,
+                decision=row.decision,
+                gives_orders=row.candidate_id in ordered,
                 findings=[
                     FindingOut(
                         requirement_id=f.requirement.id,
                         requirement=f.requirement.text,
                         must=f.requirement.must,
-                        band=f.band,
                         verified=f.verified,
                         reason=f.reason,
                         evidence=EvidenceOut(
@@ -729,6 +962,56 @@ def get_ranking(job_id: uuid.UUID, caller: SignedIn, request: Request) -> list[R
             )
             for place, row in enumerate(rows, 1)
         ]
+
+
+# Decisions: first asked for, then confirmed. See decisions.py.
+
+
+def _approval_out(row: Approval) -> ApprovalOut:
+    return ApprovalOut(
+        id=row.id,
+        candidate_id=row.candidate_id,
+        new_status=row.new_status,
+        old_status=row.old_status,
+        state=row.outcome or row.status,
+        reason=row.reason,
+        expires_at=row.expires_at,
+    )
+
+
+@router.post("/candidates/{candidate_id}/decision", status_code=201)
+def ask_decision(
+    candidate_id: uuid.UUID, body: DecisionIn, caller: SignedIn, request: Request, key: IdemKey
+) -> ApprovalOut:
+    """Changes nothing yet. The reply says what would change; a person confirms it next."""
+    decisions: Decisions = request.app.state.decisions
+    with tenant(_engine(request), caller.org_id) as session:
+        fingerprint = _fingerprint("decision", str(candidate_id), body.status)
+        if earlier := begin_idempotent(session, caller, key, fingerprint):
+            return ApprovalOut.model_validate(earlier)
+        if session.get(Candidate, candidate_id) is None:
+            raise HTTPException(404, "No such candidate.")
+        try:
+            row = decisions.request(
+                Person(caller.org_id, caller.user_id), candidate_id, body.status
+            )
+        except NotPossible as problem:
+            raise HTTPException(409, str(problem)) from None
+        out = _approval_out(row)
+        save_response(session, caller, key, out.model_dump(mode="json"))
+        return out
+
+
+@router.post("/approvals/{approval_id}")
+def answer_approval(
+    approval_id: uuid.UUID, body: AnswerIn, caller: SignedIn, request: Request
+) -> ApprovalOut:
+    """Safe to repeat: the first answer counts, and every later one gets the same result."""
+    decisions: Decisions = request.app.state.decisions
+    row = decisions.answer(Person(caller.org_id, caller.user_id), approval_id, body.approve)
+    if row is None:
+        raise HTTPException(404, "There is no such question. The resume may have been deleted.")
+    return _approval_out(row)
 
 
 # Progress stream

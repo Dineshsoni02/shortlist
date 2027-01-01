@@ -7,8 +7,6 @@ from dataclasses import dataclass
 from pathlib import Path
 
 MUST, NICE = 2.0, 1.0  # starting weights; the recruiter can change each one
-UNCLEAR = "unclear"
-BANDS = ("not found", "weak", "partial", "strong")
 
 
 @dataclass(frozen=True)
@@ -30,18 +28,15 @@ class Scored:
 
 @dataclass(frozen=True)
 class Cuts:
-    """Lowest score of the bands weak, partial and strong, per model. `weak` is None for a model
-    whose low scores do not tell "absent" from "missed": then nothing is ever called not found."""
+    """Where the fitted bands of a model begin. The product uses only `partial`: from there on it
+    says that it found text. The finer bands did not hold up (docs/MODEL_CARD.md)."""
 
     weak: float | None
     partial: float
     strong: float
 
-    def band(self, score: float) -> str:
-        if self.weak is None and score < self.partial:
-            return UNCLEAR
-        limits = (self.weak or 0.0, self.partial, self.strong)
-        return BANDS[sum(score >= cut for cut in limits)]
+    def found(self, score: float) -> bool:
+        return score >= self.partial
 
     @classmethod
     def load(cls, config: Path) -> "Cuts":
@@ -68,34 +63,18 @@ def total(requirements: Sequence[Requirement], scores: Mapping[str, float]) -> f
 @dataclass(frozen=True)
 class Finding:
     requirement: Requirement
-    band: str
     verified: bool
     reason: str
     evidence: Scored | None
 
 
 def explain(requirement: Requirement, found: Scored | None, cuts: Cuts) -> Finding:
-    """Evidence is the passage that gave the score. Below the lowest band there is none to show:
-    the best of several unrelated passages is still unrelated."""
-    band = cuts.band(found.score) if found else BANDS[0]
-    if found is None or band == BANDS[0]:
-        return Finding(
-            requirement,
-            BANDS[0],
-            False,
-            "Not found: no part of the resume clearly shows this.",
-            None,
-        )
-    if band == UNCLEAR:
-        return Finding(
-            requirement,
-            band,
-            False,
-            "Not verified: no clear match. This is the closest text; read it to decide.",
-            found,
-        )
-    if band == "weak":
-        return Finding(
-            requirement, band, False, "Not verified: only loosely related text was found.", found
-        )
-    return Finding(requirement, band, True, "The resume has text about this.", found)
+    """A low score does not mean that something is missing, so the closest text is always shown,
+    and never called missing. Only a resume without any usable text has no evidence."""
+    if found is None:
+        reason = "Not verified: this resume has no text that could be compared."
+        return Finding(requirement, False, reason, None)
+    if cuts.found(found.score):
+        return Finding(requirement, True, "Likely about this. Read it to be sure.", found)
+    reason = "Not verified: no clear match. This is the closest text; read it to decide."
+    return Finding(requirement, False, reason, found)

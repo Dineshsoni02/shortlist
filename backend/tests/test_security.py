@@ -22,7 +22,7 @@ def test_X_SEC_01_no_expired_or_tampered_session(
     routes = [
         (method, re.sub(r"\{\w+\}", str(uuid.uuid4()), path))
         for method, path in api_routes()
-        if path != "/api/auth/login"
+        if path not in ("/api/auth/login", "/api/demo", "/api/about")
     ]
     assert len(routes) >= 7
     with httpx.Client(base_url=server.url, headers={"Origin": ORIGIN}) as anonymous:

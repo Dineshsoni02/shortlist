@@ -141,25 +141,14 @@ def test_S_SCO_03_same_input_same_scores() -> None:
     assert len(first) == len(asks) * 4  # two jobs, skills, the licence
 
 
-def test_S_EVD_03_nothing_found_means_no_evidence() -> None:
+def test_S_EVD_03_a_low_score_is_never_called_found_or_missing() -> None:
     ask = Requirement("a", "A", True, 2)
-    for found in (None, Scored("a", "skills", 0, 5, 0.19)):
-        result = explain(ask, found, CUTS)
-        assert (result.band, result.verified, result.evidence) == ("not found", False, None)
-        assert result.reason.startswith("Not found")
-    weak = explain(ask, Scored("a", "skills", 0, 5, 0.2), CUTS)
-    assert weak.evidence and not weak.verified and weak.reason.startswith("Not verified")
-    assert explain(ask, Scored("a", "skills", 0, 5, 0.9), CUTS).verified
-
-
-def test_a_model_that_cannot_tell_absent_from_missed_does_not_say_not_found() -> None:
-    cuts = Cuts(weak=None, partial=0.5, strong=0.8)
-    ask = Requirement("a", "A", True, 2)
-    low = explain(ask, Scored("a", "skills", 0, 5, 0.0001), cuts)
-    assert (low.band, low.verified) == ("unclear", False) and low.evidence
-    assert low.reason.startswith("Not verified") and "not found" not in low.reason.lower()
-    assert explain(ask, Scored("a", "skills", 0, 5, 0.6), cuts).band == "partial"
-    assert explain(ask, None, cuts).band == "not found", "there is no text at all"
+    low = explain(ask, Scored("a", "skills", 0, 5, 0.0001), CUTS)
+    assert low.evidence and not low.verified and low.reason.startswith("Not verified")
+    assert "not found" not in low.reason.lower() and "missing" not in low.reason.lower()
+    assert explain(ask, Scored("a", "skills", 0, 5, CUTS.partial), CUTS).verified
+    nothing = explain(ask, None, CUTS)
+    assert nothing.evidence is None and not nothing.verified, "no text, so no invented evidence"
 
 
 def test_the_model_matches_its_published_scores() -> None:

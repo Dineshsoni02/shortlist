@@ -38,7 +38,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [table, tuned, files, rest]
+        part: [first, harder, files, rest]
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:

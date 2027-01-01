@@ -1,8 +1,25 @@
 import { z } from "zod";
 
-export const Me = z.object({ email: z.string(), csrf_token: z.string() });
-export const Job = z.object({ id: z.uuid(), title: z.string(), resumes: z.number() });
-export const JobPage = z.object({ items: z.array(Job), next: z.number().nullable() });
+export const Me = z.object({
+  email: z.string(),
+  csrf_token: z.string(),
+  demo_until: z.string().nullable(),
+});
+export const About = z.object({
+  retention_days: z.number(),
+  demo: z.boolean(),
+  demo_minutes: z.number(),
+  language_model: z.boolean(),
+});
+export const Job = z.object({
+  id: z.uuid(),
+  title: z.string(),
+  resumes: z.number(),
+});
+export const JobPage = z.object({
+  items: z.array(Job),
+  next: z.number().nullable(),
+});
 export const Status = z.enum(["queued", "running", "succeeded", "failed"]);
 const Progress = {
   status: Status,
@@ -38,6 +55,9 @@ export const Candidate = z.object({
   reason: z.string().nullable(),
   needs_review: z.boolean(),
   checked: z.boolean(),
+  number: z.number(),
+  decision: z.string(),
+  history: z.array(z.object({ status: z.string(), at: z.string(), by: z.string().nullable() })),
   experience_months: z.number().nullable(),
   experience_approximate: z.boolean(),
   blind_text: z.string().nullable(),
@@ -52,11 +72,61 @@ export const Candidate = z.object({
   ),
 });
 
+export const Requirement = z.object({
+  id: z.uuid().nullable(),
+  text: z.string(),
+  must: z.boolean(),
+  weight: z.number(),
+});
+export const Requirements = z.object({
+  items: z.array(Requirement),
+  suggested: z.array(Requirement),
+});
+export const Finding = z.object({
+  requirement_id: z.string(),
+  requirement: z.string(),
+  must: z.boolean(),
+  verified: z.boolean(),
+  reason: z.string(),
+  evidence: z
+    .object({
+      kind: z.string(),
+      start: z.number(),
+      end: z.number(),
+      quote: z.string(),
+    })
+    .nullable(),
+});
+export const Ranked = z.object({
+  candidate_id: z.uuid(),
+  number: z.number(),
+  state: z.enum(["ranked", "needs_check", "waiting", "failed"]),
+  rank: z.number().nullable(),
+  decision: z.string(),
+  gives_orders: z.boolean(),
+  experience_months: z.number(),
+  experience_approximate: z.boolean(),
+  findings: z.array(Finding),
+});
+export const Approval = z.object({
+  id: z.uuid(),
+  new_status: z.string(),
+  old_status: z.string(),
+  state: z.enum(["pending", "done", "cancelled", "expired", "stopped"]),
+  reason: z.string().nullable(),
+  expires_at: z.string(),
+});
+
 export const Confirmed = z.object({ hidden: z.number() });
 
+export type About = z.infer<typeof About>;
 export type Field = z.infer<typeof Field>;
 export type Candidate = z.infer<typeof Candidate>;
 export type Job = z.infer<typeof Job>;
+export type Requirement = z.infer<typeof Requirement>;
+export type Finding = z.infer<typeof Finding>;
+export type Ranked = z.infer<typeof Ranked>;
+export type Approval = z.infer<typeof Approval>;
 export type Resume = z.infer<typeof Resume>;
 
 export class ApiError extends Error {
@@ -75,6 +145,9 @@ export function problemText(body: unknown, status: number): string {
   const parsed = Problem.safeParse(body);
   return parsed.success ? parsed.data.detail : `Something went wrong (${status}). Try again.`;
 }
+
+export const message = (error: unknown) =>
+  error instanceof Error ? error.message : "Something went wrong. Try again.";
 
 let csrf = "";
 
@@ -110,6 +183,23 @@ export async function signIn(email: string, password: string) {
   const body: unknown = await response.json().catch(() => null);
   if (!response.ok) throw new ApiError(response.status, problemText(body, response.status));
   csrf = Me.parse(body).csrf_token;
+}
+
+export async function startDemo() {
+  const response = await fetch("/api/demo", { method: "POST" }).catch(() => {
+    throw new ApiError(0, OFFLINE);
+  });
+  const body: unknown = await response.json().catch(() => null);
+  if (!response.ok) throw new ApiError(response.status, problemText(body, response.status));
+  csrf = Me.parse(body).csrf_token;
+}
+
+/** The original file, through a link that works for one minute in this session. */
+export async function openOriginal(candidateId: string) {
+  const link = await api(`/candidates/${candidateId}/file-link`, z.object({ url: z.string() }), {
+    method: "POST",
+  });
+  window.location.assign(link.url); // a download, so the page stays
 }
 
 export async function signOut() {

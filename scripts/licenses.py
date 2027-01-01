@@ -27,10 +27,15 @@ against a sha256 in `ml/fetch.py`. Not stored in this repository.
 | `cross-encoder/ms-marco-MiniLM-L6-v2` | `233902d25c440f23af6f7d6e94d2946bac0bee0a` | Apache-2.0 | Scoring, and the start of our training |
 | `sentence-transformers/all-MiniLM-L6-v2` | `1110a243fdf4706b3f48f1d95db1a4f5529b4d41` | Apache-2.0 | A baseline in the results table only |
 
-`ml/models/tuned/changed.safetensors` holds the three top layers of the first model after our
-training, so it is a modified version of an Apache-2.0 work. Its page says it was trained on the MS
-MARCO passages, which Microsoft offers for non-commercial research. Whether that limits the use of
-the weights is not settled by the licence on the page: **get legal advice before commercial use.**
+`ml/models/tuned/changed.safetensors` and `ml/models/tuned-2/changed.safetensors` hold the three top
+layers of the first model after our training, so they are modified versions of an Apache-2.0 work.
+The second one is what the product uses, together with the rest of the first model.
+
+**Open question: MS MARCO.** The model's page says it was trained on the MS MARCO passages, which
+Microsoft offers for non-commercial research. Whether that limits the use of the weights, and of ours,
+is not settled by the licence on the page: **get legal advice before commercial use.**
+
+`trajcheck` is not published. It is a wheel in `backend/vendor/`, used in tests only.
 """
 
 
