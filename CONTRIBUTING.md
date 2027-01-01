@@ -1,4 +1,4 @@
-# For coding agents
+# Contributing
 
 - Commands: `make setup`, `make dev`, `make test`. Run `make test` before every commit.
 - Look up current docs before using a library API. Next.js docs are in
@@ -9,4 +9,3 @@
 - Model names live only in `backend/src/app/config.py`; prompts only in `prompts/`.
 - Any number in any document needs the command that produced it.
 - `evals/data/heldout/`: do not open it or tune anything against it. Run the evaluation only.
-- No AI attribution in commits.

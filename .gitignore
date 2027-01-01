@@ -15,3 +15,6 @@ test-results/
 playwright-report/
 *.tsbuildinfo
 .DS_Store
+
+# Written again by `next dev`
+web/AGENTS.md

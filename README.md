@@ -30,6 +30,10 @@ three resumes, and decide. Every decision is confirmed in a second step and can 
 
 `make setup` downloads about 180 MB of model weights. You need macOS or Linux, Docker, [uv](https://docs.astral.sh/uv/), Python 3.12 and Node 26.
 
+**Windows:** use WSL2, for example with Ubuntu, and install everything above inside it. Clone the repository into
+the Linux home folder, not under `/mnt/c`. This has not been tested. It does not run on Windows directly,
+because resumes are opened in a process with limits that only macOS and Linux offer.
+
 ```sh
 make setup        # installs everything, writes .env with random local credentials
 make dev          # database, API, worker and web; open http://localhost:3020
