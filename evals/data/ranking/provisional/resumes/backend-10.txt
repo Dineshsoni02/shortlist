@@ -1,0 +1,24 @@
+Sofie Abrahamsen, MSc
+Bergen, Norway
+sofie.abrahamsen@post.example | +47 000 41 660
+
+Ventilation engineer with a good hand for numbers, looking for a more software-oriented role.
+
+Experience
+Lead Engineer, Airflow and Combustion, Nordvik Marine Ventilation, Bergen, 2016 - now
+* Plan airflow for engine rooms on ferries and supply ships. Responsible for the airflow pipeline from first sketch to sea trial, about ten vessels a year.
+* Investigated spark formation in exhaust fans, which led to a new blade material. My report is now the company's spark safety standard.
+* Wrote Python scripts (pandas, numpy) that turn sensor files from sea trials into charts. Six colleagues use them. They run on my own computer when a trial is finished.
+* Store trial results in a small PostgreSQL database which I set up myself, with around 40 tables.
+* Supervise two junior engineers.
+
+Engineer, Fjordklima AS, Stavanger, 2012 - 2016
+* Heat load calculations and duct drawings for offices.
+* Site visits with builders and building owners.
+
+Education
+MSc Mechanical Engineering, NTNU Trondheim, 2012
+Online course: Programming with Python, 2019
+
+Other
+Chair of the Kafka reading circle at Bergen library. Norwegian, English, German.

@@ -1,0 +1,27 @@
+DANIEL OKONJO-REYES
+Austin, TX | d.okonjoreyes@mail.example | (512) 000-0148
+
+SUMMARY
+Backend engineer with six years of Python, mostly in subscription billing.
+
+EXPERIENCE
+
+Backend Engineer II, Tallybird (SaaS invoicing), Austin, TX
+June 2021 - Present
+- Own the invoicing and proration services: FastAPI, PostgreSQL 15, Redis, deployed on ECS.
+- Built idempotency keys and a retry queue for card charges; duplicate charges fell from about 40 a month to none in the last 14 months.
+- Public API peaks at 900 requests per second and averages 11 million requests a day.
+- Partitioned the 600 GB invoice_lines table and rewrote its worst queries; p95 went from 1.8 s to 140 ms.
+- On call one week in five. Wrote nine incident reviews.
+
+Software Engineer, Fernlea Health, Dallas, TX
+July 2019 - May 2021
+- Developed Django REST services for appointment booking, used by 70 clinics.
+- Moved background jobs from cron to Celery with RabbitMQ.
+- Interviewed and onboarded two interns, reviewing all of their pull requests.
+
+EDUCATION
+B.S. Computer Science, University of North Texas, 2019
+
+SKILLS
+Python, FastAPI, Django, SQL, PostgreSQL, Redis, RabbitMQ, Docker, AWS, Terraform, pytest

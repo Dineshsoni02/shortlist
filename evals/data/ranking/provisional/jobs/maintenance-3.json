@@ -1,0 +1,38 @@
+{
+  "id": "maintenance-3",
+  "family": "maintenance",
+  "title": "Building Services Engineer, Commercial Offices",
+  "description": "We manage a group of occupied office buildings with around 3,000 people in them, and we want an engineer who keeps those people comfortable and safe without their having to think about it. You will service and repair the heating, cooling and ventilation plant, respond to temperature complaints and carry out the routine checks on water, alarms and lighting that the law and our insurers require. The records matter as much as the checks, because they are audited twice a year. Larger jobs go to specialist contractors, and you will collect the quotes, control access and make sure that the work has been done properly. Much of the plant is monitored from a central building management system. Since our tenants are not engineers, you will need to tell them plainly what is wrong and when it will be fixed. One week in five on call.",
+  "requirements": [
+    {
+      "id": "r1",
+      "text": "At least three years maintaining heating, ventilation and air conditioning in occupied commercial or public buildings",
+      "must": true
+    },
+    {
+      "id": "r2",
+      "text": "A current refrigerant handling certificate, such as F-Gas Category 1, EPA 608 or the local equivalent",
+      "must": true
+    },
+    {
+      "id": "r3",
+      "text": "Carrying out and recording statutory checks: legionella control, fire alarms and emergency lighting",
+      "must": true
+    },
+    {
+      "id": "r4",
+      "text": "Managing contractors on site, including quotes, permits to work and checking finished work",
+      "must": false
+    },
+    {
+      "id": "r5",
+      "text": "Using a building management system such as Trend, Honeywell or Siemens Desigo",
+      "must": false
+    },
+    {
+      "id": "r6",
+      "text": "Explaining faults and planned shutdowns to tenants or other non-technical people",
+      "must": false
+    }
+  ]
+}

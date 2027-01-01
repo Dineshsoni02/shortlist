@@ -1,0 +1,38 @@
+{
+  "id": "sales-3",
+  "family": "sales",
+  "title": "Store Manager, Homeware",
+  "description": "We are looking for a manager for our busiest homeware store, which has 28 colleagues and sales of around £4 million a year. You will be on the floor every day, setting the standard for service and presentation, and you will answer to the area manager for the store's sales, costs and stock. The store has had too many missing items over the past two years, so we need someone who treats counting and delivery checks as seriously as the front window. You will plan the weekly rota around footfall, hire for the peak season and keep wages within the budget you agree with us. We promote from within whenever we can, and we will judge you partly on how many of your team are ready for the next step. You will work five days out of seven, including alternate weekends.",
+  "requirements": [
+    {
+      "id": "r1",
+      "text": "At least three years running a shop as manager or deputy manager, with a team of 15 or more",
+      "must": true
+    },
+    {
+      "id": "r2",
+      "text": "Accountability for store profit and loss or a sales budget of £3 million or more a year",
+      "must": true
+    },
+    {
+      "id": "r3",
+      "text": "Stock control: regular counts, delivery checks and a demonstrable reduction in stock loss",
+      "must": true
+    },
+    {
+      "id": "r4",
+      "text": "Planning weekly rotas and keeping wage costs within budget",
+      "must": true
+    },
+    {
+      "id": "r5",
+      "text": "A health and safety or first aid certificate",
+      "must": false
+    },
+    {
+      "id": "r6",
+      "text": "Developing sales assistants into supervisors or managers",
+      "must": false
+    }
+  ]
+}

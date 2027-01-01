@@ -1,0 +1,28 @@
+MEERA SUBRAMANIAM
+Bengaluru, India | meera.s@inbox.example | +91 00000 41225
+
+Professional Summary
+Senior Java developer with 8 years of experience in order management and supply chain products.
+
+Experience
+
+Technical Lead, Karthika Retail Systems, Bengaluru
+Apr 2021 - Present
+• Lead a squad of five on order fulfilment; run design reviews and one-to-ones.
+• Broke a 1.2 million line Java EE monolith into 14 Spring Boot services over two years using the strangler approach. No planned downtime beyond two Sunday nights.
+• Services exchange 25 million Kafka events a day, with schema registry and dead-letter topics.
+• All services deployed on EKS with Helm; autoscaling set for festival sales.
+• Member of the 24x7 rota, primary for 31 incidents in 2024.
+• Wrote a Spark job in Java to replay 2 TB of order history for reconciliation.
+
+Software Engineer, Prabha Infotech, Chennai
+Jul 2016 - Mar 2021
+• Developed REST services in Java 8, Spring MVC and Hibernate for a transport client.
+• Tuned Oracle queries and indexes for the vehicle tracking screens.
+• Received "Best Support Engineer" award in 2018.
+
+Education
+B.E. Computer Science, Anna University, 2016
+
+Skills
+Java 17, Spring Boot, Kafka, Oracle, PostgreSQL, Kubernetes, Helm, Jenkins, Grafana

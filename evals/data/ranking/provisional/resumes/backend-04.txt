@@ -1,0 +1,27 @@
+GERARD VAN DER LINDE
+Cape Town, South Africa · gerard.vdl@post.example · +27 00 000 7719
+
+Chief Technology Officer and software architect, 24 years in technology
+
+CAREER
+CTO, Umoya Pay, Cape Town, 2017 - present
+- Head an engineering division of 85 people with a yearly budget of R140 million.
+- Took the company from one product to five, serving 30,000 merchants, 60 million card transactions a month.
+- Set the strategy to retire the 15-year-old card switch. It was replaced by Java services on Kafka and Kubernetes between 2018 and 2021 with the old switch running alongside.
+- Escalation point for major incidents; chair the monthly incident board.
+- Report to the board and the central bank on resilience.
+
+Principal Architect, Protea Bank, Johannesburg, 2009 - 2017
+- Designed the bank's messaging backbone on IBM MQ and later Kafka.
+- Wrote reference services in Java and Spring that 20 teams copied. Last regular hands-on coding: 2016.
+
+Senior Developer, Protea Bank, 2002 - 2009
+- Java and Oracle development for loan accounts and statements.
+- Query tuning for month-end interest runs.
+
+EDUCATION
+MBA, University of Cape Town, 2013
+BSc Computer Science, Stellenbosch University, 2001
+
+BOARDS AND SPEAKING
+Non-executive director of a coding school. Regular conference speaker on leadership.

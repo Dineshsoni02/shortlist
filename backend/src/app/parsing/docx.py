@@ -423,6 +423,8 @@ class _Walker:
             old = next((a for a in content.iterancestors() if a.tag.startswith(VML)), None)
             if old is not None:
                 where = self._old_shape(content, place)
+            if shape is not None and _overflows(content, shape):
+                where = replace(where, doubt=where.doubt or "more text than its box can show")
             boxes.append((content, where))
         if frame is not None and frame.tag == f"{WP}anchor":
             words = sum(len("".join(c.itertext()).split()) for c in contents)
@@ -524,6 +526,26 @@ def _offset(frame: Any, name: str) -> float:
         return 1440
     start = 0 if position.get("relativeFrom") == "page" else 1440
     return start + (number(offset.text) or 0) / EMU
+
+
+def _overflows(content: Any, shape: Any) -> bool:
+    """Word cuts off what does not fit a box of fixed size. Estimated, since nothing is drawn."""
+    size = shape.find(f"{WPS}spPr/{A}xfrm/{A}ext")
+    grows = shape.find(f"{WPS}bodyPr/{A}spAutoFit") is not None
+    if size is None or grows:
+        return False
+    wide, high = ((number(size.get(k)) or 0) / 12700 for k in ("cx", "cy"))  # points
+    need = 0.0
+    for p in content.iter(f"{W}p"):
+        sizes = [number(s.get(f"{W}val")) or 22 for s in p.iter(f"{W}sz")]
+        letter = max(sizes, default=22) / 2
+        length = len("".join(t.text or "" for t in p.iter(f"{W}t")))
+        rows = max(1, -(-length * 0.5 * letter // max(wide - 14, 1)))
+        space = p.find(f"{W}pPr/{W}spacing")
+        if space is not None:
+            need += sum(number(space.get(f"{W}{k}")) or 0 for k in ("before", "after")) / 20
+        need += rows * 1.2 * letter
+    return need > 1.25 * high
 
 
 def _covers(frame: Any, words: int) -> bool:

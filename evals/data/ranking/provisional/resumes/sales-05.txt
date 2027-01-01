@@ -1,0 +1,31 @@
+Olamide Fashola-Reed
+Toronto, Canada
+olamide.fr@mail.example | 416 000 3098 | Salesforce certified
+
+SUMMARY
+Salesforce administrator with six years building and supporting CRM for sales, service and retail organizations.
+
+EXPERIENCE
+
+Salesforce Administrator, Penhallow Insurance Brokers, 2022 - present
+- Maintain the org for 210 field sales users across nine territories
+- Designed the territory assignment rules and the quota attainment dashboard
+- Automated renewal reminders with Flow, saving brokers about 60 hours a month
+- Deliver a one-hour CRM class for each intake of new users
+
+CRM Analyst, Strand and Vale Department Stores, 2020 - 2022
+- Merged loyalty records from 48 stores and removed 310,000 duplicates
+- Built store sales and shrinkage reports in Tableau for district managers
+- Wrote test scripts for the customer onboarding screens
+
+Junior Developer, Brightfold Digital, 2019 - 2020
+- Apex triggers, Visualforce pages and HubSpot to Salesforce data sync
+
+EDUCATION
+BSc Computer Science, Toronto Metropolitan University, 2019
+
+CERTIFICATIONS
+Salesforce Certified Administrator; Platform App Builder; Sales Cloud Consultant
+
+TECHNICAL
+Flow, Apex, SOQL, Data Loader, Tableau, Jira, Git

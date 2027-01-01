@@ -1,0 +1,23 @@
+Ivana Petrek
+Zagreb, Croatia | ivana.petrek@mail.example | +385 000 210 774
+
+About
+I write the parts of web products people do not see. Calm, careful, a little old-fashioned.
+
+Work
+Klubko d.o.o., Zagreb. Developer, then senior developer. March 2018 to now
+- Klubko collects monthly membership fees for about 900 sports associations. I wrote most of the code which takes the fee from the member's card, holds it, and sends the association its share every Friday.
+- Rewrote the double-entry books behind it after an auditor found cents going missing. Since 2021 the daily difference has been zero.
+- Everything is Django on MySQL. I designed the tables for refunds and disputes, and cut the month-start run from 5 hours to 35 minutes by changing indexes and removing nested lookups.
+- The mobile apps and club websites call our service around 3 million times on a normal day.
+- Every merge from our three newest colleagues goes through me; I also hold a one-hour session with them on Thursdays.
+
+Gradska knjižnica IT, Zagreb. Programmer. 2015 to 2018
+- Python scripts and a small Flask site for library loans and reminders.
+- Moved the catalogue from Access to MySQL.
+
+Education
+Master of Computing, University of Zagreb, 2015
+
+Languages
+Croatian, English, some German

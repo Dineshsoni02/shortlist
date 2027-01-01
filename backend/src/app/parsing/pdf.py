@@ -23,6 +23,7 @@ TINY = 4.0  # points, for the height and for twice the usual letter width
 SMALL = 5.0  # readable with effort: kept, and a person is told
 VISIBLE = 40  # of 255: the smallest change in any colour channel that counts as visible
 FAINT = 60  # below this it is pale: kept, and a person is told
+LARGE, LARGE_VISIBLE = 24.0, 15  # large letters can be seen at less contrast, as in a watermark
 INK = 0.5  # share of a letter's height and width that must show
 COVERED = "same colour as its background, or covered"
 MAX_DEPTH = 8
@@ -65,6 +66,10 @@ def read(data: bytes, max_pages: int, max_chars: int) -> Parsed:
         chars += textpage.count_chars()
         if chars > max_chars:
             raise Refused("too_much_text")
+        for said in _stand_ins(page):
+            result.doubtful.append(
+                Hidden(text=said, page=number, why="the file may show other words than these")
+            )
         found = _words(textpage, page)
         visible, hidden = _split_hidden(page, found)
         result.hidden += _runs(hidden, number)
@@ -186,6 +191,24 @@ def _text_objects(container: Any, count: Any, get: Any, depth: int = 0) -> list[
     return out
 
 
+def _stand_ins(page: Any) -> list[str]:
+    """ActualText: words to copy in place of the letters drawn. Normal for a joined letter or a
+    hyphen. A whole phrase can say something else than the page shows."""
+    out: list[str] = []
+    buffer = ctypes.create_string_buffer(4096)
+    length = ctypes.c_ulong()
+    for item in _text_objects(page, raw.FPDFPage_CountObjects, raw.FPDFPage_GetObject):
+        for i in range(raw.FPDFPageObj_CountMarks(item)):
+            mark = raw.FPDFPageObj_GetMark(item, i)
+            space = ctypes.cast(buffer, ctypes.POINTER(ctypes.c_ushort))
+            if raw.FPDFPageObjMark_GetParamStringValue(mark, b"ActualText", space, 4096, length):
+                size = min(length.value, 4096) // 2 * 2
+                text = buffer.raw[:size].decode("utf-16-le", "ignore").strip("\0 ")
+                if len(text.split()) >= 3 and text not in out:
+                    out.append(text)
+    return out
+
+
 def _split_hidden(page: Any, words: list[Found]) -> tuple[list[Found], list[tuple[Found, str]]]:
     if not words:
         return [], []
@@ -254,6 +277,7 @@ def _why_hidden(
         return "drawn invisibly"
 
     ink: list[bool] = []
+    needed = LARGE_VISIBLE if word.size >= LARGE else VISIBLE
     strongest = 0
     for letter, (x0, y0, x1, y1) in zip(word.letters, word.tight, strict=True):
         rows = slice(max(int(y0 * scale), 0), max(int(np.ceil(y1 * scale)), 1))
@@ -263,7 +287,7 @@ def _why_hidden(
             ink.append(False)
             continue
         peak = int(area.max())
-        seen = peak >= VISIBLE
+        seen = peak >= needed
         if seen and word.fill:
             # White text laid over visible text: pixels change here, but not towards this colour.
             at = np.unravel_index(int(area.argmax()), area.shape)
@@ -273,7 +297,7 @@ def _why_hidden(
             seen = bool(with_text <= without)
         if seen and letter.isalnum():
             # Half the letter's own strength still counts, so soft edges of small text pass.
-            marks = area >= max(VISIBLE / 2, peak / 4)
+            marks = area >= max(needed / 2, peak / 4)
             seen = marks.any(axis=1).mean() >= INK and marks.any(axis=0).mean() >= INK
         ink.append(bool(seen))
         strongest = max(strongest, peak)

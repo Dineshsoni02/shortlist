@@ -1,0 +1,38 @@
+{
+  "id": "nursing-2",
+  "family": "nursing",
+  "title": "Diabetes and Long-Term Conditions Nurse, Community Clinic",
+  "description": "Our community clinic looks after 11,000 people, and around 900 of them live with diabetes. We want a nurse who will make these patients feel known. You will hold your own clinics, seeing roughly fifteen people on a full day, review blood results and feet, start and adjust insulin with the doctor, and teach patients and families how to inject, test and eat without fear. Many also have high blood pressure or lung disease, so broad long-term conditions experience matters. Between clinics you will keep the recall list up to date, chase people who have missed reviews and report our figures every quarter. This is daytime work, Monday to Friday, with no nights. A diabetes education certificate is helpful, and we will pay for one if you do not have it yet.",
+  "requirements": [
+    {
+      "id": "r1",
+      "text": "Registered nurse with a current licence",
+      "must": true
+    },
+    {
+      "id": "r2",
+      "text": "Three or more years in outpatient, primary care or community nursing for patients with long-term conditions",
+      "must": true
+    },
+    {
+      "id": "r3",
+      "text": "Has taught patients to manage diabetes, including insulin injection and glucose testing",
+      "must": true
+    },
+    {
+      "id": "r4",
+      "text": "A certificate or diploma in diabetes care or diabetes education",
+      "must": false
+    },
+    {
+      "id": "r5",
+      "text": "Has run own nurse-led clinics with about fifteen patients a day",
+      "must": false
+    },
+    {
+      "id": "r6",
+      "text": "Has kept a patient recall list or register and reported on results",
+      "must": false
+    }
+  ]
+}

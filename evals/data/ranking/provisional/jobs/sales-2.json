@@ -1,0 +1,38 @@
+{
+  "id": "sales-2",
+  "family": "sales",
+  "title": "Customer Success Manager, B2B Software",
+  "description": "Our scheduling software is used by more than 600 service companies, and most of our growth comes from customers who stay. As a Customer Success Manager you will look after about 50 of them from the day the contract is signed. You will lead the set-up, train their administrators and office staff, hold regular reviews and agree the renewal each year. When usage drops or a champion leaves, we expect you to notice before the customer tells us, and to have a plan. You will work closely with support and product, but the relationship and the renewal figure are yours. This is not a support desk role and there is no ticket queue. The team is six people, two of them in their first job, so some patience for teaching is useful. The role is hybrid, with occasional travel to customers.",
+  "requirements": [
+    {
+      "id": "r1",
+      "text": "Three or more years managing a portfolio of business customers for a software company after the sale",
+      "must": true
+    },
+    {
+      "id": "r2",
+      "text": "Direct responsibility for renewals and retention on a book of at least $2 million in annual recurring revenue",
+      "must": true
+    },
+    {
+      "id": "r3",
+      "text": "Leading onboarding for new customers and training their staff to use the product",
+      "must": true
+    },
+    {
+      "id": "r4",
+      "text": "Using product usage data or health scores to spot customers at risk, in Gainsight, SQL or similar",
+      "must": false
+    },
+    {
+      "id": "r5",
+      "text": "A bachelor's degree in any subject",
+      "must": false
+    },
+    {
+      "id": "r6",
+      "text": "Mentoring junior colleagues in customer success or account management",
+      "must": false
+    }
+  ]
+}

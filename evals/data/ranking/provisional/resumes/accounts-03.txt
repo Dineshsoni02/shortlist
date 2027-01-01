@@ -1,0 +1,30 @@
+Agnieszka Dudek-Flores
+Monterrey, Mexico | agnieszka.df@correo.example | +52 000 318 9054
+
+COST ACCOUNTANT
+
+EXPERIENCE
+
+Senior Cost Accountant, Regio Autopartes, Monterrey
+2020 - present
+• Responsible for standard costs of 3,400 part numbers in SAP S/4HANA (CO-PC); yearly cost roll and quarterly updates of steel and resin prices.
+• Monthly analysis of price, usage, labour and scrap variances, presented on the shop floor to the production leads.
+• Close the plant's books in five working days and prepare the management report.
+• Found that two presses were booked at the wrong rate; corrected costing moved MXN 18 million between product families.
+• Build the yearly plant budget with heads of production, maintenance and quality.
+• Replaced 14 Excel files with a Power BI scrap and margin report.
+
+Cost Analyst, Vidriera San Nicolás, Monterrey
+2016 - 2020
+• Product costing for glass containers, inventory counts, production order settlement in SAP ECC.
+• Helped with month-end accruals.
+
+EDUCATION
+Contador Público (degree in accounting), Universidad Autónoma de Nuevo León, 2016
+CMA, Institute of Management Accountants: part 1 passed 2024, part 2 booked
+
+LANGUAGES
+Spanish, Polish, English
+
+SKILLS
+SAP CO and FI, Power BI, DAX, Excel

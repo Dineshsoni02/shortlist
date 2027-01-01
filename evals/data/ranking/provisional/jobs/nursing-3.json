@@ -1,0 +1,38 @@
+{
+  "id": "nursing-3",
+  "family": "nursing",
+  "title": "Ward Manager, Surgical Ward",
+  "description": "We are looking for a ward manager for our 28-bed general and orthopaedic surgery ward. You will lead 34 nurses and healthcare assistants, be responsible for the rota, and answer for the quality of care from admission to discharge. The ward is busy, with up to fourteen operations a day, and the last two years have brought good progress on falls but too many wound infections. We want someone who can read the numbers, change a habit and keep it changed. About two days a week are clinical, so you must be comfortable with drains, epidurals and a patient who suddenly looks wrong. You will hold the ward's pay and supplies budget, do annual appraisals, and work with surgeons, therapists and the bed office. Applicants need a nursing degree and solid surgical experience.",
+  "requirements": [
+    {
+      "id": "r1",
+      "text": "Registered nurse with a bachelor's degree in nursing",
+      "must": true
+    },
+    {
+      "id": "r2",
+      "text": "Five or more years of nursing on surgical wards",
+      "must": true
+    },
+    {
+      "id": "r3",
+      "text": "Has led a ward or shift team of ten or more, including making the rota",
+      "must": true
+    },
+    {
+      "id": "r4",
+      "text": "Has improved a measured care result such as infections, falls or pressure sores",
+      "must": false
+    },
+    {
+      "id": "r5",
+      "text": "Has managed a ward or department budget",
+      "must": false
+    },
+    {
+      "id": "r6",
+      "text": "Has carried out staff appraisals or organised staff training",
+      "must": false
+    }
+  ]
+}

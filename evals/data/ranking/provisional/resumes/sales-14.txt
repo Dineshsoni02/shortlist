@@ -1,0 +1,26 @@
+Tomasz Wilk
+Wroclaw, Poland
+tomasz.wilk@poczta.example / +48 000 210 337
+
+Employment history
+
+2019 - 2026  Kadrowiec Sp. z o.o., maker of a payroll program for accounting offices
+Client Partnership Lead
+
+My work began on the day the salesman left. I had 70 accounting offices, and together they paid us about 9.6 million zloty a year (around 2.4 million dollars) in subscription fees.
+
+- First weeks: moved the client's old data across, sat with the bookkeepers and taught them the program until they ran a full month without calling me
+- Each spring I agreed the next year's contract with the owner. In seven years I lost eleven clients in total, two of them because the business closed
+- I kept a sheet showing who had stopped opening which module. Anyone who went quiet for two weeks got a visit. I later wrote the database query which fills this sheet automatically
+- Two younger colleagues took over part of my clients in 2024. I prepared them over three months and still check their contract letters
+
+2015 - 2019  Biuro Rachunkowe Lis
+Bookkeeper
+- Monthly accounts and wages for 35 small firms
+- Chose and set up the office's new payroll program
+
+Studies
+Master's degree in Economics, Wroclaw, 2015
+
+Languages
+Polish, English (good), German (basic)

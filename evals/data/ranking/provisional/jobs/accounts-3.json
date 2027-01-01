@@ -1,0 +1,38 @@
+{
+  "id": "accounts-3",
+  "family": "accounts",
+  "title": "Management Accountant, Manufacturing",
+  "description": "We make plastic and metal parts for kitchen appliances at two plants, and our margins are decided on the shop floor. The management accountant works beside the production managers, not in a distant head office. You will close the books for both plants within six working days, keep standard costs up to date for about 2,000 products, and explain why material, labour or scrap came out differently from plan. Everything runs in SAP, and you will be the person others ask when a production order looks odd. Each autumn you will build the plant budgets with managers who are engineers rather than accountants, so clear language counts. We would like you to replace some of our ageing spreadsheets with better reports. Support for a professional qualification is available if you have not finished yours.",
+  "requirements": [
+    {
+      "id": "r1",
+      "text": "Four or more years of month-end closing and management accounts",
+      "must": true
+    },
+    {
+      "id": "r2",
+      "text": "Has done product costing and variance analysis in a manufacturing business",
+      "must": true
+    },
+    {
+      "id": "r3",
+      "text": "Daily use of an ERP system such as SAP, Oracle or Dynamics",
+      "must": true
+    },
+    {
+      "id": "r4",
+      "text": "Has prepared budgets and forecasts together with managers outside finance",
+      "must": false
+    },
+    {
+      "id": "r5",
+      "text": "Management accounting qualification such as CIMA or CMA, complete or in progress",
+      "must": false
+    },
+    {
+      "id": "r6",
+      "text": "Has built reports in Power BI, advanced Excel or a similar tool",
+      "must": false
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "id": "maintenance-1",
+  "family": "maintenance",
+  "title": "Electro-Mechanical Maintenance Technician, Food Packaging",
+  "description": "Our factory packs chilled food around the clock on nine automated lines, and when a line stops, product is lost within the hour. We need a technician to join a shift team of four. You will attend breakdowns, find the cause and get the line running safely, whether the fault is in a sensor, a drive, a gearbox or an air valve. Most lines are run by Siemens controllers, so you should be comfortable connecting a laptop and following the logic, although you will not be asked to write new programs. Between breakdowns you will work through the planned maintenance list and record what you did, including the parts used. We take on two apprentices a year and expect every technician to help teach them. The pattern is four on, four off, days and nights, with a shift allowance.",
+  "requirements": [
+    {
+      "id": "r1",
+      "text": "At least four years maintaining automated production machinery in a factory",
+      "must": true
+    },
+    {
+      "id": "r2",
+      "text": "Electrical fault-finding on PLC-controlled equipment, preferably Siemens S7",
+      "must": true
+    },
+    {
+      "id": "r3",
+      "text": "Mechanical repair of bearings, gearboxes, pneumatics and hydraulics",
+      "must": true
+    },
+    {
+      "id": "r4",
+      "text": "A completed apprenticeship or recognised trade qualification in electrical, mechanical or mechatronic engineering",
+      "must": true
+    },
+    {
+      "id": "r5",
+      "text": "Recording planned maintenance and parts in a computerised maintenance system such as SAP PM or Maximo",
+      "must": false
+    },
+    {
+      "id": "r6",
+      "text": "Teaching apprentices or machine operators on the job",
+      "must": false
+    }
+  ]
+}

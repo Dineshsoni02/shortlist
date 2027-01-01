@@ -1,0 +1,28 @@
+Nguyen Thi Hoa Lan
+hoalan.nguyen@mail.example / +84 000 553 018 / Ho Chi Minh city
+
+PROFIL
+i am data engineer from 2018, like make big data job run fast and not break. english is not perfect but sql is ok :)
+
+WORKING EXPIRIENCE
+
+** Chợ Nhanh ecommerce (2020 august - now) data engineer, now lead of 3 person
+- i build the airflow from zero, now have 140 dag run every night, i wake up when it fail
+- spark job for click and order, 6 TB total and 80 GB new each day. before it take 7 hour now 1h50, because i fix skew and small file problem
+- make star schema in bigquery for order, seller, delivery. Fact table 4 bilion row. slow change dimension for seller also
+- write check for null / duplicate / late file, it send message to chat and stop the dag if bad
+- every 2 week sit with finance and seller team to decide what is "succesful order", before they have 3 diferent number
+
+** Mekong Soft outsourcing (2018 june - 2020 july) junior data developer
+- etl with python and SSIS for japan customer, 30 report
+- write many store procedure, fix slow one
+
+SCHOOL
+bachelor information technology, Can Tho university 2018
+
+CERTIFICATE
+Google Cloud Professional Data Engineer 2022, renew 2024
+toeic 690
+
+SKILL
+sql, python, pyspark, airflow, bigquery, docker, git

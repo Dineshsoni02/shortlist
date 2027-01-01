@@ -1,0 +1,31 @@
+BRENDAN HALLORAN
+Senior Data Engineer
+Columbus, Ohio | b.halloran@mail.example | (614) 000-0192
+
+Summary
+Senior Data Engineer with 11 years keeping business-critical data environments online. Trusted to run large programmes in live facilities.
+
+Experience
+
+Senior Data Engineer, Buckeye Structured Networks, Columbus, OH, 2018 - Present
+- Lead a crew of six installing copper and fibre data cabling in hospitals, schools and two data centers.
+- Designed the data layout for a 1,200-rack hall: trays, patch panels, labelling and power routes.
+- Replaced the legacy cabling of a 400-bed hospital floor by floor while it stayed open.
+- On call for cable faults one weekend a month; average time on site 70 minutes.
+- Check every link with a Fluke tester and hand over certified results to the client.
+- Train two apprentices each year.
+
+Data Engineer, Lakeline Cabling, Toledo, OH, 2013 - 2018
+- Pulled, terminated and tested Cat6 and OM4 fibre.
+- Kept site records and stock lists in Excel.
+
+Certificates
+BICSI Technician
+OSHA 30
+Fluke CCTT
+
+Education
+Associate degree, Electrical Technology, Owens Community College, 2013
+
+Skills
+Structured cabling, fibre splicing, rack design, pipeline of planned works, site safety, reading drawings, customer contact

@@ -1,0 +1,38 @@
+{
+  "id": "backend-3",
+  "family": "backend",
+  "title": "Senior Java Engineer, Logistics Systems",
+  "description": "We move parcels through eleven sorting hubs, and the software that routes them began life in 2006 as a single Java application. Over the next two years we are breaking it into smaller services without stopping the belts. You will join the routing team as a senior engineer, writing Spring Boot services that talk to each other through Kafka and run on our own Kubernetes clusters. Scans arrive day and night, so the team shares an on-call rota, one week in six, and writes honest reviews after each incident. We expect a senior to take a part of the old system, plan its replacement and bring two or three other engineers along. Experience in transport is useful but not required. We pay extra for on-call weeks.",
+  "requirements": [
+    {
+      "id": "r1",
+      "text": "Five or more years of back-end development in Java, with Spring or a comparable framework",
+      "must": true
+    },
+    {
+      "id": "r2",
+      "text": "Has built event-driven services on Kafka or another message broker in production",
+      "must": true
+    },
+    {
+      "id": "r3",
+      "text": "Has replaced or split up a large legacy system while it stayed in use",
+      "must": true
+    },
+    {
+      "id": "r4",
+      "text": "Has been on call for production systems and dealt with incidents",
+      "must": true
+    },
+    {
+      "id": "r5",
+      "text": "Runs services on Kubernetes or a similar container platform",
+      "must": false
+    },
+    {
+      "id": "r6",
+      "text": "Has mentored engineers or led a small team",
+      "must": false
+    }
+  ]
+}

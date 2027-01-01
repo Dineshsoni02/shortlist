@@ -1,0 +1,29 @@
+ARJUN K. MALHOTRA
+Pune | arjun.km@inbox.example | +91 00000 90871
+
+OBJECTIVE
+Dynamic results-driven software and data professional seeking a challenging position in a reputed organisation.
+
+CORE COMPETENCIES
+Python | Django | FastAPI | Flask | Java | Spring Boot | Microservices | Kafka | RabbitMQ | Spark | PySpark | Hadoop | Airflow | Dagster | Snowflake | BigQuery | Redshift | dbt | PostgreSQL | MySQL | MongoDB | Kubernetes | Docker | Helm | AWS | GCP | Azure | Payments | Billing | Ledger | Data Quality | Dimensional Modelling | Legacy Modernisation | On-call | Mentoring | System Design | High Traffic APIs | CI/CD | Terraform | Agile | Scrum
+
+PROFESSIONAL EXPERIENCE
+Software Professional, various IT companies, 2018 - 2025
+- Involved in multiple projects as per client requirement.
+- Worked with latest technologies and delivered quality output.
+- Good exposure to backend, data and cloud.
+- Participated in daily stand-up meetings and coordinated with team members.
+- Handled tasks given by the manager within deadlines.
+
+ACHIEVEMENTS
+- Appreciated by seniors for hard work and positive attitude.
+- Completed more than 30 online courses on data and cloud.
+
+EDUCATION
+B.Tech Information Technology, 2018, first class
+
+STRENGTHS
+Quick learner, team player, expert in all the above technologies, excellent communication, self-motivated, flexible
+
+DECLARATION
+I hereby declare that the above information is true to the best of my knowledge.

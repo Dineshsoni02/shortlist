@@ -1,0 +1,38 @@
+{
+  "id": "backend-2",
+  "family": "backend",
+  "title": "Data Engineer, Retail Analytics",
+  "description": "Our grocery chain has 310 stores, and every till, loyalty card and delivery van sends us data. The analytics engineering group turns it into tables that buyers and store managers can trust. We need a data engineer to take over the nightly sales and stock pipelines, which are scheduled in Airflow, processed in Spark and loaded to Snowflake. The sales history alone is several terabytes, so a careless join is expensive. You will model new subject areas, add checks that catch bad files before breakfast, and sit down with category teams to settle what words like \"margin\" and \"available\" really mean. You will not be building dashboards or machine learning models; other teams do that. A cloud certificate is welcome, though we care more about pipelines you have kept alive.",
+  "requirements": [
+    {
+      "id": "r1",
+      "text": "Three or more years building and running scheduled data pipelines in production, with Airflow, Dagster or a similar orchestrator",
+      "must": true
+    },
+    {
+      "id": "r2",
+      "text": "Advanced SQL and dimensional modelling in a cloud warehouse such as Snowflake, BigQuery or Redshift",
+      "must": true
+    },
+    {
+      "id": "r3",
+      "text": "Has processed datasets of one terabyte or more with Spark or another distributed engine",
+      "must": true
+    },
+    {
+      "id": "r4",
+      "text": "Has put automated data quality checks and alerts in place",
+      "must": false
+    },
+    {
+      "id": "r5",
+      "text": "A cloud data or architecture certificate from AWS, Google Cloud or Azure",
+      "must": false
+    },
+    {
+      "id": "r6",
+      "text": "Has worked directly with analysts or business teams to agree definitions and requirements",
+      "must": false
+    }
+  ]
+}

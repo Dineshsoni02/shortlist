@@ -1,0 +1,38 @@
+{
+  "id": "accounts-2",
+  "family": "accounts",
+  "title": "Audit Senior",
+  "description": "Our practice has nine partners and audits private companies, charities and a handful of listed groups across the region. We have an opening for an audit senior who will run engagements on site, from planning to the partner's final review. Your clients will be mainly in distribution, construction and manufacturing, with turnover between 20 and 200 million. You will plan materiality, lead a team of two to four, review their files and deal directly with finance directors, who do not always enjoy our questions. You should be qualified and comfortable drafting full financial statements under IFRS or local standards. We have begun testing whole populations with data tools rather than samples, and would welcome someone who has done the same. Travel is regular but rarely overnight, and overtime between January and April is paid.",
+  "requirements": [
+    {
+      "id": "r1",
+      "text": "Qualified accountant: ACCA, CA, CPA or equivalent",
+      "must": true
+    },
+    {
+      "id": "r2",
+      "text": "Three or more years of external audit in an accounting firm",
+      "must": true
+    },
+    {
+      "id": "r3",
+      "text": "Has led audit fieldwork for clients with turnover above 50 million",
+      "must": true
+    },
+    {
+      "id": "r4",
+      "text": "Has prepared or reviewed full financial statements under IFRS or local standards",
+      "must": true
+    },
+    {
+      "id": "r5",
+      "text": "Has used data analytics tools on audit work",
+      "must": false
+    },
+    {
+      "id": "r6",
+      "text": "Has supervised and reviewed the work of audit juniors",
+      "must": false
+    }
+  ]
+}

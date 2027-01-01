@@ -1,0 +1,38 @@
+{
+  "id": "backend-1",
+  "family": "backend",
+  "title": "Backend Engineer, Payments",
+  "description": "We collect subscription and one-off payments for about 4,000 gyms, clubs and music schools. Our platform team of seven looks after the services that charge cards, pay merchants and keep the ledger straight, and we are looking for an engineer to join it. Most of our code is Python on PostgreSQL, and traffic is heavy on the first of each month, so you will need to care about slow queries, retries and charging people exactly once. You will design new endpoints, own them after release and work closely with our finance team when numbers do not match. We also have two graduates starting this autumn who will need patient code reviews. The role is hybrid, two days a week in the office, and we do not run coding puzzles in interviews.",
+  "requirements": [
+    {
+      "id": "r1",
+      "text": "Four or more years building server-side services in Python that run in production",
+      "must": true
+    },
+    {
+      "id": "r2",
+      "text": "Strong PostgreSQL or another relational database, including schema design and making slow queries faster",
+      "must": true
+    },
+    {
+      "id": "r3",
+      "text": "Has worked on systems that move or account for money, such as payments, billing or ledgers",
+      "must": true
+    },
+    {
+      "id": "r4",
+      "text": "Has run APIs that handle at least one million requests a day",
+      "must": false
+    },
+    {
+      "id": "r5",
+      "text": "A degree in computer science, engineering or a similar subject",
+      "must": false
+    },
+    {
+      "id": "r6",
+      "text": "Has reviewed code for, or coached, less experienced developers",
+      "must": false
+    }
+  ]
+}

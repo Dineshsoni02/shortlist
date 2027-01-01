@@ -1,0 +1,24 @@
+Name: Luis Ferreyra
+Place: Rosario, Argentina
+Contact: lferreyra@correo.example, +54 000 622 1907
+
+Jobs
+
+2019 to today. Almacenes del Litoral (food distributor, 6 warehouses). Developer, back office systems.
+The stock program was one large Java program from 2004. Nobody wanted to touch it. I took out picking first, then receiving, then truck loading, each as its own small program in Spring Boot. Old and new ran side by side and the warehouses never closed. Five of seven parts are now out.
+The parts tell each other what happened through RabbitMQ.
+When something stops at night the warehouse calls me or one of two others. We take turns by the week. We write down the cause every time.
+We run on Docker Swarm, 9 machines.
+Two younger programmers sit with me. I taught them Java from a university level to where they release alone.
+
+2014 to 2019. Seguros Paraná. Programmer.
+Java with Struts and later Spring. Screens and calculations for car insurance policies. Oracle database, many procedures.
+
+2012 to 2014. Self-employed.
+Web pages for shops in PHP.
+
+Study
+Technical degree in programming, Instituto Politécnico Rosario, 2012
+
+Languages
+Spanish, technical English

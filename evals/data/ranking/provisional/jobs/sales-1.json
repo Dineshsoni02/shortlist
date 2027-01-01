@@ -1,0 +1,38 @@
+{
+  "id": "sales-1",
+  "family": "sales",
+  "title": "Field Sales Representative, Medical Consumables",
+  "description": "We supply wound care, gloves and theatre consumables to hospitals, clinics and care homes, and we are looking for a representative to take over an established but under-developed region. You will plan your own week, spend about four days of it on the road, and be the person our customers call first. Around half of your time will go into opening doors: ringing departments we do not yet supply, visiting them, arranging product trials and following up until an order is placed. The rest goes into growing the customers we already have. You will carry an annual target, agree a forecast with the regional manager each month and keep your records current so that our warehouse can plan. We provide a car, a phone and two weeks of product training. Experience in healthcare is welcome, but we care more about how you sell.",
+  "requirements": [
+    {
+      "id": "r1",
+      "text": "At least three years of face-to-face selling to businesses or healthcare customers, covering your own territory",
+      "must": true
+    },
+    {
+      "id": "r2",
+      "text": "A record of meeting an annual sales target of £400,000 or more, or the equivalent in another currency",
+      "must": true
+    },
+    {
+      "id": "r3",
+      "text": "Winning new accounts through your own prospecting and cold visits, not only looking after existing customers",
+      "must": true
+    },
+    {
+      "id": "r4",
+      "text": "A full driving licence",
+      "must": true
+    },
+    {
+      "id": "r5",
+      "text": "Keeping visits, pipeline and monthly forecasts up to date in a CRM such as Salesforce or HubSpot",
+      "must": false
+    },
+    {
+      "id": "r6",
+      "text": "Coaching new sales representatives, for example through joint customer visits",
+      "must": false
+    }
+  ]
+}

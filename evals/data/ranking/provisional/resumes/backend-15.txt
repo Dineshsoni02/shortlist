@@ -1,0 +1,19 @@
+Resume of Tomasz Wieliczko
+Wrocław, Poland, tomasz.wieliczko@poczta.example, +48 000 118 402
+
+I have spent nine years on software that handles large streams of readings, first in telecoms and now in energy.
+
+Jasna Energia, Wrocław, Senior Engineer, Metering Data, since February 2020
+- Two million household meters report every fifteen minutes. My Scala and Java programs take the readings from Kafka, clean them with Flink and keep 30 TB of history in order.
+- A nightly chain of 45 Dagster jobs works out consumption per customer and loads BigQuery. I wrote about half and look after all of them.
+- Designed the consumption tables that the tariff analysts query, after several long workshops about what counts as an "estimated" reading.
+- Automatic checks compare each region with its previous week and hold back strange loads.
+- Share on-call duty with four colleagues. Programs run on Kubernetes.
+
+Telwar S.A., Warsaw, Java Developer, July 2015 to January 2020
+- Developed call-record services in Java 8 and Spring, passing records through ActiveMQ.
+- Took the rating module out of an old C++ billing program in stages over 18 months while it kept billing 3 million subscribers.
+
+Studies: MSc Telecommunications, Wrocław University of Science and Technology, 2015
+
+Other: Oracle Java SE 8 Programmer certificate. Polish, English, Russian.

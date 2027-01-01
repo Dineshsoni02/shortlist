@@ -1,0 +1,27 @@
+HANNAH BRISTOWE
+Brisbane, Australia | hannah.bristowe@mail.example | 0400 000 582
+
+Analytics engineer, previously a retail buyer's analyst
+
+Key skills: SQL, dbt, Snowflake, Looker, Python, stakeholder workshops
+
+Experience
+
+Analytics Engineer, Paperbark Homewares, Brisbane | May 2022 - present
+> Look after the Snowflake warehouse used by 130 stores' managers and the buying team.
+> Modelled sales, stock and promotions as facts and dimensions in dbt: 210 models, scheduled every night in dbt Cloud and, since 2024, in Airflow.
+> Led the "one margin" project. Finance, buying and e-commerce now use the same definition.
+> Added 600 tests, plus an alert to the duty analyst when a load is late.
+> Reduced warehouse cost by 35 percent by making large models incremental. Largest table is 300 GB.
+> Raw data arrives through Fivetran, so I have written few extraction jobs of my own.
+
+Merchandise Analyst, Paperbark Homewares | Feb 2018 - Apr 2022
+> Weekly sales packs for the category managers, first in Excel, later in SQL and Looker.
+> Trained nine colleagues to write basic SQL.
+
+Education
+Bachelor of Business (Marketing), Queensland University of Technology, 2017
+
+Certificates
+dbt Analytics Engineering Certification, 2023
+SnowPro Core, 2024

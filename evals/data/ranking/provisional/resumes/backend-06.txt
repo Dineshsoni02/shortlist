@@ -1,0 +1,36 @@
+Jonas Lindqvist-Amari
+Malmö, Sweden
+jonas.la@post.example, +46 000 733 205
+
+DATA ENGINEER
+
+Experience
+
+Data Engineer, Grönkorg Online (grocery delivery), Malmö
+November 2025 - present
+- Develop and maintain 18 Airflow DAGs that load orders, routes and stock to Snowflake.
+- Built a stock-availability mart with two fact tables and daily snapshots, together with the purchasing team, who signed off every definition.
+- Added dbt tests for uniqueness, freshness and accepted ranges; failures go to the team's chat channel.
+- Moved one pipeline from pandas to PySpark when the order events passed 150 GB.
+
+Thesis intern, Öresund Mobility Lab, Lund
+January 2025 - June 2025
+- Used Spark on a 1.3 TB set of bus positions to predict delays. Code and report are public.
+
+Student assistant, Lund University
+2023 - 2024
+- Helped first-year students with SQL exercises, four hours a week.
+
+Education
+MSc Data Science, Lund University, 2025
+BSc Information Systems, Malmö University, 2023
+
+Certificates
+AWS Certified Data Engineer - Associate, 2025
+Astronomer Airflow Fundamentals, 2025
+
+Skills
+SQL, Python, Airflow, Snowflake, dbt, PySpark, Git, Docker
+
+Languages
+Swedish, Arabic, English

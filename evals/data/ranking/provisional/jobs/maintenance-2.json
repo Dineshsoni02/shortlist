@@ -1,0 +1,38 @@
+{
+  "id": "maintenance-2",
+  "family": "maintenance",
+  "title": "Production Shift Supervisor",
+  "description": "We make moulded and packed consumer goods on three shifts and are looking for a supervisor to lead one of them. You will have about 30 operators and two line leaders, and you will start each shift with a short meeting and end it with a clear handover. You are responsible for what the shift produces, what it scraps and how long the machines stand still, and you will present those figures every morning. We have made good progress with lean methods, but changeovers still take too long, and we want someone who has shortened them or solved similar problems with the people doing the work. Safety comes before output here: you will review risks, stop unsafe work and find out properly why incidents happen. You will also decide who is trained on which machine. Rotating shifts, with one weekend in four.",
+  "requirements": [
+    {
+      "id": "r1",
+      "text": "At least three years supervising a production shift of 20 or more operators",
+      "must": true
+    },
+    {
+      "id": "r2",
+      "text": "Accountability for shift output, scrap and downtime figures",
+      "must": true
+    },
+    {
+      "id": "r3",
+      "text": "Leading lean or continuous improvement work, such as 5S or faster changeovers, with measurable results",
+      "must": true
+    },
+    {
+      "id": "r4",
+      "text": "Managing shop-floor safety: risk assessments, machine isolation and incident investigation",
+      "must": true
+    },
+    {
+      "id": "r5",
+      "text": "A Lean Six Sigma Green Belt, or a recognised health and safety certificate such as IOSH, NEBOSH or OSHA 30",
+      "must": false
+    },
+    {
+      "id": "r6",
+      "text": "Training operators on several machines and keeping a skills matrix",
+      "must": false
+    }
+  ]
+}

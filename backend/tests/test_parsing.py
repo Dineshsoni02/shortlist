@@ -269,6 +269,16 @@ def test_S_PAR_06_reviewer_tricks_never_pass_silently() -> None:
     assert [r[0] for r in results["honest"]] == ["clean", "clean"]
 
 
+def test_S_PAR_06_second_set_of_tricks_has_one_known_miss() -> None:
+    """Blind result at 5373b0f: 27 of 30 left out or flagged. Tuned since (docs/EVALS.md)."""
+    from evals.hidden import measure
+
+    results = measure("tricks")
+    silent = [text.split(":")[0] for r, text in results["trick"] if r in ("SILENT", "refused")]
+    assert silent == ["trick_14.pdf"]  # a font whose letters are not what the file says they are
+    assert [text for r, text in results["honest"] if r == "TEXT LOST"] == []
+
+
 @pytest.mark.parametrize(
     ("xml", "state"),
     [

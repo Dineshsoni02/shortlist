@@ -1,0 +1,38 @@
+{
+  "id": "nursing-1",
+  "family": "nursing",
+  "title": "Staff Nurse, Adult Intensive Care (Nights)",
+  "description": "The adult intensive care unit at our 540-bed teaching hospital has 22 beds and admits medical, trauma and post-operative patients. We are recruiting registered nurses for the permanent night team. You will usually care for one or two patients, many of them on ventilators and several on vasopressors, and you will be expected to notice deterioration early and speak up. Consultants are resident until midnight, after which senior nurses and registrars carry the unit, so we need people who already have real critical care experience. New staff receive four weeks of supernumerary time. Our unit takes students from two universities, and everyone helps to teach them. We provide kidney support on the unit and will train you on our machines if yours were different. Shifts are 12.5 hours, three per week, with a night allowance.",
+  "requirements": [
+    {
+      "id": "r1",
+      "text": "Current registration or licence as a registered nurse",
+      "must": true
+    },
+    {
+      "id": "r2",
+      "text": "At least two years of nursing in an adult intensive or critical care unit",
+      "must": true
+    },
+    {
+      "id": "r3",
+      "text": "Has cared for ventilated patients and managed vasopressor or other vasoactive infusions",
+      "must": true
+    },
+    {
+      "id": "r4",
+      "text": "Current advanced life support certificate (ACLS, ALS or equivalent)",
+      "must": false
+    },
+    {
+      "id": "r5",
+      "text": "Has run continuous renal replacement therapy at the bedside",
+      "must": false
+    },
+    {
+      "id": "r6",
+      "text": "Has acted as preceptor or mentor for students or new nurses",
+      "must": false
+    }
+  ]
+}

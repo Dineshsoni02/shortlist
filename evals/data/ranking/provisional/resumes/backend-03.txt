@@ -1,0 +1,29 @@
+Priscilla Adjei-Mensah
+Accra, Ghana | priscilla.am@mail.example | +233 000 448 120
+
+Profile
+Former bank operations officer, now a Python developer. I know what happens when a transfer goes wrong because for seven years I was the one who fixed it.
+
+Development experience
+Software Developer, SikaLink (mobile money transfers), Accra
+January 2024 - present
+- Build and maintain Flask services for payouts to agents, backed by PostgreSQL.
+- Wrote the daily matching job comparing our ledger with statements from four mobile networks. It finds 98 percent of breaks without manual work.
+- Added indexes and rewrote reports that had been locking the transfers table.
+- Our API handles about 250,000 requests a day.
+- Code is reviewed by a senior developer before release.
+
+Earlier experience
+Senior Operations Officer, Settlements, Volta Commercial Bank, Accra
+2016 - 2023
+- Reconciled card and interbank settlements worth GHS 30 million a day.
+- Supervised four clerks and wrote their training manual.
+- Automated three Excel reconciliations with Python, saving two hours each morning.
+- Worked with the IT team to specify and test a new settlement system.
+
+Education
+BSc Banking and Finance, University of Ghana, 2015
+Backend development bootcamp, 9 months part time, 2023
+
+Skills
+Python, Flask, SQL, PostgreSQL, Git, Linux basics, Excel

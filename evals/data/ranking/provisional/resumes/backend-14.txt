@@ -1,0 +1,30 @@
+Callum Whitworth
+Leeds, UK | callum.whitworth@post.example | 07000 000 361
+
+PROFILE
+Data engineer with five years' experience in insurance and travel.
+
+EMPLOYMENT
+
+Data Engineer, Harbour & Vale Insurance, Leeds (Oct 2021 - present)
+- Responsible for 60 production pipelines scheduled in Airflow, loading policy, claims and telematics data to Snowflake.
+- Processed telematics history of 9 TB with PySpark on EMR.
+- Designed the claims mart (four fact tables, eleven shared dimensions) with actuaries and claims managers, including a written glossary agreed by both teams.
+- Introduced Great Expectations tests and PagerDuty alerts. Late or wrong loads reaching users dropped from 12 to 2 per quarter.
+
+Junior Data Engineer, Skylark Holidays, Bradford (Sept 2019 - Sept 2021)
+- Maintained Python and SQL loads from booking systems to Redshift.
+- Replaced hand-run scripts with Airflow DAGs.
+
+EDUCATION
+BSc Mathematics, University of Hull, 2019 (2:1)
+
+CERTIFICATES
+AWS Certified Data Engineer - Associate, 2024
+SnowPro Core, 2022
+
+SKILLS
+SQL, Python, PySpark, Snowflake, Redshift, Airflow, dbt, Terraform, Git
+
+INTERESTS
+Fell running, sourdough

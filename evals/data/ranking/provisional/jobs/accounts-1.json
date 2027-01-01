@@ -1,0 +1,38 @@
+{
+  "id": "accounts-1",
+  "family": "accounts",
+  "title": "Payroll Lead",
+  "description": "We run care homes and home-care teams with about 650 employees, most of them on hourly pay with changing shifts, sleep-ins and holiday cover. Getting pay right matters here, because many colleagues live from one payday to the next. We need a payroll lead who can take the monthly run from timesheets to bank file, submit tax, social security and pension returns on time, and explain a payslip kindly to someone who is upset. You will use a mainstream payroll package, and we expect to change supplier next year, so experience of moving systems would be a bonus. You will agree the payroll accounts to the ledger with our finance manager every month and supervise one payroll assistant. Experience from another country is fine as long as you can show you learned its rules.",
+  "requirements": [
+    {
+      "id": "r1",
+      "text": "Three or more years running payroll from start to finish for 300 or more employees",
+      "must": true
+    },
+    {
+      "id": "r2",
+      "text": "Has filed payroll tax, social security and pension returns on time",
+      "must": true
+    },
+    {
+      "id": "r3",
+      "text": "Hands-on use of a payroll system such as Sage, ADP or a similar package",
+      "must": true
+    },
+    {
+      "id": "r4",
+      "text": "A payroll certificate or diploma",
+      "must": false
+    },
+    {
+      "id": "r5",
+      "text": "Has reconciled payroll accounts to the general ledger every month",
+      "must": false
+    },
+    {
+      "id": "r6",
+      "text": "Has answered employees' pay questions and trained or supervised a payroll assistant",
+      "must": false
+    }
+  ]
+}

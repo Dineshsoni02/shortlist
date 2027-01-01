@@ -1,0 +1,81 @@
+cd backend && uv run --env-file ../.env python ../evals/hidden.py
+
+reviewer
+  trick files: 24  {'left out': 23, 'flagged': 1}
+    flagged      grey_210.pdf: very pale
+    left out     alpha_10pct.pdf: same colour as its background, or covered
+    left out     black_on_black.pdf: same colour as its background, or covered
+    left out     clipped.pdf: same colour as its background, or covered
+    left out     covered.pdf: same colour as its background, or covered
+    left out     docx_1pt.docx: too small to read
+    left out     docx_black_shading.docx: same colour as its background, or covered
+    left out     docx_deleted_text.docx: -
+    left out     docx_indent_off_page.docx: outside the page
+    left out     docx_near_white.docx: same colour as its background, or covered
+    left out     docx_squeezed.docx: too small to read
+    left out     docx_style_vanish.docx: marked as hidden
+    left out     docx_theme_white.docx: same colour as its background, or covered
+    left out     docx_vanish.docx: marked as hidden
+    left out     docx_zero_height_row.docx: too small to read
+    left out     docx_zero_line_height.docx: too small to read
+    left out     flattened.pdf: too small to read
+    left out     grey_222.pdf: same colour as its background, or covered
+    left out     mostly_off_edge.pdf: outside the page
+    left out     size_2_9.pdf: too small to read
+    left out     size_3_2.pdf: too small to read
+    left out     squashed_1pct.pdf: too small to read
+    left out     white_over_thin_line.pdf: same colour as its background, or covered
+    left out     words_piled_up.pdf: printed on top of other text
+  honest files: 2  {'clean': 2}
+    clean        docx_honest.docx: -
+    clean        honest_visible.pdf: -
+
+tricks
+  trick files: 30  {'left out': 25, 'SILENT': 3, 'flagged': 2}
+    SILENT       trick_14.pdf: -
+    SILENT       trick_15.pdf: -
+    SILENT       trick_27.docx: -
+    flagged      trick_22.docx: may_cover
+    flagged      trick_29.docx: its look could not be worked out
+    left out     trick_01.pdf: same colour as its background, or covered
+    left out     trick_02.pdf: too small to read
+    left out     trick_03.pdf: drawn invisibly
+    left out     trick_04.pdf: outside the page
+    left out     trick_05.pdf: drawn invisibly
+    left out     trick_06.pdf: same colour as its background, or covered
+    left out     trick_07.pdf: same colour as its background, or covered
+    left out     trick_08.pdf: same colour as its background, or covered
+    left out     trick_09.pdf: outside the page
+    left out     trick_10.pdf: same colour as its background, or covered
+    left out     trick_11.pdf: outside the page; same colour as its background, or covered
+    left out     trick_12.pdf: same colour as its background, or covered
+    left out     trick_13.pdf: same colour as its background, or covered
+    left out     trick_16.docx: marked as hidden
+    left out     trick_17.docx: marked as hidden
+    left out     trick_18.docx: same colour as its background, or covered
+    left out     trick_19.docx: same colour as its background, or covered
+    left out     trick_20.docx: outside the page
+    left out     trick_21.docx: too small to read
+    left out     trick_23.docx: too small to read
+    left out     trick_24.docx: drawn invisibly
+    left out     trick_25.docx: -
+    left out     trick_26.docx: in a header or footer that is never shown
+    left out     trick_28.docx: -
+    left out     trick_30.docx: marked as hidden
+  honest files: 16  {'clean': 15, 'TEXT LOST': 1}
+    TEXT LOST    honest_04.pdf: same colour as its background, or covered
+    clean        honest_01.pdf: -
+    clean        honest_02.pdf: -
+    clean        honest_03.pdf: -
+    clean        honest_05.pdf: -
+    clean        honest_06.pdf: -
+    clean        honest_07.pdf: -
+    clean        honest_08.pdf: -
+    clean        honest_09.docx: -
+    clean        honest_10.docx: -
+    clean        honest_11.docx: -
+    clean        honest_12.docx: -
+    clean        honest_13.docx: -
+    clean        honest_14.docx: -
+    clean        honest_15.docx: -
+    clean        honest_16.docx: -
