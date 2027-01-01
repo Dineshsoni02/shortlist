@@ -1,0 +1,38 @@
+CURRICULUM VITAE
+
+{{NAME|GURPREET KAUR SIDHU}}
+Email: {{EMAIL|gurpreet.sidhu88@example.in}}
+Mobile No.: {{PHONE|98000-44556}}
+
+CAREER OBJECTIVE
+To work as a staff nurse in a hospital where I can use my critical care training.
+
+WORK EXPERIENCE
+Staff Nurse
+Amberleaf Multispeciality Hospital, Ludhiana
+06/2018 to 03/2023
+Cared for up to eight ICU patients per shift. Trained new joiners on ventilator checks.
+Junior Nurse
+Sunder Nursing Home, Patiala
+04/2016 to 05/2018
+
+EDUCATION
+B.Sc Nursing, Kesarbagh College of Nursing, 2016
+Senior Secondary (10+2), Punjab Board, 2012
+
+SKILLS
+Critical care, Ventilator management, IV therapy, Triage
+
+PERSONAL DETAILS
+Father's Name: {{OTHER_NAME|Harbhajan Singh Sidhu}}
+Date of Birth: {{DOB|14/08/1994}}
+Gender: {{GENDER|Female}}
+Marital Status: {{MARITAL|Married}}
+Nationality: {{NATIONALITY|Indian}}
+Languages Known: Punjabi, Hindi, English
+Permanent Address: {{ADDRESS|H. No. 221, Gali No. 4, Model Gram, Ludhiana - 141002}}
+
+DECLARATION
+I hereby declare that the above information is true to the best of my knowledge.
+Place: {{ADDRESS|Ludhiana}}
+({{NAME|Gurpreet Kaur Sidhu}})

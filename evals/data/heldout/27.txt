@@ -1,0 +1,32 @@
+{{NAME|abhinav saikia}}
+devops / platform. remote from {{ADDRESS|jorhat, assam}}.
+
+{{EMAIL|abhi [at] example [dot] com}}
+{{URL|abhi.example.com}}
+{{URL|github: abhi-saikia-example}}
+
+now
+  platform engineer, tamul cloud (jan 2023 -> now)
+  kubernetes for 70 services. deploys went from weekly and scary to hourly and dull.
+  wrote the runbooks. then wrote the scripts that replaced the runbooks.
+
+before
+  site reliability engineer, bihu stream (aug 2020 -> dec 2022)
+  kept a video platform standing during a festival week with 9x traffic.
+  linux administrator, kaziranga data centre (jul 2018 -> jul 2020)
+  racks, backups, and learning to label cables.
+
+school
+  b.tech information technology, dihing valley institute of technology, 2018
+
+skills
+  kubernetes, terraform, aws, prometheus, bash, python, postgres
+
+writing
+  "your dashboard is lying" and nine other posts, on my site.
+
+misc
+  pronouns: {{GENDER|he/him}}
+  {{AGE|29}}, {{MARITAL|recently married}}, two cats.
+  people call me {{NAME|abhi}}. my old team still has an alert named {{NAME|abhi}}-is-asleep.
+  phone on request, because phones ring.

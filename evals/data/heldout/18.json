@@ -1,0 +1,42 @@
+{
+ "roles": [
+  {
+   "title": "Brand Manager",
+   "company": "Sohra Coffee Roasters",
+   "start": "Feb 2023",
+   "end": "Today"
+  },
+  {
+   "title": "Content Lead",
+   "company": "Zippa Electric Scooters",
+   "start": "Nov 2019",
+   "end": "Jan 2023"
+  },
+  {
+   "title": "Copywriter",
+   "company": "Tin Drum Advertising",
+   "start": "Jul 2017",
+   "end": "Oct 2019"
+  }
+ ],
+ "education": [
+  {
+   "degree": "PG Diploma in Advertising",
+   "institution": "Cauvery School of Communication",
+   "year": "2017"
+  },
+  {
+   "degree": "B.A. Mass Media",
+   "institution": "Wah Umkhrah College",
+   "year": "2016"
+  }
+ ],
+ "skills": [
+  "Copywriting",
+  "SEO",
+  "Google Ads",
+  "Figma",
+  "Brand strategy",
+  "Mark-up languages (HTML, Markdown)"
+ ]
+}

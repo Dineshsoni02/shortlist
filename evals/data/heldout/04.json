@@ -1,0 +1,41 @@
+{
+ "roles": [
+  {
+   "title": "Area Sales Manager",
+   "company": "Hilsa Foods Ltd",
+   "start": "2020",
+   "end": "present"
+  },
+  {
+   "title": "Territory Sales Officer",
+   "company": "Hilsa Foods Ltd",
+   "start": "2016",
+   "end": "2020"
+  },
+  {
+   "title": "Sales Representative",
+   "company": "Padma Biscuit Company",
+   "start": "2013",
+   "end": "2016"
+  }
+ ],
+ "education": [
+  {
+   "degree": "B.A. Economics",
+   "institution": "Damodar Valley College",
+   "year": "2013"
+  },
+  {
+   "degree": "Higher Secondary",
+   "institution": "Asansol Ramkrishna Vidyamandir",
+   "year": "2010"
+  }
+ ],
+ "skills": [
+  "Distributor appointment",
+  "Beat planning",
+  "Trade schemes",
+  "Excel",
+  "Bengali, Hindi and Santali negotiation"
+ ]
+}

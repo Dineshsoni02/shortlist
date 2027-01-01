@@ -1,0 +1,44 @@
+{
+ "roles": [
+  {
+   "title": "Site Engineer",
+   "company": "M/s Kalindi Infrabuild Pvt. Ltd.",
+   "start": "15.01.2019",
+   "end": "Till now"
+  },
+  {
+   "title": "Junior Engineer",
+   "company": "M/s R. S. Chauhan & Sons",
+   "start": "05.08.2014",
+   "end": "31.12.2018"
+  },
+  {
+   "title": "Site Supervisor",
+   "company": "M/s Tomar Contractors",
+   "start": "2011",
+   "end": "2014"
+  }
+ ],
+ "education": [
+  {
+   "degree": "Diploma in Civil Engineering",
+   "institution": "Rohilkhand Institute of Polytechnic",
+   "year": "2011"
+  },
+  {
+   "degree": "12th",
+   "institution": "U.P. Board",
+   "year": "2008"
+  },
+  {
+   "degree": "10th",
+   "institution": "U.P. Board",
+   "year": "2006"
+  }
+ ],
+ "skills": [
+  "AutoCAD 2D",
+  "MS Excel",
+  "STAAD Pro (basic)"
+ ]
+}

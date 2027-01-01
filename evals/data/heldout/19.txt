@@ -1,0 +1,44 @@
+{{NAME|PULIPATI V S R KRISHNA CHAITANYA}}
+Email : {{EMAIL|pvsrkc@example.com}}                         Cell : {{PHONE|+91 - 91000 00673}}
+
+CAREER SUMMARY
+> 11 years 4 months in design and maintenance of pumps, valves and pressure vessels
+> Presently associated with Krishna Delta Pumps Ltd as Deputy Manager - Design
+> Worked with clients in Oman, Kuwait and Vizag steel zone
+
+ORGANISATIONAL SCAN
+
+KRISHNA DELTA PUMPS LTD, VIJAYAWADA                          SINCE DEC'19
+Deputy Manager - Design
+Accountabilities:
+  Lead 8 design engineers; approve GA drawings and hydro test reports
+  Redesigned an impeller that saves 9% power at 1450 rpm
+  Vendor development at Coimbatore and Rajkot
+
+GODAVARI HEAVY ENGINEERING LTD, VISAKHAPATNAM                JUL'14 - NOV'19
+Engineer - Mechanical Maintenance
+Accountabilities:
+  Planned shutdowns for two rolling lines
+  Root cause analysis of bearing failures
+
+ACADEMIA
+2014   B.Tech (Mechanical) from Sri Venkata Kondala Engineering College, Guntur; 74.2%
+2010   Intermediate (MPC) from Vikas Ratna Junior College; 93.1%
+
+IT SKILLS
+SolidWorks, AutoCAD, ANSYS (Static Structural), SAP PM
+
+PROJECT AT COLLEGE
+Low cost drip irrigation head for farms along the Krishna river, guided by Prof. {{OTHER_NAME|B. Koteswara Rao}}.
+
+PERSONAL DOSSIER
+Date of Birth    : {{DOB|12th June 1992}}
+Present Address  : {{ADDRESS|D.No. 40-1-52/3, Benz Circle, Vijayawada - 520 000}}
+Permanent Address: {{ADDRESS|Chebrolu (V&M), Guntur Dt., A.P.}}
+Marital Status   : {{MARITAL|Married}}
+Passport         : Valid till 2031
+Linguistic       : Telugu, English, Hindi
+
+Yours truly,
+{{NAME|P.V.S.R. Krishna Chaitanya}}
+(friends and payslips: {{NAME|Chaitanya}})

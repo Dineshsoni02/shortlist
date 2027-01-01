@@ -1,0 +1,46 @@
+{
+ "roles": [
+  {
+   "title": "Chief Pharmacist",
+   "company": "Gomti Riverside Hospital",
+   "start": "June, 2021",
+   "end": "Present"
+  },
+  {
+   "title": "Pharmacist",
+   "company": "Gomti Riverside Hospital",
+   "start": "August, 2018",
+   "end": "May, 2021"
+  },
+  {
+   "title": "Trainee Pharmacist",
+   "company": "Shifa Medicos",
+   "start": "January, 2018",
+   "end": "July, 2018"
+  }
+ ],
+ "education": [
+  {
+   "degree": "M.Pharm (Pharmaceutics)",
+   "institution": "Awadh Institute of Pharmacy",
+   "year": "2017"
+  },
+  {
+   "degree": "B.Pharm",
+   "institution": "Awadh Institute of Pharmacy",
+   "year": "2015"
+  },
+  {
+   "degree": "Intermediate",
+   "institution": "Karamat Hussain Girls College",
+   "year": "2011"
+  }
+ ],
+ "skills": [
+  "Dispensing",
+  "Inventory control",
+  "Cold chain management",
+  "Pharmacovigilance",
+  "Marg ERP"
+ ]
+}

@@ -1,0 +1,23 @@
+Data Scientist
+
+{{NAME|Oluwaseun Adebayo-Clarke}}, PhD
+{{PHONE|+44 20 7946 0999}} | {{EMAIL|seun.ac@example.com}} | {{URL|linkedin.com/in/oluwaseun-adebayo-clarke}}
+
+Profile: {{NAME|Seun}} builds forecasting models for energy networks. {{GENDER|His}} thesis covered sparse Gaussian processes.
+
+Roles
+Principal Data Scientist - Fenlight Energy - London
+October 2022 - Current
+Data Scientist - Fenlight Energy - London
+January 2020 - September 2022
+Research Intern - Otterburn Institute
+June 2018 - September 2018
+
+Degrees
+PhD Statistics, University of Wexmoor, 2019
+MSc Applied Mathematics, University of Wexmoor, 2015
+
+Skills: Python, R, PyTorch, Stan, SQL
+
+References
+Professor {{OTHER_NAME|Hannah Whitlock}}, {{EMAIL|h.whitlock@example.org}}

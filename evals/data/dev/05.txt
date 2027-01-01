@@ -1,0 +1,20 @@
+{{NAME|Grace Lim}}
+Product designer
+{{EMAIL|hello@gracelim.example}}
+{{ADDRESS|Tiong Bahru, Singapore 160058}}
+
+I design calm software for stressful jobs. {{AGE|29 years old}}, {{MARITAL|married with one child}}.
+
+WORK
+Product Designer, Saltmarsh Health (Mar 2021 to present)
+Redesigned the ward handover screen with nurses in the room.
+UX Designer, Plumeria Studio (Aug 2018 to Feb 2021)
+
+EDUCATION
+BA (Hons) Design Communication, Pasir Arts College, 2018
+
+WHAT I USE
+Figma, Prototyping, User research, HTML, CSS
+
+Awards
+Grace period: joined the Plumeria alumni jury, 2022

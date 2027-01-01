@@ -1,0 +1,40 @@
+{
+ "roles": [
+  {
+   "title": "Sr. Accountant",
+   "company": "Shreeji Polyplast Industries",
+   "start": "April-2018",
+   "end": "Till Date"
+  },
+  {
+   "title": "Account Assistant",
+   "company": "Maruti Nandan Agro Centre",
+   "start": "Sept-2015",
+   "end": "March-2018"
+  }
+ ],
+ "education": [
+  {
+   "degree": "M.Com",
+   "institution": "Charotar Commerce College",
+   "year": "2015"
+  },
+  {
+   "degree": "B.Com",
+   "institution": "Charotar Commerce College",
+   "year": "2013"
+  },
+  {
+   "degree": "H.S.C.",
+   "institution": "Shri V. K. Vidyalaya",
+   "year": "2010"
+  }
+ ],
+ "skills": [
+  "Tally Prime",
+  "Tally ERP 9",
+  "MS Excel (VLOOKUP, Pivot)",
+  "Winman GST",
+  "Gujarati typing"
+ ]
+}

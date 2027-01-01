@@ -1,0 +1,38 @@
+Ar. {{NAME|Zal Daruwalla}}
+architect + interior designer
+
+studio@       {{EMAIL|zal@daruwalla-draws.example.com}}
+call          {{PHONE|022 0000 6150}}
+see           {{URL|behance.net/zaldaruwalla-example}}
+find          {{ADDRESS|4, Rustom Baug Annexe, Byculla, Mumbai 400000}}
+
+STATEMENT
+I repair old buildings and make small new ones behave as if they had always been there.
+
+PRACTICE
+
+Principal Architect, {{NAME|Daruwalla}} Draws, Mumbai, 2017–ongoing
+Own studio of five. Restoration of a 130 years old library at Navsari. Eleven homes, two cafés, one fire temple compound wall.
+
+Project Architect, Studio Kamaan, Ahmedabad, 2012–2017
+Campus housing for 600 students. Site coordination, tender drawings, samples and mock-ups.
+
+Junior Architect, Patwardhan Associates, Pune, 2010–2012
+Working drawings and municipal submissions.
+
+LEARNING
+B.Arch, Sabarmati School of Architecture, 2010
+Certificate in Building Conservation, Lime Centre Hampi, 2014
+
+TOOLS & HANDS
+Rhino, Revit, AutoCAD, SketchUp, lime plaster, hand drafting
+
+RECOGNITION
+Young Architect commendation, 2016
+Lady Jerbai Prize for restoration, 2020
+
+WRITTEN ABOUT
+"{{NAME|Zal}} treats a cracked cornice as a witness." A magazine profile, 2021, in which {{GENDER|he}} also admits to owning nineteen staplers.
+
+PRIVATE
+{{NATIONALITY|Parsi Zoroastrian}}, {{MARITAL|divorced}}, {{AGE|38 years}}. Cycles to site.

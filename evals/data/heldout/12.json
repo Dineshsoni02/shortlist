@@ -1,0 +1,42 @@
+{
+ "roles": [
+  {
+   "title": "Chef de Partie, Italian section",
+   "company": "Olio & Iron",
+   "start": "Mar '22",
+   "end": null
+  },
+  {
+   "title": "Commis I",
+   "company": "Backwater Grand Resort",
+   "start": "Jul '19",
+   "end": "Feb '22"
+  },
+  {
+   "title": "Commis II",
+   "company": "Backwater Grand Resort",
+   "start": "Aug '18",
+   "end": "Jun '19"
+  },
+  {
+   "title": "Trainee Cook",
+   "company": "MV Kadalamma",
+   "start": "Nov '17",
+   "end": "Jul '18"
+  }
+ ],
+ "education": [
+  {
+   "degree": "Craft Course in Food Production",
+   "institution": "Vembanad Food Craft Institute",
+   "year": "2017"
+  }
+ ],
+ "skills": [
+  "Fresh pasta",
+  "Sauces",
+  "Butchery (fish)",
+  "Menu costing",
+  "HACCP"
+ ]
+}

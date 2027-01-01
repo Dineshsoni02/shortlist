@@ -1,0 +1,42 @@
+{
+ "roles": [
+  {
+   "title": "Team Lead, Customer Support",
+   "company": "Coral Desk BPO Services",
+   "start": "10/2021",
+   "end": "Present"
+  },
+  {
+   "title": "Senior Customer Care Executive",
+   "company": "Coral Desk BPO Services",
+   "start": "03/2019",
+   "end": "09/2021"
+  },
+  {
+   "title": "Customer Care Executive",
+   "company": "Jasmine Connect",
+   "start": "06/2017",
+   "end": "02/2019"
+  }
+ ],
+ "education": [
+  {
+   "degree": "B.B.M.",
+   "institution": "Netravati College of Management",
+   "year": "2017"
+  },
+  {
+   "degree": "II PUC",
+   "institution": "St. Gerard Pre-University College",
+   "year": "2014"
+  }
+ ],
+ "skills": [
+  "Zendesk",
+  "Freshdesk",
+  "Call calibration",
+  "De-escalation",
+  "Roster planning",
+  "MS Office"
+ ]
+}

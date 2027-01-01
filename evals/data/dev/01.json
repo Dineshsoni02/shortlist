@@ -1,0 +1,31 @@
+{
+ "roles": [
+  {
+   "title": "Senior Backend Engineer",
+   "company": "Quillfern Logistics",
+   "start": "Jan 2022",
+   "end": "Present"
+  },
+  {
+   "title": "Backend Engineer",
+   "company": "Brasslamp Software",
+   "start": "Jul 2019",
+   "end": "Dec 2021"
+  }
+ ],
+ "education": [
+  {
+   "degree": "B.Tech in Computer Science",
+   "institution": "Tarangini Institute of Technology",
+   "year": "2019"
+  }
+ ],
+ "skills": [
+  "Python",
+  "Django",
+  "FastAPI",
+  "PostgreSQL",
+  "Redis",
+  "Docker"
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "roles": [
+  {
+   "title": "Embedded Systems Trainee",
+   "company": "Sonbhadra Microsystems",
+   "start": "10 June 2024",
+   "end": "26 July 2024"
+  }
+ ],
+ "education": [
+  {
+   "degree": "B.Tech ECE",
+   "institution": "Magadh Institute of Engineering",
+   "year": "2025"
+  },
+  {
+   "degree": "Class 12 (BSEB)",
+   "institution": "Gandhi Maidan Inter College",
+   "year": "2020"
+  },
+  {
+   "degree": "Class 10 (CBSE)",
+   "institution": "Gyan Jyoti Residential School",
+   "year": "2018"
+  }
+ ],
+ "skills": [
+  "C",
+  "Embedded C",
+  "Python",
+  "STM32",
+  "Arduino",
+  "8051",
+  "Keil uVision",
+  "Proteus",
+  "Git"
+ ]
+}

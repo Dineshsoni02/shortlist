@@ -1,0 +1,34 @@
+{
+ "roles": [
+  {
+   "title": "Site Engineer",
+   "company": "Karuvela Infrastructure Pvt Ltd",
+   "start": "April 2015",
+   "end": "August 2019"
+  },
+  {
+   "title": "Assistant Project Manager",
+   "company": "Noyyal Constructions",
+   "start": "September 2019",
+   "end": "Till Date"
+  }
+ ],
+ "education": [
+  {
+   "degree": "B.E. Civil Engineering",
+   "institution": "Ponni College of Engineering",
+   "year": "2012"
+  },
+  {
+   "degree": "M.E. Structural Engineering",
+   "institution": "Ponni College of Engineering",
+   "year": "2015"
+  }
+ ],
+ "skills": [
+  "AutoCAD",
+  "STAAD Pro",
+  "Primavera P6",
+  "Total station surveying"
+ ]
+}

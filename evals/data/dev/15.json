@@ -1,0 +1,29 @@
+{
+ "roles": [
+  {
+   "title": "Supply Chain Analyst",
+   "company": "Savanna Fresh Exports",
+   "start": "March 2021",
+   "end": "Present"
+  },
+  {
+   "title": "Procurement Assistant",
+   "company": "Uhuru Building Supplies",
+   "start": "August 2019",
+   "end": "February 2021"
+  }
+ ],
+ "education": [
+  {
+   "degree": "BSc Operations Research",
+   "institution": "Lake Basin University",
+   "year": "2019"
+  }
+ ],
+ "skills": [
+  "Excel",
+  "Power BI",
+  "SQL",
+  "Demand planning"
+ ]
+}

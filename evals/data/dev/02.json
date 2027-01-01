@@ -1,0 +1,34 @@
+{
+ "roles": [
+  {
+   "title": "Staff Nurse",
+   "company": "Amberleaf Multispeciality Hospital",
+   "start": "06/2018",
+   "end": "03/2023"
+  },
+  {
+   "title": "Junior Nurse",
+   "company": "Sunder Nursing Home",
+   "start": "04/2016",
+   "end": "05/2018"
+  }
+ ],
+ "education": [
+  {
+   "degree": "B.Sc Nursing",
+   "institution": "Kesarbagh College of Nursing",
+   "year": "2016"
+  },
+  {
+   "degree": "Senior Secondary (10+2)",
+   "institution": "Punjab Board",
+   "year": "2012"
+  }
+ ],
+ "skills": [
+  "Critical care",
+  "Ventilator management",
+  "IV therapy",
+  "Triage"
+ ]
+}

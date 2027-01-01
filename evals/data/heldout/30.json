@@ -1,0 +1,42 @@
+{
+ "roles": [
+  {
+   "title": "Manager, Procurement",
+   "company": "Malwa Agro Machines Ltd.",
+   "start": "May 2019",
+   "end": "Present"
+  },
+  {
+   "title": "Assistant Manager, Stores & Purchase",
+   "company": "Panj Aab Sugar Mills",
+   "start": "August 2014",
+   "end": "April 2019"
+  },
+  {
+   "title": "Purchase Officer",
+   "company": "Panj Aab Sugar Mills",
+   "start": "June 2011",
+   "end": "July 2014"
+  }
+ ],
+ "education": [
+  {
+   "degree": "MBA (Operations)",
+   "institution": "Lakhi Jungle Institute of Management",
+   "year": "2011"
+  },
+  {
+   "degree": "B.Sc. (Non-Medical)",
+   "institution": "Bhatinda Fort College",
+   "year": "2009"
+  }
+ ],
+ "skills": [
+  "Vendor management",
+  "Negotiation",
+  "SAP MM",
+  "Import documentation",
+  "Freight contracts",
+  "Inventory planning"
+ ]
+}

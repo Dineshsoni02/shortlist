@@ -1,0 +1,35 @@
+{
+ "roles": [
+  {
+   "title": "Security Supervisor",
+   "company": "Himalayan Shield Security Services",
+   "start": "June 2018",
+   "end": "to date"
+  },
+  {
+   "title": "Security Guard",
+   "company": "Doon Crest Mall",
+   "start": "Nov. 2016",
+   "end": "May 2018"
+  }
+ ],
+ "education": [
+  {
+   "degree": "Army First Class Certificate of Education",
+   "institution": "Army Education Corps",
+   "year": "2005"
+  },
+  {
+   "degree": "Matric",
+   "institution": "Govt. Inter College Ghanghora",
+   "year": "1998"
+  }
+ ],
+ "skills": [
+  "Access control",
+  "Fire extinguisher handling",
+  "CCTV monitoring",
+  "Guard roster",
+  "Drill and turnout"
+ ]
+}

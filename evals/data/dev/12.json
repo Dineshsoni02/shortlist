@@ -1,0 +1,30 @@
+{
+ "roles": [
+  {
+   "title": "QA Lead",
+   "company": "Hooghly Digital",
+   "start": "Apr'21",
+   "end": "Present"
+  },
+  {
+   "title": "QA Analyst",
+   "company": "Bluepeter Systems",
+   "start": "Jan'18",
+   "end": "Mar'21"
+  }
+ ],
+ "education": [
+  {
+   "degree": "B.Sc. Physics",
+   "institution": "Shyamsundar College",
+   "year": "2017"
+  }
+ ],
+ "skills": [
+  "Selenium",
+  "Playwright",
+  "Java",
+  "Postman",
+  "JMeter"
+ ]
+}

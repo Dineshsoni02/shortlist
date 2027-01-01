@@ -1,0 +1,33 @@
+{
+ "roles": [
+  {
+   "title": "TGT Mathematics",
+   "company": "Lakshmi Vidyalaya Public School",
+   "start": "June 2014",
+   "end": "March 2020"
+  },
+  {
+   "title": "PGT Mathematics",
+   "company": "Periyar Hill School",
+   "start": "June 2020",
+   "end": "to date"
+  }
+ ],
+ "education": [
+  {
+   "degree": "M.Sc. Mathematics",
+   "institution": "Vembanad University",
+   "year": "2011"
+  },
+  {
+   "degree": "B.Ed.",
+   "institution": "Vembanad Training College",
+   "year": "2013"
+  }
+ ],
+ "skills": [
+  "Lesson planning",
+  "GeoGebra",
+  "Smart board teaching"
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "roles": [
+  {
+   "title": "Senior Correspondent",
+   "company": "The Chotanagpur Ledger",
+   "start": "April 2021",
+   "end": "Present"
+  },
+  {
+   "title": "Staff Reporter",
+   "company": "The Chotanagpur Ledger",
+   "start": "April 2018",
+   "end": "March 2021"
+  },
+  {
+   "title": "Programme Assistant",
+   "company": "Radio Koel",
+   "start": "May 2016",
+   "end": "April 2018"
+  }
+ ],
+ "education": [
+  {
+   "degree": "M.A. Journalism",
+   "institution": "Damin School of Media Studies",
+   "year": "April 2016"
+  },
+  {
+   "degree": "B.A. History",
+   "institution": "St. Xavier's Valley College",
+   "year": "2014"
+  }
+ ],
+ "skills": [
+  "Investigative reporting",
+  "RTI filing",
+  "Audio editing",
+  "Hindenburg",
+  "Copy editing",
+  "Data journalism"
+ ]
+}

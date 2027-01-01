@@ -1,0 +1,38 @@
+{
+ "roles": [
+  {
+   "title": "QA Lead",
+   "company": "Susegad Travel Tech",
+   "start": "2021-09",
+   "end": "now"
+  },
+  {
+   "title": "Automation Tester",
+   "company": "Kombdi Games",
+   "start": "2018-02",
+   "end": "2021-08"
+  },
+  {
+   "title": "Manual Tester",
+   "company": "Kombdi Games",
+   "start": "2017-05",
+   "end": "2018-01"
+  }
+ ],
+ "education": [
+  {
+   "degree": "BCA",
+   "institution": "Zuari College of Arts and Science",
+   "year": "2017"
+  }
+ ],
+ "skills": [
+  "Ruby",
+  "Capybara",
+  "RSpec",
+  "Appium",
+  "Postman",
+  "JMeter",
+  "Git"
+ ]
+}

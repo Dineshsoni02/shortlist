@@ -1,0 +1,41 @@
+{
+ "roles": [
+  {
+   "title": "Consultant Physiotherapist",
+   "company": "Chinar Bone & Joint Centre",
+   "start": "Mar. 2021",
+   "end": "Present"
+  },
+  {
+   "title": "Physiotherapist",
+   "company": "Yamuna Rehab Clinics",
+   "start": "Sep. 2018",
+   "end": "Feb. 2021"
+  },
+  {
+   "title": "Intern (rotating)",
+   "company": "Yamuna Rehab Clinics",
+   "start": "Mar. 2018",
+   "end": "Aug. 2018"
+  }
+ ],
+ "education": [
+  {
+   "degree": "MPT (Sports)",
+   "institution": "Institute of Rehabilitation Sciences Okhla",
+   "year": "2020"
+  },
+  {
+   "degree": "BPT",
+   "institution": "Institute of Rehabilitation Sciences Okhla",
+   "year": "2018"
+  }
+ ],
+ "skills": [
+  "Manual therapy",
+  "Dry needling",
+  "Taping",
+  "Gait analysis",
+  "Electrotherapy"
+ ]
+}

@@ -1,0 +1,36 @@
+{{NAME|María José Ibáñez Cruz}}
+Postdoctoral researcher in plant ecology
+
+Office: Western Ghats Field Institute, Sirsi, Karnataka
+Home: {{ADDRESS|Calle Olmo 5, 2º B, 37000 Salamanca, Spain}}
+{{EMAIL|mjibanez@example.org}} · {{PHONE|+34 600 000 052}} · {{URL|mjibanezcruz.example.org}}
+
+RESEARCH INTERESTS
+Seed dispersal, sacred groves, long-term forest plots, {{GENDER|women's}} ecological knowledge
+
+POSITIONS
+Postdoctoral Fellow, Western Ghats Field Institute (October 2021–present)
+   Runs 24 one-hectare plots. Supervises three doctoral students.
+Research Assistant, Estación Biológica del Tormes (2016–2021)
+   Hornbill and thrush dispersal, GIS, seed traps.
+
+EDUCATION
+PhD, Ecology. Universidad de la Meseta, 2021. Thesis: "Who carries the forest?"
+Licenciatura, Biology. Universidad de la Meseta, 2015.
+
+PUBLICATIONS
+1. {{NAME|Ibáñez Cruz, M. J.}}, {{OTHER_NAME|Hegde, S.}} & {{OTHER_NAME|Bhat, V. N.}} (2024). Groves as seed banks. Invented Journal of Ecology, 12, 101–118.
+2. {{OTHER_NAME|Hegde, S.}} & {{NAME|Ibáñez, M. J.}} (2022). Counting what falls. Notes in Field Botany, 3, 9–15.
+
+GRANTS
+Small grant for field gear, 2022 (EUR 9,500). Santa Cruz Foundation fellowship, 2017.
+
+SKILLS
+R; QGIS; species distribution models; tree climbing; Kannada (conversational)
+
+TEACHING
+Guest lectures on statistics to Master's students, 2022 and 2023.
+
+REFEREES
+Dr {{OTHER_NAME|Sudhanva Hegde}}, Western Ghats Field Institute ({{EMAIL|s.hegde@example.org}})
+Prof. {{OTHER_NAME|Inés Valbuena}}, Universidad de la Meseta. {{GENDER|She}} directed the thesis and calls me {{NAME|Pepa}}, which I have stopped resisting.

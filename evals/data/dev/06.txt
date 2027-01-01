@@ -1,0 +1,34 @@
+{{NAME|Mohammed Farhan Qureshi}}
+{{ADDRESS|4-2-119, Charkaman Road, Hyderabad, Telangana - 500002}}
+Ph: {{PHONE|040 4455 6677}}, {{PHONE|90000 33445}}
+{{EMAIL|farhan_qureshi@example.org}}
+
+Career Summary
+Accounts professional with seven years in payables, GST filing and month-end close.
+
+Career History
+
+Senior Accountant
+Golmohar Textiles
+Nov 2020 - Present
+Closed the books in four working days each month.
+
+Accounts Executive
+Irani & Sons Traders
+Feb 2017 - Oct 2020
+
+Qualifications
+M.Com, Musi Degree College, 2016
+B.Com, Musi Degree College, 2014
+
+Key Skills
+Tally Prime
+GST returns
+MS Excel
+Bank reconciliation
+
+Personal Information
+Date of birth: {{DOB|21-Nov-1993}}
+Marital status: {{MARITAL|Single}}
+Religion: {{NATIONALITY|Islam}}
+Passport: not held

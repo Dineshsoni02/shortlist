@@ -1,0 +1,46 @@
+PHYSIOTHERAPIST
+
+Name: Dr. {{NAME|Noor-ul-Huda Mir}} (PT)
+Contact: {{PHONE|0194-000-2266}} (res), {{PHONE|+91 60050 00022}}
+Email: {{EMAIL|noorulhuda.pt@example.org}}
+Address: {{ADDRESS|Mir Manzil, Rajbagh Extension, Srinagar, J&K - 190000}}
+
+Profile
+Musculoskeletal and sports physiotherapist. Treats winter-sport injuries, post-fracture stiffness and a lot of bad office chairs.
+
+Clinical Experience
+
+Consultant Physiotherapist
+Chinar Bone & Joint Centre, Srinagar
+Mar. 2021 - Present
+~ 18 patients a day, two assistants
+~ Started a home exercise video library in Kashmiri
+~ Physio to the state {{GENDER|women's}} ice hockey squad, 2023 and 2024 seasons
+
+Physiotherapist
+Yamuna Rehab Clinics, New Delhi
+Sep. 2018 - Feb. 2021
+~ Stroke and spinal rehabilitation
+~ Audit of 400 knee replacements at six weeks
+
+Intern (rotating)
+Yamuna Rehab Clinics, New Delhi
+Mar. 2018 - Aug. 2018
+
+Education
+MPT (Sports), Institute of Rehabilitation Sciences Okhla, 2020 (part-time)
+BPT, Institute of Rehabilitation Sciences Okhla, 2018
+
+Clinical skills: Manual therapy, Dry needling, Taping, Gait analysis, Electrotherapy
+
+Memberships
+Indian physiotherapy association, life member
+
+Personal
+{{GENDER|F}} / {{AGE|30}} / {{MARITAL|Single}} / {{NATIONALITY|Muslim}}
+{{GENDER|Father}}: {{OTHER_NAME|Ghulam Nabi Mir}}, retired lecturer
+Languages: Kashmiri, Urdu, Hindi, English
+
+References
+Dr. {{OTHER_NAME|Tsering Angmo}}, Orthopaedic Surgeon, Chinar Bone & Joint Centre. "{{NAME|Noor}} gets people walking; {{GENDER|she}} also gets them to do their exercises, which is harder."
+Patients usually write to {{GENDER|her}} as Dr. {{NAME|Huda}}.

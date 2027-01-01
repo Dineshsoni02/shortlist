@@ -1,0 +1,38 @@
+{
+ "roles": [
+  {
+   "title": "platform engineer",
+   "company": "tamul cloud",
+   "start": "jan 2023",
+   "end": "now"
+  },
+  {
+   "title": "site reliability engineer",
+   "company": "bihu stream",
+   "start": "aug 2020",
+   "end": "dec 2022"
+  },
+  {
+   "title": "linux administrator",
+   "company": "kaziranga data centre",
+   "start": "jul 2018",
+   "end": "jul 2020"
+  }
+ ],
+ "education": [
+  {
+   "degree": "b.tech information technology",
+   "institution": "dihing valley institute of technology",
+   "year": "2018"
+  }
+ ],
+ "skills": [
+  "kubernetes",
+  "terraform",
+  "aws",
+  "prometheus",
+  "bash",
+  "python",
+  "postgres"
+ ]
+}

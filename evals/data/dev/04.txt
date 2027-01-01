@@ -1,0 +1,26 @@
+RESUME
+
+Name : {{NAME|S. Venkataraghavan}}
+Father's Name : {{OTHER_NAME|K. Subramaniam}}
+D.O.B. : {{DOB|3rd March 1990}}
+Sex : {{GENDER|Male}}
+Address : {{ADDRESS|Plot 7, Third Cross Street,}}
+{{ADDRESS|Kamaraj Nagar, Tiruchirappalli 620017}}
+Contact : {{PHONE|+91-9000077889}}
+E-mail : {{EMAIL|svraghavan@example.com}}
+
+Profile
+Civil engineer with site and design experience on roads and small bridges.
+
+Professional Experience
+Site Engineer | Karuvela Infrastructure Pvt Ltd | April 2015 - August 2019
+Supervised earthwork and culverts on a 22 km state highway package.
+Assistant Project Manager | Noyyal Constructions | September 2019 - Till Date
+Plans labour and material for two bridge sites. {{NAME|Venkataraghavan}} also runs the weekly safety walk.
+
+Academic Qualifications
+B.E. Civil Engineering | Ponni College of Engineering | 2012
+M.E. Structural Engineering | Ponni College of Engineering | 2015
+
+Technical Skills
+AutoCAD, STAAD Pro, Primavera P6, Total station surveying

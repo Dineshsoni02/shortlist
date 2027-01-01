@@ -1,0 +1,35 @@
+{
+ "roles": [
+  {
+   "title": "Security Analyst II",
+   "company": "Larkspur Bank",
+   "start": "07/2021",
+   "end": "Present"
+  },
+  {
+   "title": "SOC Analyst",
+   "company": "Dunmore Managed Security",
+   "start": "02/2018",
+   "end": "06/2021"
+  }
+ ],
+ "education": [
+  {
+   "degree": "M.S. Cybersecurity",
+   "institution": "Caprock State University",
+   "year": "2017"
+  },
+  {
+   "degree": "B.Eng. Software Engineering",
+   "institution": "Jinghu University",
+   "year": "2015"
+  }
+ ],
+ "skills": [
+  "Splunk",
+  "Sigma rules",
+  "Threat hunting",
+  "Python",
+  "Incident response"
+ ]
+}

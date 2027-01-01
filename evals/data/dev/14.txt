@@ -1,0 +1,18 @@
+{{NAME|Tenzin}}
+Machine learning engineer
+{{EMAIL|tenzin.ml@example.com}}, {{PHONE|90000 78787}}, {{ADDRESS|Bengaluru 560038}}
+
+EXPERIENCE
+ML Engineer at Saffronbyte, May 2023 to Present
+- Ships ranking models; halved p95 latency with batching.
+Software Engineer at Saffronbyte, June 2021 to April 2023
+Intern at Cedarwave, January 2021 to May 2021
+
+PROJECTS
+Monk parakeet counter: counts birds from balcony video with a small detector.
+
+EDUCATION
+B.E. Electronics, Lakeview Institute, 2021
+
+SKILLS
+Python, PyTorch, ONNX, Kubernetes, Airflow

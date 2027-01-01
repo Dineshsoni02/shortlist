@@ -1,0 +1,36 @@
+{
+ "roles": [
+  {
+   "title": "Senior Financial Accountant",
+   "company": "Sông Xanh Electronics JSC",
+   "start": "01/2020",
+   "end": "Present"
+  },
+  {
+   "title": "General Ledger Accountant",
+   "company": "Lotus Bridge Shared Services",
+   "start": "05/2015",
+   "end": "12/2019"
+  },
+  {
+   "title": "Junior Accountant",
+   "company": "Minh Phát Trading Co.",
+   "start": "09/2013",
+   "end": "04/2015"
+  }
+ ],
+ "education": [
+  {
+   "degree": "Bachelor of Accounting",
+   "institution": "Hanoi Academy of Trade and Finance",
+   "year": "2013"
+  }
+ ],
+ "skills": [
+  "IFRS",
+  "SAP S/4HANA",
+  "Hyperion",
+  "Advanced Excel",
+  "Vietnamese GAAP"
+ ]
+}

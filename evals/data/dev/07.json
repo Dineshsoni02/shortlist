@@ -1,0 +1,41 @@
+{
+ "roles": [
+  {
+   "title": "Principal Data Scientist",
+   "company": "Fenlight Energy",
+   "start": "October 2022",
+   "end": "Current"
+  },
+  {
+   "title": "Data Scientist",
+   "company": "Fenlight Energy",
+   "start": "January 2020",
+   "end": "September 2022"
+  },
+  {
+   "title": "Research Intern",
+   "company": "Otterburn Institute",
+   "start": "June 2018",
+   "end": "September 2018"
+  }
+ ],
+ "education": [
+  {
+   "degree": "PhD Statistics",
+   "institution": "University of Wexmoor",
+   "year": "2019"
+  },
+  {
+   "degree": "MSc Applied Mathematics",
+   "institution": "University of Wexmoor",
+   "year": "2015"
+  }
+ ],
+ "skills": [
+  "Python",
+  "R",
+  "PyTorch",
+  "Stan",
+  "SQL"
+ ]
+}

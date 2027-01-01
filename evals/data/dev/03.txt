@@ -1,0 +1,17 @@
+{{NAME|Ruby Patel}}
+Ruby on Rails developer, Ahmedabad office and remote
+{{EMAIL|ruby@rubypatel.example}} / {{PHONE|(079) 4000 1122}} / {{URL|www.rubypatel.example}}
+
+About {{NAME|Ruby}}
+{{NAME|Ruby}} writes Ruby. {{GENDER|She}} has shipped three payment products and mentors {{GENDER|women}} returning to engineering.
+
+Employment
+2021 - now: Lead Developer at Copperkite Payments
+2017 - 2021: Software Developer at Nimbu Labs
+
+Studies
+MCA, Sabarkantha University, 2017
+BCA, Sabarkantha University, 2014
+
+Tools
+Ruby, Rails, Sidekiq, PostgreSQL, RSpec

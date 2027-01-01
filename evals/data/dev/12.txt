@@ -1,0 +1,23 @@
+{{NAME|Joy Chakraborty}} ({{GENDER|he/him}})
+QA Engineer
+Kolkata based team, hybrid
+M {{PHONE|+919000012121}}
+E {{EMAIL|joy.chakraborty+jobs@example.com}}
+
+Experience
+QA Lead
+Hooghly Digital
+Apr'21 - Present
+Joy of testing newsletter, 400 readers. Cut regression time from nine hours to two.
+QA Analyst
+Bluepeter Systems
+Jan'18 - Mar'21
+
+Education
+B.Sc. Physics, Shyamsundar College, 2017
+
+Certifications
+ISTQB Foundation, 2018
+
+Skills
+Selenium, Playwright, Java, Postman, JMeter

@@ -1,0 +1,23 @@
+{{NAME|Ishaan Vellore}}
+Backend Engineer
+{{ADDRESS|Flat 12B, Marigold Heights, Sector 48}}
+{{ADDRESS|Gurugram, Haryana 122018}}
+{{PHONE|+91 90000 11223}} | {{EMAIL|ishaan.vellore@example.com}} | {{URL|github.com/ishaanvellore}}
+
+Summary
+Backend engineer who likes boring, reliable systems. Five years with Python services.
+
+Experience
+Senior Backend Engineer, Quillfern Logistics, Gurugram
+Jan 2022 - Present
+- Moved order routing from a nightly batch to an event stream; late dispatches fell by a third.
+- Ran the on-call rota for a team of six.
+Backend Engineer, Brasslamp Software, Pune
+Jul 2019 - Dec 2021
+- Built the invoicing API in Django and Postgres.
+
+Education
+B.Tech in Computer Science, Tarangini Institute of Technology, 2019
+
+Skills
+Python, Django, FastAPI, PostgreSQL, Redis, Docker

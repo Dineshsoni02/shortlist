@@ -1,0 +1,36 @@
+{
+ "roles": [
+  {
+   "title": "ML Engineer",
+   "company": "Saffronbyte",
+   "start": "May 2023",
+   "end": "Present"
+  },
+  {
+   "title": "Software Engineer",
+   "company": "Saffronbyte",
+   "start": "June 2021",
+   "end": "April 2023"
+  },
+  {
+   "title": "Intern",
+   "company": "Cedarwave",
+   "start": "January 2021",
+   "end": "May 2021"
+  }
+ ],
+ "education": [
+  {
+   "degree": "B.E. Electronics",
+   "institution": "Lakeview Institute",
+   "year": "2021"
+  }
+ ],
+ "skills": [
+  "Python",
+  "PyTorch",
+  "ONNX",
+  "Kubernetes",
+  "Airflow"
+ ]
+}

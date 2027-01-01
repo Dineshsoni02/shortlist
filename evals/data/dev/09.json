@@ -1,0 +1,31 @@
+{
+ "roles": [
+  {
+   "title": "senior software engineer",
+   "company": "pebbleworks",
+   "start": "04.2023",
+   "end": "present"
+  },
+  {
+   "title": "software engineer",
+   "company": "tidewater apps",
+   "start": "07.2020",
+   "end": "03.2023"
+  }
+ ],
+ "education": [
+  {
+   "degree": "b.tech information technology",
+   "institution": "aravalli university",
+   "year": "2020"
+  }
+ ],
+ "skills": [
+  "node.js",
+  "react",
+  "typescript",
+  "graphql",
+  "aws",
+  "terraform"
+ ]
+}

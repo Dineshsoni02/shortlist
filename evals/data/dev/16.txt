@@ -1,0 +1,19 @@
+Security Analyst
+
+{{NAME|Chen Wei}}
+{{EMAIL|cw.sec@example.com}} | {{PHONE|+1 (555) 010-4477}} | {{ADDRESS|Austin, TX 78701}}
+{{GENDER|Male}}, {{AGE|34 yrs}}, {{NATIONALITY|Chinese}} national
+
+Experience
+Security Analyst II, Larkspur Bank, Austin, TX
+07/2021 - Present
+Tuned detection rules for 40,000 endpoints with a team in three time zones.
+SOC Analyst, Dunmore Managed Security, Dallas, TX
+02/2018 - 06/2021
+
+Education
+M.S. Cybersecurity, Caprock State University, 2017
+B.Eng. Software Engineering, Jinghu University, 2015
+
+Skills
+Splunk, Sigma rules, Threat hunting, Python, Incident response

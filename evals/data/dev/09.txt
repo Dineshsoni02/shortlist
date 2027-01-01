@@ -1,0 +1,15 @@
+{{NAME|dev malhotra}}
+full stack dev, mostly node and react
+{{EMAIL|dev@example.com}} · {{URL|https://devmalhotra.example}} · {{URL|@devmakes}} · {{ADDRESS|New Delhi}}
+
+// work
+pebbleworks, senior software engineer, 04.2023 - present
+owns checkout. dev and ops for 14 services.
+tidewater apps, software engineer, 07.2020 - 03.2023
+dev environment went from two days to ten minutes.
+
+// school
+b.tech information technology, aravalli university, 2020
+
+// stack
+node.js, react, typescript, graphql, aws, terraform

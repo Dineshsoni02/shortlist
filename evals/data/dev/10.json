@@ -1,0 +1,28 @@
+{
+ "roles": [
+  {
+   "title": "Front Office Associate",
+   "company": "Cloudberry Residency",
+   "start": "2021",
+   "end": "2024"
+  },
+  {
+   "title": "Guest Relations Trainee",
+   "company": "Pine and Lantern Hotel",
+   "start": "2020",
+   "end": "2021"
+  }
+ ],
+ "education": [
+  {
+   "degree": "Diploma in Hotel Management",
+   "institution": "Umiam Hospitality Institute",
+   "year": "2020"
+  }
+ ],
+ "skills": [
+  "Opera PMS",
+  "Night audit",
+  "Complaint handling"
+ ]
+}

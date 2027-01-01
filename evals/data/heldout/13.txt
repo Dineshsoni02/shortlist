@@ -1,0 +1,44 @@
+{{NAME|Hope R. Marak}}
+{{ADDRESS|Araimile, Tura, West Garo Hills, Meghalaya}}
+t: {{PHONE|+91 60090 00001}}  e: {{EMAIL|hope.marak@example.org}}
+
+Dear hiring team, I hope the two pages below are useful. The short version: HR generalist, eight years, hospitals and tea estates.
+
+Human Resources Experience
+
+Manager - Human Resources
+Simsang Healthcare Trust, Tura
+Since 1 April 2021
+  * Payroll and compliance for 640 staff
+  * Brought attrition among nurses down from 31% to 17%
+  * Set up the internal committee under the POSH Act
+
+HR Executive
+Brahmaputra Leaf Estates, Jorhat
+12 Sept 2017 - 20 March 2021
+  * Recruitment for four gardens, 2,100 workers
+  * Creche, housing and maternity benefit records
+
+Project: Hope Centre
+Volunteer counsellor for a helpline run by a church group in Guwahati; not a paid role.
+
+Qualifications
+MSW (Human Resource Management) from Umiam Institute of Social Work, year 2017
+BSW from Ganol Valley College, year 2015
+
+Skill Set
+Payroll, Labour law, Recruitment, Grievance handling, greytHR, Canva
+
+Additional details
+Tribe: {{NATIONALITY|Garo}}
+Gender: {{GENDER|F}}
+Date of birth: {{DOB|22-Nov-1993}}
+{{MARITAL|Unmarried}}
+Languages: Garo, Khasi, Assamese, English
+
+Referee
+{{GENDER|Mr.}} {{OTHER_NAME|Walseng Sangma}}, Administrator, Simsang Healthcare Trust
+"We hope {{NAME|Hope}} stays."
+
+With regards,
+{{NAME|Hope Marak}}

@@ -1,0 +1,28 @@
+Dr {{NAME|Julia Pereira da Costa}}
+Data Scientist (Bayesian modelling)
+
+Porto-born, now in {{ADDRESS|Indiranagar, Bengaluru}}. {{NATIONALITY|Portuguese}} passport, {{NATIONALITY|OCI}} {{MARITAL|by marriage}}.
+{{EMAIL|julia@pereiradacosta.example.com}} / {{PHONE|+351 900 000 018}} / {{PHONE|+91 80000 00018}}
+Code: {{URL|gitlab.com/juliapdc-example}}   Papers: {{URL|orcid.org/0000-0000-0000-0018}}
+
+Technical
+Julia, R, Python, Stan, Turing.jl, dbt, Snowflake
+
+Industry roles
+[2022/03 - present] Lead Data Scientist, Mangrove Insurance Tech, Bengaluru
+    Pricing models in Julia, 40x faster than the R code they replaced.
+    Manages six people and one very stubborn Snowflake bill.
+[2018/10 - 2022/02] Data Scientist, Ribeira Analytics, Porto
+    Churn, credit risk, survival models.
+[2017/06 - 2017/09] Research Intern, Ribeira Analytics, Porto
+
+Academic training
+PhD in Statistics, Universidade do Douro Norte, 2018
+MSc in Applied Mathematics, Universidade do Douro Norte, 2014
+
+Papers
+{{NAME|Pereira da Costa, J.}}, and {{OTHER_NAME|Lindqvist, A.}} (2020). Priors for sparse claims. Journal of Imagined Statistics 4(2).
+{{OTHER_NAME|Okafor, N.}}, {{NAME|da Costa, J. P.}} (2019). When shrinkage hurts. Proceedings of a Workshop, pp. 11-29.
+
+Community
+Co-runs the Bengaluru Julia user group (JuliaCon 2023 local host). Mentor for a coding scheme for {{GENDER|mothers}} returning to work, of whom {{NAME|Julia}} is one: {{MARITAL|two children}}, no regrets.

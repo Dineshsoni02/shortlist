@@ -1,0 +1,25 @@
+{{NAME|Faith Wanjiru Kamau}}
+Supply Chain Analyst
+
+Contact
+{{PHONE|+254 700 000 123}}
+{{EMAIL|faith.kamau@example.com}}
+{{ADDRESS|P.O. Box 4411-00100, Nairobi}}
+
+Summary
+Analyst with four years in cold-chain planning. {{GENDER|Ms}} {{NAME|Kamau}} is known for plain reports.
+
+Experience
+Supply Chain Analyst, Savanna Fresh Exports
+March 2021 - Present
+Procurement Assistant, Uhuru Building Supplies
+August 2019 - February 2021
+
+Education
+BSc Operations Research, Lake Basin University, 2019
+
+Skills
+Excel, Power BI, SQL, Demand planning
+
+Referees
+{{OTHER_NAME|Peter Otieno}}, Operations Director, Savanna Fresh Exports, {{PHONE|+254 700 000 456}}

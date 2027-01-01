@@ -1,0 +1,35 @@
+{
+ "roles": [
+  {
+   "title": "Lead Developer",
+   "company": "Copperkite Payments",
+   "start": "2021",
+   "end": "now"
+  },
+  {
+   "title": "Software Developer",
+   "company": "Nimbu Labs",
+   "start": "2017",
+   "end": "2021"
+  }
+ ],
+ "education": [
+  {
+   "degree": "MCA",
+   "institution": "Sabarkantha University",
+   "year": "2017"
+  },
+  {
+   "degree": "BCA",
+   "institution": "Sabarkantha University",
+   "year": "2014"
+  }
+ ],
+ "skills": [
+  "Ruby",
+  "Rails",
+  "Sidekiq",
+  "PostgreSQL",
+  "RSpec"
+ ]
+}

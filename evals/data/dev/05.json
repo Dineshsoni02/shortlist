@@ -1,0 +1,30 @@
+{
+ "roles": [
+  {
+   "title": "Product Designer",
+   "company": "Saltmarsh Health",
+   "start": "Mar 2021",
+   "end": "present"
+  },
+  {
+   "title": "UX Designer",
+   "company": "Plumeria Studio",
+   "start": "Aug 2018",
+   "end": "Feb 2021"
+  }
+ ],
+ "education": [
+  {
+   "degree": "BA (Hons) Design Communication",
+   "institution": "Pasir Arts College",
+   "year": "2018"
+  }
+ ],
+ "skills": [
+  "Figma",
+  "Prototyping",
+  "User research",
+  "HTML",
+  "CSS"
+ ]
+}
