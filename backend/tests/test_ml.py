@@ -13,6 +13,7 @@ import numpy as np
 import pytest
 from ml.data import RANKING, VALIDATION, load_set, load_training
 from ml.label import SECOND, Book, handler
+from ml.llm_ranker import HARD_CAP, Budget, OverCap, Reply, run
 from ml.metrics import bootstrap, ndcg, recall, reciprocal_rank, verdict, weighted_kappa
 
 
@@ -139,3 +140,27 @@ def test_the_labelling_tool_saves_resumes_and_shows_no_other_grades(tmp_path: Pa
     finally:
         server.shutdown()
         server.server_close()
+
+
+def test_the_paid_ranker_cannot_pass_its_cap(tmp_path: Path) -> None:
+    class Fake:
+        calls = 0
+
+        def ask(self, text: str) -> Reply:
+            self.calls += 1
+            return Reply(50, 3000, 1000)
+
+    test = load_set("provisional")
+    texts = dict.fromkeys(test.texts, "Skills")
+    fake, kept = Fake(), tmp_path / "kept.json"
+    budget = Budget(5, 25, cap=0.5)
+    with pytest.raises(OverCap):
+        run(test, texts, fake, budget, kept)
+    assert budget.spent <= 0.5 and len(json.loads(kept.read_text())) == fake.calls
+    before = fake.calls
+    with pytest.raises(OverCap):  # a second run goes on, and has its own cap
+        run(test, texts, fake, Budget(5, 25, cap=0.5), kept)
+    assert len(json.loads(kept.read_text())) == fake.calls > before
+    assert Budget(5, 25, cap=1000).cap == HARD_CAP
+    with pytest.raises(ValueError, match="prices"):
+        Budget(0, 25, cap=1)

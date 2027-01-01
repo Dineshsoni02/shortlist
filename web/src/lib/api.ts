@@ -37,6 +37,7 @@ export const Candidate = z.object({
   status: Status,
   reason: z.string().nullable(),
   needs_review: z.boolean(),
+  checked: z.boolean(),
   experience_months: z.number().nullable(),
   experience_approximate: z.boolean(),
   blind_text: z.string().nullable(),
@@ -50,6 +51,8 @@ export const Candidate = z.object({
     }),
   ),
 });
+
+export const Confirmed = z.object({ hidden: z.number() });
 
 export type Field = z.infer<typeof Field>;
 export type Candidate = z.infer<typeof Candidate>;

@@ -1,4 +1,4 @@
-.PHONY: setup db dev show-login lint types unit e2e test audit licenses stop evals evals-hidden evals-orders evals-model weights evaluate train label
+.PHONY: setup db dev show-login lint types unit e2e test audit licenses stop evals evals-hidden evals-orders evals-model weights evaluate evaluate-llm train label
 PY = cd backend && uv run --env-file ../.env
 
 setup:            ## install everything and write .env
@@ -57,6 +57,9 @@ weights:          ## download the two pretrained models (180 MB, checked)
 
 evaluate:         ## compare the ranking methods; RANKING_SET=human uses labels by people
 	$(PY) python ../ml/evaluate.py
+
+evaluate-llm:     ## the large model as ranker; costs money, capped: MODEL= USD_IN= USD_OUT=
+	$(PY) python ../ml/llm_ranker.py --model "$(MODEL)" --usd-in "$(USD_IN)" --usd-out "$(USD_OUT)" $(if $(CAP_USD),--cap $(CAP_USD))
 
 train:            ## fine-tune the ranking model; continues if it was stopped
 	$(PY) python ../ml/train.py

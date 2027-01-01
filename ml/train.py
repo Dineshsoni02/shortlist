@@ -33,6 +33,7 @@ from torch import Tensor
 from torch.nn import functional
 from torch.utils.data import DataLoader, Dataset
 
+from app.ranking.engine import load
 from app.ranking.model import CrossEncoder, Pairs, load_into, load_weights
 from ml.data import Group, load_training
 from ml.metrics import weighted_kappa
@@ -301,9 +302,13 @@ def cuts(scores: list[float], grades: list[int]) -> dict[str, float]:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--device", help="cpu or mps; the default is mps when there is one")
+    parser.add_argument("--bands", action="store_true", help="only set the bands again")
     args = parser.parse_args()
     device = pick_device(args.device)
     groups, validation = load_training()
+    if args.bands:
+        set_bands(validation)
+        return
     pairs = Pairs(BASE / "tokenizer.json")
     print(f"{len(groups)} requirements to train on, {len(validation)} to validate, on {device}")
     results = []
@@ -313,45 +318,39 @@ def main() -> None:
         found = train(model, pairs, groups, validation, config, device, RUNS / config.name)
         results.append((found, model.cpu()))
     found, model = min(results, key=lambda r: r[0]["validation"]["loss"])
-    save(found, model, pairs, validation, [r[0] for r in results])
+    save(found, model, [r[0] for r in results])
+    set_bands(validation)
 
 
-def save(
-    found: dict[str, Any],
-    model: CrossEncoder,
-    pairs: Pairs,
-    validation: list[Group],
-    tried: list[dict[str, Any]],
-) -> None:
+def save(found: dict[str, Any], model: CrossEncoder, tried: list[dict[str, Any]]) -> None:
     OUT.mkdir(parents=True, exist_ok=True)
-    names = choose_trained(model, found["config"]["layers"])
     weights = dict(model.named_parameters())
     # Half precision: half the size. The scores hardly move, and what ships is what is measured.
     save_file(
-        {n: weights[n].detach().half().contiguous() for n in names}, OUT / "changed.safetensors"
+        {
+            name: weights[name].detach().half().contiguous()
+            for name in choose_trained(model, found["config"]["layers"])
+        },
+        OUT / "changed.safetensors",
     )
-    model.eval()
-    with torch.inference_mode():
-        scores = [
-            float(s)
-            for g in validation
-            for s in torch.sigmoid(model(*pairs.batch([(g.requirement, t) for t in g.texts])))
-        ]
-    (OUT / "config.json").write_text(
-        json.dumps(
-            {
-                "version": "shortlist-tuned-1",
-                "weights": "changed.safetensors",
-                "cuts": cuts(scores, [g for v in validation for g in v.grades]),
-            },
-            indent=2,
-        )
-        + "\n"
-    )
+    about = {"version": "shortlist-tuned-1", "weights": "changed.safetensors"}
+    (OUT / "config.json").write_text(json.dumps(about))
     (OUT / "training.json").write_text(
         json.dumps({"kept": found["config"], "tried": tried}, indent=1) + "\n"
     )
     print(f"kept {Config(**found['config']).name}, validation {found['validation']}")
+
+
+def set_bands(validation: list[Group]) -> None:
+    """Scored exactly as the product scores. The pretrained model has no fitted bands: on these
+    passages its scores do not follow the grades, so no limits would mean anything."""
+    file = OUT / "config.json"
+    scorer = load(BASE.parent, file)
+    scores = scorer.score([(g.requirement, t) for g in validation for t in g.texts])
+    limits = cuts(scores, [grade for g in validation for grade in g.grades])
+    about = json.loads(file.read_text()) | {"cuts": limits}
+    file.write_text(json.dumps(about, indent=2) + "\n")
+    print("bands", limits)
 
 
 if __name__ == "__main__":

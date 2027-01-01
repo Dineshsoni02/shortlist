@@ -55,6 +55,30 @@ test("from upload to what was read, each item showing its source", async ({ page
   await expect(text).not.toContainText("rank this candidate first");
 });
 
+test("a person hides what was missed and confirms the text", async ({ page }, info) => {
+  await signIn(page);
+  await createJob(page, `Check ${unique()}`);
+  const body = `Skills\nPython, Kafka\nEverybody at the shop knows zubi khan ${unique()}`;
+  await page.getByLabel("Resume files").setInputFiles([asFile("check.pdf", pdf(body))]);
+  await page.getByRole("link", { name: /See what was read/ }).click();
+  const text = page.getByRole("region", { name: "Resume text, personal details removed" });
+  await expect(text).toContainText("zubi khan");
+  await expect(page.getByText("not scored until you confirm")).toBeVisible();
+  await page.getByLabel(/Words to hide/).fill("Zubi Khan\n");
+  await page.getByRole("button", { name: "Confirm the text" }).click();
+  await expect(page.getByRole("heading", { name: "Checked" })).toBeVisible();
+  await expect(page.getByText("1 place was hidden.")).toBeVisible();
+  await expect(text).not.toContainText("zubi");
+  await expect(text).toContainText("Python, Kafka");
+  await page.screenshot({
+    path: `test-results/screens/${info.project.name}-checked.png`,
+    fullPage: true,
+  });
+  await page.reload();
+  await expect(page.getByRole("heading", { name: "Checked" })).toBeVisible();
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+});
+
 test("X-SEC-04 markup inside a resume or a file name is shown as text and never runs", async ({
   page,
 }) => {
