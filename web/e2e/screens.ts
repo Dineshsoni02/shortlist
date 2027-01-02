@@ -4,6 +4,8 @@ import { expect, type Page, test } from "@playwright/test";
 /** Nothing sticks out or overlaps, no serious axe finding, and a picture to look at. */
 export async function checkScreen(page: Page, name: string) {
   await page.evaluate(() => window.scrollTo(0, 0));
+  // Invalid HTML: a browser may move the dialog, and React reports it only in development.
+  await expect(page.locator("p dialog, p div"), `${name} has a box in a paragraph`).toHaveCount(0);
   for (const theme of ["light", "dark"] as const) {
     await page.evaluate((t) => (document.documentElement.dataset.theme = t), theme);
     const wide = await page.evaluate(

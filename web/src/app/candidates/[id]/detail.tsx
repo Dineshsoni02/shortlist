@@ -266,7 +266,7 @@ function Original({ found }: { found: Candidate }) {
       <p className="mt-1 max-w-prose text-muted">
         It shows the name, photo and everything else that is hidden above. Opening it is logged.
       </p>
-      <p className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-1">
+      <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-1">
         <button
           type="button"
           className="button button-quiet"
@@ -283,7 +283,7 @@ function Original({ found }: { found: Candidate }) {
           detail="The file, everything read from it, its scores and its decisions are deleted for good."
           onDone={() => router.push(`/jobs/${found.job_id}`)}
         />
-      </p>
+      </div>
       {problem && (
         <p role="alert" className="mt-3 rounded-control bg-bad-tint px-3 py-2 text-bad">
           {problem}
